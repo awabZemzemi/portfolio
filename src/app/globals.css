@@ -198,7 +198,7 @@ h1 { font-size: clamp(2.45rem, 5.2vw, 4.55rem); line-height: 1.02; letter-spacin
 .button.primary { padding-inline: 1.15rem 1.25rem; background: var(--gold); color: var(--ink); font-weight: 600; }
 .button.primary:hover { background: var(--gold-bright); }
 .button.primary:focus-visible { outline-offset: 3px; }
-.button.secondary { border: 1px solid var(--border); }
+.button.secondary { border: 1px solid var(--pine); }
 .button.secondary:hover { border-color: var(--pine); background: var(--surface); }
 
 

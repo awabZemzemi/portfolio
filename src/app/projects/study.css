@@ -13,14 +13,31 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(15rem, .48fr);
   gap: clamp(1.75rem, 6vw, 5rem);
-  align-items: end;
+  align-items: start;
 }
-.study h1 { margin-block: .5rem .95rem; text-wrap: initial; }
+.study-overview-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1rem; }
+.study-overview-meta .section-kicker { margin: 0; }
+/* Status and technologies share the tag style used on the project cards. */
+.study-status, .study-technologies li {
+  padding: .12rem .5rem;
+  border: 1px solid var(--pine);
+  font: .75rem/1.6 var(--font-mono), monospace;
+  letter-spacing: 0;
+}
+.study-status { display: inline-flex; align-items: center; gap: .45rem; color: var(--text); text-transform: none; }
+.study-status::before { width: .4rem; height: .4rem; border-radius: 50%; background: var(--gold); content: ""; }
+.study-title-row { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: .25rem clamp(1.5rem, 4vw, 3rem); margin-block: .5rem 1.1rem; }
+.study h1 { text-wrap: balance; }
+.study-repository-links { display: flex; flex-wrap: wrap; gap: .6rem; padding-bottom: .55rem; }
+.stat-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: clamp(.75rem, 1.5vw, 1.1rem); margin-top: clamp(2rem, 4vw, 3rem); }
+.stat-tiles > div { display: flex; flex-direction: column; min-width: 0; padding: 1.1rem 1.25rem 1.2rem; border: 1px solid var(--border); border-top: 2px solid var(--pine); background: var(--surface); }
+.stat-tiles dt { color: var(--muted); font: .8125rem/1.5 var(--font-mono), monospace; letter-spacing: .08em; text-transform: uppercase; }
+.stat-value { order: -1; margin-bottom: .3rem; color: var(--text); font: 600 clamp(1.9rem, 3.4vw, 2.6rem)/1.1 var(--font-display), var(--font-sans), sans-serif; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.stat-value[data-placeholder] { color: var(--gold); font: 500 1.05rem/2.4 var(--font-mono), monospace; letter-spacing: 0; }
+.stat-detail { margin-top: .3rem; color: var(--text-secondary); font-size: .9rem; line-height: 1.45; }
 .study-objective { font-size: clamp(1.06rem, 1.85vw, 1.25rem); color: var(--text-secondary); max-width: 52ch; line-height: 1.55; }
-.study-technologies { display: flex; flex-wrap: wrap; gap: .22rem .8rem; margin-top: 1.25rem; color: var(--sage); font: .8rem/1.6 var(--font-mono), monospace; }
-.study-technologies li + li::before { content: "·"; margin-inline-end: .8rem; color: var(--muted); }
+.study-technologies { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.25rem; color: var(--sage); }
 .study-contribution { border-top: 1px solid var(--pine); padding-top: 1rem; color: var(--text-secondary); }
-.study-contribution .editorial-link { margin-top: .35rem; color: var(--text); }
 .study h3 { font-weight: 600; font-size: 1.15rem; margin-bottom: .3rem; line-height: 1.4; }
 .study section h2 { overflow-wrap: anywhere; }
 .study .section-row, .study .content-section { padding-block: clamp(2.25rem, 4vw, 3.8rem); }
@@ -61,7 +78,7 @@
   .study-overview-grid, .evidence-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-.study-back, .study-contribution .editorial-link, .study-source-list a {
+.study-back, .study-source-list a {
   text-decoration-color: transparent;
   transition: color .18s ease, text-decoration-color .18s ease;
 }
@@ -69,15 +86,12 @@
   color: var(--text);
   text-decoration-color: var(--sage);
 }
-.study-contribution .editorial-link { text-decoration-color: var(--pine); }
-.study-contribution .editorial-link:is(:hover,:focus-visible) { text-decoration-color: var(--sage); }
-.study-back svg, .study-source-list svg, .study-contribution .editorial-link svg {
+.study-back svg, .study-source-list svg {
   transition: transform .18s ease-out;
 }
 @media (prefers-reduced-motion: no-preference) {
   .study-back:is(:hover,:focus-visible) svg { transform: translateX(-3px); }
-  .study-source-list a:is(:hover,:focus-visible) svg,
-  .study-contribution .editorial-link:is(:hover,:focus-visible) svg { transform: translate(2px, -2px); }
+  .study-source-list a:is(:hover,:focus-visible) svg { transform: translate(2px, -2px); }
 }
 .study-decisions[data-study-reveal] > div { transition: border-color .18s ease; }
 .study-decisions[data-study-reveal] > div + div:hover { border-top-color: var(--pine); }

@@ -1,12 +1,5 @@
 .knowledge-graph { width: 100%; max-width: 29rem; justify-self: end; }
 .knowledge-study .study-objective-label { margin: 1.25rem 0 .4rem; }
-.knowledge-overview-evidence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(2rem, 4vw, 3rem); border-block: 1px solid var(--border); }
-.knowledge-overview-evidence > div { min-width: 0; padding: 1.1rem clamp(.8rem, 2vw, 1.5rem); }
-.knowledge-overview-evidence > div:first-child { padding-left: 0; }
-.knowledge-overview-evidence > div + div { border-left: 1px solid var(--border); }
-.knowledge-overview-evidence .mono-label { margin-bottom: .4rem; color: var(--sage); }
-.knowledge-overview-evidence p:last-child { color: var(--text-secondary); font-size: .91rem; line-height: 1.5; }
-.knowledge-overview-evidence strong { color: var(--text); font-weight: 600; }
 .knowledge-graph svg { display: block; width: 100%; }
 .knowledge-graph figcaption { text-align: center; color: var(--muted); margin-top: .7rem; }
 .knowledge-architecture > h2 { font-size: clamp(1.8rem, 2.7vw, 2.45rem); line-height: 1.15; font-weight: 500; letter-spacing: -.027em; margin-bottom: 1.25rem; }
@@ -24,11 +17,6 @@
 .evaluation-flow li::marker { color: var(--sage); font-family: var(--font-mono), monospace; }
 .knowledge-mcp-note { margin-top: 1.2rem; max-width: 76ch; }
 .knowledge-study code { font-size: .9em; color: var(--text); }
-@media(max-width: 700px) {
-  .knowledge-overview-evidence { grid-template-columns: minmax(0, 1fr); }
-  .knowledge-overview-evidence > div { padding: .85rem 0; }
-  .knowledge-overview-evidence > div + div { border-left: 0; border-top: 1px solid var(--border); }
-}
 @media(max-width: 760px) {
   .retrieval-comparison { grid-template-columns: 1fr; }
   .knowledge-graph { justify-self: center; max-width: 24rem; }

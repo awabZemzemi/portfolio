@@ -2,10 +2,27 @@ import { StudyReveal } from "./study-reveal";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { GitHubIcon } from "./icons";
 
 type Source = { label: string; path: string; href: string };
 
-export function StudyOverview({ title, subtitle, category, objective, objectiveLabel, status, technologies, technologiesLabel = "Key technologies", contribution, repository, repositories, preview, children }: {
+export type StudyStat = { value: string; label: string; detail?: string };
+
+function StatTiles({ items }: { items: readonly StudyStat[] }) {
+  return (
+    <dl className="stat-tiles" aria-label="Engineering evidence">
+      {items.map(({ value, label, detail }) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd className="stat-value" data-placeholder={value.startsWith("{{") || undefined}>{value}</dd>
+          {detail && <dd className="stat-detail">{detail}</dd>}
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export function StudyOverview({ title, subtitle, category, objective, objectiveLabel, status, technologies, technologiesLabel = "Key technologies", contribution, repository, repositories, preview, stats, children }: {
   title: string;
   subtitle?: string;
   category: string;
@@ -18,17 +35,25 @@ export function StudyOverview({ title, subtitle, category, objective, objectiveL
   repository: string;
   repositories?: readonly { label: string; href: string }[];
   preview?: ReactNode;
+  stats?: readonly StudyStat[];
   children?: ReactNode;
 }) {
+  const sources = repositories?.length ? repositories : [{ label: "View repository", href: repository }];
   return (
     <header className="study-overview">
       <Link href="/#projects" className="study-back"><ArrowLeft size={14} aria-hidden="true" />Selected work</Link>
+      <div className="study-overview-meta">
+        <p className="mono-label section-kicker">{category}</p>
+        {status && <span className="study-status mono-label">{status}</span>}
+      </div>
+      <div className="study-title-row">
+        <h1>{title}</h1>
+        <div className="study-repository-links">
+          {sources.map(({ label, href }) => <a key={href} className="button secondary" href={href}><GitHubIcon size={17} />{label}</a>)}
+        </div>
+      </div>
       <div className="study-overview-grid">
         <div>
-          {status ? (
-            <div className="study-overview-meta"><p className="mono-label section-kicker">{category}</p><span className="study-status mono-label">{status}</span></div>
-          ) : <p className="mono-label section-kicker">{category}</p>}
-          <h1>{title}</h1>
           {subtitle && <p className="study-subtitle">{subtitle}</p>}
           {objectiveLabel && <p className="mono-label section-kicker study-objective-label">{objectiveLabel}</p>}
           <p className="study-objective">{objective}</p>
@@ -41,14 +66,10 @@ export function StudyOverview({ title, subtitle, category, objective, objectiveL
           <aside className="study-contribution" aria-label="My contribution">
             <p className="mono-label section-kicker">My contribution</p>
             <p>{contribution}</p>
-            {repositories?.length ? (
-              <div className="study-repository-links">
-                {repositories.map(({ label, href }) => <a key={href} className="editorial-link" href={href}>{label}<ArrowUpRight size={16} aria-hidden="true" /></a>)}
-              </div>
-            ) : <a className="editorial-link" href={repository}>View repository<ArrowUpRight size={16} aria-hidden="true" /></a>}
           </aside>
         </div>
       </div>
+      {stats?.length ? <StatTiles items={stats} /> : null}
       {children}
     </header>
   );

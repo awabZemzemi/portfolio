@@ -32,13 +32,12 @@ export default function SecondBrainStudy() {
         technologies={project.technologies}
         contribution={project.contribution}
         repository={project.repository}
-      >
-        <div className="knowledge-overview-evidence" aria-label="Engineering evidence">
-          <div><p className="mono-label">Retrieval</p><p><strong>2 paths</strong> · ChromaDB semantics and Neo4j relationships</p></div>
-          <div><p className="mono-label">Persistence</p><p><strong>3 stores</strong> · PostgreSQL, ChromaDB, Neo4j</p></div>
-          <div><p className="mono-label">Evaluation scope</p><p><strong>31 cases</strong> · LangSmith LLM judge</p></div>
-        </div>
-      </StudyOverview>
+        stats={[
+          { value: "2 paths", label: "Retrieval", detail: "ChromaDB semantics and Neo4j relationships" },
+          { value: "3 stores", label: "Persistence", detail: "PostgreSQL, ChromaDB, Neo4j" },
+          { value: "31 cases", label: "Evaluation scope", detail: "LangSmith LLM judge" },
+        ]}
+      />
       <section className="section-row">
         <h2>The engineering problem</h2>
         <p className="section-copy">A project decision might live in one note and its rationale in another. Keyword search can miss the rationale if the two notes use different terms. Vector similarity can recover related wording, but tells you little about whether one entity depends on another. Second Brain indexes both the text and its relationships so an answer can draw on several connected notes.</p>

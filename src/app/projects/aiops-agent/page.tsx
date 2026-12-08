@@ -34,13 +34,8 @@ export default function AiopsStudy() {
           technologies={aiops.technologies}
           contribution={aiops.contribution}
           repository={aiops.repository}
-        >
-          <div className="aiops-overview-evidence" aria-label="Engineering evidence">
-            <div><p className="mono-label">Offline tests</p><p><strong>127 passed</strong> in the audited local run</p></div>
-            <div><p className="mono-label">Access controls</p><p>API namespace authorization and Kubernetes RBAC</p></div>
-            <div><p className="mono-label">Kind validation</p><p>Live collector test on a failing lab workload</p></div>
-          </div>
-        </StudyOverview>
+          stats={aiops.stats}
+        />
         <section className="section-row"><h2>The engineering problem</h2><p className="section-copy">{aiops.problem}</p></section>
         <AiopsArchitecture />
         <AiopsEvidence />
