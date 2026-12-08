@@ -1,6 +1,7 @@
 import { secondBrain } from "./second-brain";
 import { aiops } from "./aiops";
 import { sentinelml } from "./sentinelml";
+import { specAssistant } from "./5g-spec-assistant";
 
 export interface Project {
   id: string;
@@ -72,6 +73,16 @@ export const projects: Project[] = [
         { title: "Kubernetes", detail: "Enforce read-only RBAC" },
       ],
     },
+  },
+  {
+    id: specAssistant.id,
+    url: specAssistant.url,
+    title: specAssistant.title,
+    category: "AI engineering · Information retrieval",
+    description: specAssistant.description,
+    technologies: ["Voyage AI", "Qdrant", "BM25", "Gemini"],
+    piece: "rook",
+    preview: specAssistant.preview,
   },
   {
     id: secondBrain.id,

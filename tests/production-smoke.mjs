@@ -32,6 +32,7 @@ try {
   const pages = [
     ["/", ["Awab Zemzemi", "/projects/aiops-agent", "/projects/second-brain", "/projects/sentinelml", 'href="/cv.pdf"', "mailto:awab.zemzemi@insat.ucar.tn", "Up for a challenge?"]],
     ["/projects/aiops-agent", ["Autonomous AIOps Agent", "Human interpretation", "CrashLoopBackOff", "Conceptual execution sequence", "data-edge-path"]],
+    ["/projects/5g-spec-assistant", ["5G Spec Assistant", "75.83%", "51/60 (85%)", "Earlier saved run", "Soft query routing", "id=\"spec-example-source\"", "https://github.com/awabZemzemi/3gpp_rag_sysytem"]],
     ["/projects/second-brain", ["Second Brain", "Follow the note ID", "31 question", "GraphRAG question answering", "Conceptual execution sequence"]],
     ["/projects/sentinelml", ["SentinelML", "0.875", "0.678", "72%", "1,496,754", "Offline Training", "Online Transaction Inference", "One project, two connected pipelines", "Saved notebook output", "https://github.com/SentineMl/MLOps", "https://github.com/SentineMl/SentinelML"]],
   ];
@@ -44,6 +45,9 @@ try {
     if (path === "/") {
       assert.match(html, /<section id="home"[^>]*>[\s\S]*?<section[^>]*aria-labelledby="hero-chess-title"[^>]*>[\s\S]*?aria-label="Chessboard"/);
       assert.doesNotMatch(html, /<footer\b[\s\S]*?Up for a challenge\?/);
+      assert.deepEqual([...html.matchAll(/<a\b[^>]*class="project-pair"[^>]*href="\/projects\/([^"]+)"/g)].map(match => match[1]), [
+        "aiops-agent", "5g-spec-assistant", "second-brain", "sentinelml",
+      ]);
     }
     for (const marker of ["<title>", 'name="description"', 'property="og:title"', ...markers]) {
       assert.ok(html.includes(marker), `${path} should contain ${marker}`);
@@ -92,7 +96,7 @@ try {
   assert.equal(terminalResponse.status, 200);
   assert.deepEqual(await terminalResponse.json(), { move: null });
 
-  console.log("Production smoke tests passed for all four pages, public assets, and the chess bot.");
+  console.log("Production smoke tests passed for all five pages, public assets, and the chess bot.");
 } finally {
   child.kill();
   await exited;

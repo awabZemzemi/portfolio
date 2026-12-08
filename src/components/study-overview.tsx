@@ -5,16 +5,19 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 type Source = { label: string; path: string; href: string };
 
-export function StudyOverview({ title, category, objective, objectiveLabel, status, technologies, contribution, repository, repositories, children }: {
+export function StudyOverview({ title, subtitle, category, objective, objectiveLabel, status, technologies, technologiesLabel = "Key technologies", contribution, repository, repositories, preview, children }: {
   title: string;
+  subtitle?: string;
   category: string;
   objective: string;
   objectiveLabel?: string;
   status?: string;
   technologies: string[];
+  technologiesLabel?: string;
   contribution: string;
   repository: string;
   repositories?: readonly { label: string; href: string }[];
+  preview?: ReactNode;
   children?: ReactNode;
 }) {
   return (
@@ -26,21 +29,25 @@ export function StudyOverview({ title, category, objective, objectiveLabel, stat
             <div className="study-overview-meta"><p className="mono-label section-kicker">{category}</p><span className="study-status mono-label">{status}</span></div>
           ) : <p className="mono-label section-kicker">{category}</p>}
           <h1>{title}</h1>
+          {subtitle && <p className="study-subtitle">{subtitle}</p>}
           {objectiveLabel && <p className="mono-label section-kicker study-objective-label">{objectiveLabel}</p>}
           <p className="study-objective">{objective}</p>
-          <ul className="study-technologies" role="list" aria-label="Key technologies">
+          <ul className="study-technologies" role="list" aria-label={technologiesLabel}>
             {technologies.map(technology => <li key={technology}>{technology}</li>)}
           </ul>
         </div>
-        <aside className="study-contribution" aria-label="My contribution">
-          <p className="mono-label section-kicker">My contribution</p>
-          <p>{contribution}</p>
-          {repositories?.length ? (
-            <div className="study-repository-links">
-              {repositories.map(({ label, href }) => <a key={href} className="editorial-link" href={href}>{label}<ArrowUpRight size={16} aria-hidden="true" /></a>)}
-            </div>
-          ) : <a className="editorial-link" href={repository}>View repository<ArrowUpRight size={16} aria-hidden="true" /></a>}
-        </aside>
+        <div>
+          {preview}
+          <aside className="study-contribution" aria-label="My contribution">
+            <p className="mono-label section-kicker">My contribution</p>
+            <p>{contribution}</p>
+            {repositories?.length ? (
+              <div className="study-repository-links">
+                {repositories.map(({ label, href }) => <a key={href} className="editorial-link" href={href}>{label}<ArrowUpRight size={16} aria-hidden="true" /></a>)}
+              </div>
+            ) : <a className="editorial-link" href={repository}>View repository<ArrowUpRight size={16} aria-hidden="true" /></a>}
+          </aside>
+        </div>
       </div>
       {children}
     </header>
