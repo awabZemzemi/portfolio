@@ -60,9 +60,8 @@
   --card-node-border: #748879;
 
   /* Architecture diagrams */
-  --diagram-panel: #161c17;
-  --diagram-canvas: #131915;
-  --diagram-zone: #191f1a;
+  --diagram-panel: #171d18;
+  --diagram-zone: #1c241e;
   --diagram-zone-border: #38463a;
   --diagram-zone-rule: #778f7b;
   --diagram-node: #202b22;
@@ -76,10 +75,11 @@
   --diagram-store: #1c2a22;
   --diagram-store-border: #718779;
   --diagram-rail: #7a9380;
-  --flow-neutral: #aab8a8;
+  --flow-cream: #dcd8c9;
   --flow-gold: #c0a170;
-  --flow-green: #9fbea6;
-  --flow-pale: #cbcbb7;
+  --flow-mint: #8fd19e;
+  --flow-sky: #9cc3d5;
+  --flow-rose: #dd9c86;
   --knowledge-edge: #aab7a4;
   --knowledge-node: #29382d;
   --knowledge-outline: #7e947e;

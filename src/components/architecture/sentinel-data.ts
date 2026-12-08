@@ -42,6 +42,7 @@ export const sentinelSystem: Diagram = {
         process: [390, 300, 150, 90], features: [575, 300, 150, 90],
         infer: [760, 300, 175, 90], predictions: [950, 300, 150, 90],
       },
+      labelShift: { lookup: [-128, 18] },
     },
     medium: {
       size: [656, 760],

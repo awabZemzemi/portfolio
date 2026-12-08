@@ -1,12 +1,14 @@
+/* One panel holds the heading, description, legend and drawing. */
 .architecture-player {
   margin-block-end: clamp(2.5rem, 4vw, 3.8rem);
-  border-block: 1px solid var(--border);
+  padding: clamp(1rem, 2.4vw, 1.75rem);
+  border: 1px solid var(--border);
   background: var(--diagram-panel);
 }
+/* The panel already closes the section; a second rule under it would leave an empty band. */
+.architecture-player + section,
+.knowledge-architecture + section { border-top: 0; padding-top: 0; }
 
-.architecture-player figcaption {
-  padding: 1.25rem clamp(.9rem, 2.3vw, 1.7rem) .85rem;
-}
 .architecture-player figcaption h2,
 .architecture-player figcaption h3 {
   font-size: clamp(1.35rem, 2vw, 1.7rem);
@@ -21,8 +23,8 @@
   font-size: .94rem;
 }
 
-/* The map responds to its available drawing area, including the page gutters. */
-.architecture-viewport { container-type: inline-size; background: var(--diagram-canvas); }
+/* The map responds to its available drawing area. Only one layout is rendered at a time. */
+.architecture-viewport { container-type: inline-size; margin-top: 1.25rem; }
 .architecture-canvas { display: none; width: 100%; margin-inline: auto; }
 .architecture-narrow { display: block; max-width: 420px; }
 @container (min-width: 590px) {
@@ -34,13 +36,18 @@
   .architecture-wide { display: block; }
 }
 
+/* 14 units in the drawing: 12px or more at every width each layout is shown at. */
 .architecture-label {
   fill: var(--text-secondary);
-  font: 12px var(--font-mono), monospace;
+  font: 14px var(--font-mono), monospace;
 }
+.architecture-edge-label .architecture-label { fill: var(--text); paint-order: stroke; stroke: var(--diagram-panel); stroke-width: 5px; stroke-linejoin: round; }
+.architecture-zone-label { paint-order: stroke; stroke: var(--diagram-zone); stroke-width: 6px; stroke-linejoin: round; }
+.architecture-step { fill: var(--ink); font: 700 14px var(--font-mono), monospace; }
+.architecture-step-badge { stroke: var(--diagram-panel); stroke-width: 2; }
 .architecture-node-title { fill: var(--text); font-size: 17px; font-weight: 600; }
 .architecture-node-detail { fill: var(--text-secondary); font-size: 14px; }
-.architecture-node-detail.architecture-label { font-size: 12px; }
+.architecture-node-detail.architecture-label { font-size: 14px; }
 .architecture-zone rect { fill: var(--diagram-zone); stroke: var(--diagram-zone-border); }
 .architecture-zone line { stroke: var(--diagram-zone-rule); }
 .architecture-node-shape { fill: var(--diagram-node); stroke: var(--diagram-node-border); }
@@ -50,8 +57,8 @@
 .node-store .architecture-node-shape { fill: var(--diagram-store); stroke: var(--diagram-store-border); }
 .architecture-service-rail, .architecture-store-rim { fill: none; stroke: var(--diagram-rail); }
 .architecture-node[data-active="true"] .architecture-node-shape { fill: var(--diagram-node-active); stroke: var(--gold); stroke-width: 2; }
-.architecture-edge > path { fill: none; stroke-width: 1.35; opacity: .78; }
-.architecture-edge[data-active="true"] > path { stroke-width: 2.2; opacity: 1; }
+.architecture-edge > path { fill: none; opacity: .85; }
+.architecture-edge[data-active="true"] > path { opacity: 1; filter: drop-shadow(0 0 2px currentColor); }
 .architecture-node-shape { transition: stroke .14s ease-out, fill .14s ease-out; }
 .architecture-store-mark {
   color: var(--sage);
@@ -74,16 +81,20 @@
 .architecture-signal path { stroke: var(--ink); stroke-width: 1; fill: none; }
 .architecture-signal circle[data-signal-shape="packet"] { stroke: var(--ink); stroke-width: 1; }
 
-.architecture-legend {
+.architecture-legend, .architecture-sequence {
   display: flex;
   flex-wrap: wrap;
-  gap: .5rem 1.2rem;
-  padding: 0 clamp(.9rem, 2.3vw, 1.7rem) .85rem;
+  gap: .45rem 1.4rem;
+  margin-top: 1rem;
   color: var(--text-secondary);
-  font: .76rem/1.55 var(--font-mono), monospace;
+  font: .8125rem/1.55 var(--font-mono), monospace;
 }
-.architecture-legend li { display: flex; align-items: center; gap: .45rem; }
-.architecture-legend i { width: 1.35rem; border-top-width: 2px; }
+.architecture-legend li { display: flex; align-items: center; gap: .5rem; }
+.architecture-legend svg { flex: none; }
+.architecture-sequence { gap: .45rem .5rem; margin-top: .7rem; color: var(--text); }
+.architecture-sequence li { display: flex; align-items: center; gap: .4rem; }
+.architecture-sequence li + li::before { margin-right: .1rem; color: var(--muted); content: "\2192"; }
+.architecture-sequence-step { display: grid; flex: none; width: 1.3rem; height: 1.3rem; place-items: center; border-radius: 50%; color: var(--ink); font-weight: 700; line-height: 1; }
 @media (prefers-reduced-motion: reduce) {
   .architecture-signals { display: none; }
   .architecture-node-shape { transition: none; }
