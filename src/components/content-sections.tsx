@@ -68,20 +68,21 @@ export function ProjectBoard({ items }: { items: readonly Project[] }) {
   );
 }
 
-function TimelineGroup({ title, items, professional = false }: { title: string; items: Experience[]; professional?: boolean }) {
+function TimelineGroup({ title, items, numbered = false }: { title: string; items: Experience[]; numbered?: boolean }) {
   if (!items.length) return null;
   return (
     <div>
       <h3 className="timeline-group-title mono-label">{title}</h3>
-      <ol className={professional ? "timeline professional-timeline" : "timeline"}>{items.map(item => (
-        <li key={item.id}>
-          {professional && <PieceIcon piece="pawn" />}
+      {/* A scoresheet read from the latest move down: the newest entry carries the highest number. */}
+      <ol className="timeline" reversed={numbered}>{items.map((item, index) => (
+        <li key={item.id} data-latest={numbered && index === 0 ? "" : undefined}>
+          {numbered && <span className="timeline-move" aria-hidden="true">{items.length - index}.</span>}
           <div className="timeline-header">
             <div>
               <h4>{item.organization}</h4>
               <p className="timeline-role">{item.role}</p>
             </div>
-            <p className="timeline-meta"><span>{item.period}</span><span>{item.location}</span></p>
+            <p className="timeline-meta"><span>{item.period}</span>{item.location && <span>{item.location}</span>}</p>
           </div>
           {item.highlights?.length ? (
             <ul className="timeline-highlights">{item.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
@@ -99,7 +100,7 @@ export function ExperienceTimeline({ jobs, studies }: { jobs: Experience[]; stud
     <section id="experience" data-nav-section aria-labelledby="experience-title" className="section-row">
       <div><p className="section-kicker mono-label">Moves played</p><SectionHeading id="experience-title">{jobs.length ? "Experience" : "Education"}</SectionHeading></div>
       <div className="space-y-8">
-        <TimelineGroup title="Professional experience" items={jobs} professional />
+        <TimelineGroup title="Professional experience" items={jobs} numbered />
         <TimelineGroup title="Education" items={studies} />
       </div>
     </section>

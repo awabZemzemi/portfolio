@@ -29,7 +29,7 @@ export interface Experience {
   role: string;
   organization: string;
   period: string;
-  location: string;
+  location?: string;
   highlights?: string[];
   technologies?: string[];
 }
