@@ -27,7 +27,7 @@ export const aiopsDiagram: Diagram = {
     { id: "records", title: "Cluster evidence", details: ["Pod status · Logs · Events", "Metrics when available"], kind: "store" },
   ],
   edges: [
-    { id: "request", from: "operator", to: "api", flow: "request", signalColor: "#c0a170", offset: -9, label: "POST" },
+    { id: "request", from: "operator", to: "api", flow: "request", signalColor: "var(--flow-gold)", offset: -9, label: "POST" },
     { id: "invoke", from: "api", to: "agent", flow: "request", offset: -9, label: "invoke" },
     { id: "select", from: "agent", to: "tool", flow: "tools", offset: -9, label: "tool call" },
     { id: "dispatch", from: "tool", to: "collector", flow: "tools", offset: -9 },

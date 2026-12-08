@@ -68,7 +68,7 @@ export function createSignalRenderer(viewport: HTMLElement, canvases: SVGSVGElem
         const { x, y } = edge.path.getPointAtLength(edge.length * eased);
         highlight(signal);
         signal.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
-        signal.setAttribute("fill", edge.group.dataset.signalColor ?? "currentColor");
+        signal.style.fill = edge.group.dataset.signalColor ?? "currentColor";
         signal.dataset.shape = edge.group.dataset.signalShapeOverride || cue.signal;
         signal.style.opacity = String(Math.min(1, progress * 13, (1 - progress) * 12));
       }

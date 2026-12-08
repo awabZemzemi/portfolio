@@ -1,12 +1,12 @@
 .project-board {
-  --board-dark: #24372a;
-  --board-ink: #203228;
-  --board-detail: #496052;
+  --board-dark: var(--card-green);
+  --board-ink: var(--card-ink);
+  --board-detail: var(--card-ink-detail);
   --board-padding: clamp(1.15rem, 3.5vw, 3.25rem);
   margin-top: 1.65rem;
   max-width: 1200px;
   margin-inline: auto;
-  border: 1px solid #698172;
+  border: 1px solid var(--card-green-border);
 }
 
 .project-pair {
@@ -25,11 +25,11 @@
 .project-entry {
   grid-template-rows: auto 1fr auto;
   gap: clamp(1.15rem, 2.5vw, 2rem);
-  color: var(--color-paper);
+  color: var(--cream);
   background: var(--board-dark);
 }
 .project-entry > div { align-self: center; }
-.project-category { display: flex; align-items: center; gap: .65rem; color: #d5dfd2; }
+.project-category { display: flex; align-items: center; gap: .65rem; color: var(--card-green-label); }
 .project-entry h3 {
   max-inline-size: 16ch;
   margin-bottom: .8rem;
@@ -38,8 +38,8 @@
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
-.project-description { max-inline-size: 35ch; color: #e0e5dc; line-height: 1.55; }
-.project-tech { margin-top: 1rem; color: #c5d6c6; font: .81rem/1.75 var(--font-mono), monospace; }
+.project-description { max-inline-size: 35ch; color: var(--card-green-text); line-height: 1.55; }
+.project-tech { margin-top: 1rem; color: var(--card-green-tech); font: .81rem/1.75 var(--font-mono), monospace; }
 .project-action {
   display: inline-flex;
   width: fit-content;
@@ -48,25 +48,25 @@
   font-size: .94rem;
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: #a2b6a6;
+  text-decoration-color: var(--card-green-rule);
   text-underline-offset: .25em;
 }
-.project-action svg { flex: none; color: var(--color-gold); transition: transform .2s ease; }
+.project-action svg { flex: none; color: var(--gold); transition: transform .2s ease; }
 
 .project-preview {
   grid-template-rows: auto 1fr;
   align-items: center;
   gap: 1rem;
   color: var(--board-ink);
-  background: var(--color-paper);
+  background: var(--cream);
 }
 .project-preview figcaption { color: var(--board-detail); }
 .project-preview .knowledge-graph-diagram {
-  --knowledge-edge: #536b5a;
-  --knowledge-node: #e5eadf;
-  --knowledge-outline: #748879;
-  --knowledge-text: #203228;
-  --knowledge-relation: #435848;
+  --knowledge-edge: var(--card-ink-line);
+  --knowledge-node: var(--card-node);
+  --knowledge-outline: var(--card-node-border);
+  --knowledge-text: var(--card-ink);
+  --knowledge-relation: var(--card-ink-relation);
   width: 100%;
   max-width: 29rem;
   margin-inline: auto;
@@ -89,8 +89,8 @@
   justify-content: center;
   gap: .15rem;
   padding: clamp(.55rem, 1.1vw, .95rem);
-  border: 1px solid #748879;
-  background: #e5eadf;
+  border: 1px solid var(--card-node-border);
+  background: var(--card-node);
   font-size: clamp(.875rem, 1.45vw, 1.06rem);
   line-height: 1.25;
 }
@@ -103,24 +103,24 @@
   top: 50%;
   left: calc(100% + var(--flow-gap) / 2);
   transform: translate(-50%, -50%);
-  color: #536b5a;
+  color: var(--card-ink-line);
   transition: color .2s ease;
 }
 .project-flow-node:nth-child(2) .project-flow-arrow { top: calc(100% + var(--flow-gap) / 2); left: 50%; }
 .project-flow-node:nth-child(3) .project-flow-arrow { left: calc(var(--flow-gap) / -2); }
 
-.project-pair:is(:hover, :focus-visible) .project-entry { background: #2d4233; }
-.project-pair:is(:hover, :focus-visible) .project-preview { background: #ebe4d5; }
+.project-pair:is(:hover, :focus-visible) .project-entry { background: var(--card-green-hover); }
+.project-pair:is(:hover, :focus-visible) .project-preview { background: var(--card-cream-hover); }
 .project-pair:is(:hover, :focus-visible) .project-action { text-decoration-color: currentColor; }
-.project-pair:is(:hover, :focus-visible) .project-flow-arrow { color: #304b39; }
+.project-pair:is(:hover, :focus-visible) .project-flow-arrow { color: var(--card-ink-strong); }
 .project-preview .knowledge-graph-connections { transition: stroke .2s ease; }
-.project-pair:is(:hover, :focus-visible) .knowledge-graph-connections { stroke: #304b39; }
+.project-pair:is(:hover, :focus-visible) .knowledge-graph-connections { stroke: var(--card-ink-strong); }
 .project-pair:focus-visible { outline: none; }
 .project-pair:focus-visible::after {
   position: absolute;
   inset: 0;
-  border: 2px solid var(--color-paper);
-  box-shadow: inset 0 0 0 2px var(--color-canvas);
+  border: 2px solid var(--cream);
+  box-shadow: inset 0 0 0 2px var(--ink);
   content: "";
   pointer-events: none;
 }
