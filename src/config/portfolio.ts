@@ -131,6 +131,17 @@ export const projects: Project[] = [
 
 export const experience: Experience[] = [
   {
+    id: "vamisec",
+    organization: "VamiSec",
+    role: "AI Engineer (Part-time)",
+    period: "December 2026 – Present",
+    highlights: [
+      "Working on the migration of a multi-tenant GRC knowledge graph from PostgreSQL-derived in-memory graphs to Neo4j, covering graph modelling, synchronization and access control.",
+      "Scope includes ontology design and GraphRAG integration with the existing AI assistant for grounded risk and compliance reasoning.",
+    ],
+    technologies: ["Neo4j", "PostgreSQL", "GraphRAG"],
+  },
+  {
     id: "bit-and-books",
     organization: "Bit&Books Inc.",
     role: "AI Intern",
