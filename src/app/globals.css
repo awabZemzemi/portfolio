@@ -24,7 +24,7 @@
   /* Text and lines */
   --text: #f3efe5;
   --text-secondary: #bbc3b9;
-  --muted: #a0ab9f;
+  --muted: #b1bbaf;
   --border: #343c34;
 
   /* Chessboard */
@@ -128,9 +128,9 @@ code { font-family: var(--font-mono), monospace; }
 
 .mono-label {
   font-family: var(--font-mono), monospace;
-  font-size: .75rem;
+  font-size: .8125rem;
   line-height: 1.5;
-  letter-spacing: .065em;
+  letter-spacing: .08em;
   text-transform: uppercase;
 }
 h1, h2 { font-family: var(--font-display), var(--font-sans), sans-serif; }

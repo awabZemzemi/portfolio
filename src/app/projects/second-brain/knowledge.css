@@ -4,7 +4,7 @@
 .knowledge-overview-evidence > div { min-width: 0; padding: 1.1rem clamp(.8rem, 2vw, 1.5rem); }
 .knowledge-overview-evidence > div:first-child { padding-left: 0; }
 .knowledge-overview-evidence > div + div { border-left: 1px solid var(--border); }
-.knowledge-overview-evidence .mono-label { margin-bottom: .4rem; color: var(--sage); font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; }
+.knowledge-overview-evidence .mono-label { margin-bottom: .4rem; color: var(--sage); }
 .knowledge-overview-evidence p:last-child { color: var(--text-secondary); font-size: .91rem; line-height: 1.5; }
 .knowledge-overview-evidence strong { color: var(--text); font-weight: 600; }
 .knowledge-graph svg { display: block; width: 100%; }
