@@ -21,9 +21,10 @@ export default function Home() {
             <p className="hero-eyebrow mono-label"><span aria-hidden="true" />{profile.eyebrow}</p>
             <h1 id="hero-title">{profile.name}</h1>
             <p className="intro">{profile.introduction}</p>
-            <div className="hero-actions flex flex-wrap gap-x-6 gap-y-1">
+            <p className="availability"><span className="availability-dot" aria-hidden="true" />{profile.availability}</p>
+            <div className="hero-actions">
+              {cv && <a className="button primary" href={cv} download><Download size={17} aria-hidden="true" />Download CV</a>}
               <a className="editorial-link" href={workTarget}>Selected work<ArrowRight size={17} aria-hidden="true" /></a>
-              {cv && <a className="editorial-link" href={cv} download>Download CV<Download size={16} aria-hidden="true" /></a>}
               {links.email && <a className="editorial-link" href={`mailto:${links.email}`}>Email me<Mail size={16} aria-hidden="true" /></a>}
             </div>
           </div>
