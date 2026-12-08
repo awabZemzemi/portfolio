@@ -8,6 +8,8 @@ export interface Project {
   title: string;
   description: string;
   url: string;
+  /** Source repository, linked from the project card. */
+  repository?: string;
   category: string;
   technologies: string[];
   piece: "rook" | "knight" | "pawn";
@@ -59,6 +61,7 @@ export const projects: Project[] = [
   {
     id: aiops.id,
     url: aiops.url,
+    repository: aiops.repository,
     title: aiops.title,
     category: "Infrastructure diagnostics",
     description: "Investigates Kubernetes failures using LangGraph, restricted diagnostic tools, and namespace-scoped authorization.",
@@ -78,6 +81,7 @@ export const projects: Project[] = [
   {
     id: specAssistant.id,
     url: specAssistant.url,
+    repository: specAssistant.repository,
     title: specAssistant.title,
     category: "AI engineering · Information retrieval",
     description: specAssistant.description,
@@ -88,6 +92,7 @@ export const projects: Project[] = [
   {
     id: secondBrain.id,
     url: secondBrain.url,
+    repository: secondBrain.repository,
     title: "Second Brain",
     category: "Knowledge retrieval",
     description: "Combines semantic search and knowledge-graph relationships through LangGraph to answer questions across personal notes.",
@@ -98,6 +103,7 @@ export const projects: Project[] = [
   {
     id: sentinelml.id,
     url: sentinelml.url,
+    repository: sentinelml.repository,
     title: sentinelml.title,
     category: "MLOps · Streaming ML",
     description: "Pairs MLflow-tracked Isolation Forest training with Kafka transaction processing and a registry-backed inference worker.",

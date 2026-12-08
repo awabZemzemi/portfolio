@@ -51,13 +51,13 @@
   --card-green-tech: #c5d6c6;
   --card-green-rule: #a2b6a6;
   --card-ink: #203228;
+  --card-ink-body: #2c3f33;
   --card-ink-detail: #496052;
   --card-ink-line: #536b5a;
   --card-ink-strong: #304b39;
   --card-ink-relation: #435848;
   --card-node: #e5eadf;
   --card-node-border: #748879;
-  --card-cream-hover: #ebe4d5;
 
   /* Architecture diagrams */
   --diagram-panel: #161c17;

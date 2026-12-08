@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ChessKnight, ChessPawn, ChessRook, Download, ExternalLink, Mail } from "lucide-react";
 import { type Experience, type Project, links, profile } from "@/config/portfolio";
+import { GitHubIcon } from "./icons";
 import { ProjectDiagram } from "./project-diagram";
 import "./project-board.css";
 
@@ -35,29 +36,34 @@ export function ProjectBoard({ items }: { items: readonly Project[] }) {
     <section id="projects" data-nav-section aria-labelledby="projects-title" className="content-section">
       <p className="section-kicker mono-label">Case studies</p>
       <SectionHeading id="projects-title">Selected projects</SectionHeading>
-      <ul className="project-board" role="list">{items.map(item => {
+      <ul className="project-board" role="list">{items.map((item, index) => {
         const internal = item.url.startsWith("/") && !item.url.startsWith("//");
         const ProjectLink = internal ? Link : "a";
         const Icon = internal ? ArrowRight : ExternalLink;
         const titleId = `project-title-${item.id}`;
         const actionId = `project-action-${item.id}`;
+        // Tones alternate per card and per section, so the grid still reads as a checkerboard.
+        const [body, preview] = index % 2 ? ["sand", "green"] as const : ["green", "sand"] as const;
 
         return (
-          <li key={item.id}>
-            <ProjectLink className="project-pair" href={item.url} aria-labelledby={`${actionId} ${titleId}`}>
-              <div className="project-entry">
-                <p className="project-category mono-label"><ChessAccent piece={item.piece} />{item.category}</p>
-                <div>
-                  <h3 id={titleId}>{item.title}</h3>
-                  <p className="project-description">{item.description}</p>
-                  <p className="project-tech">{item.technologies.join(" · ")}</p>
-                </div>
-                <span className="project-action" id={actionId}>
-                  {internal ? "Read case study" : "View project"}<Icon size={18} aria-hidden="true" />
-                </span>
-              </div>
-              <ProjectDiagram projectId={item.id} preview={item.preview} />
-            </ProjectLink>
+          <li key={item.id} className={`project-card tone-${body}`}>
+            <ProjectDiagram projectId={item.id} preview={item.preview} tone={preview} />
+            <p className="project-category mono-label"><ChessAccent piece={item.piece} />{item.category}</p>
+            <h3 id={titleId}>{item.title}</h3>
+            <p className="project-description">{item.description}</p>
+            <ul className="project-tech" role="list" aria-label="Technologies">
+              {item.technologies.map(technology => <li key={technology}>{technology}</li>)}
+            </ul>
+            <div className="project-footer">
+              <ProjectLink className="project-link" href={item.url} aria-labelledby={`${actionId} ${titleId}`}>
+                <span id={actionId}>{internal ? "Read case study" : "View project"}</span><Icon size={18} aria-hidden="true" />
+              </ProjectLink>
+              {item.repository && (
+                <a className="project-source" href={item.repository} aria-label="View source on GitHub" aria-describedby={titleId}>
+                  <GitHubIcon size={20} />
+                </a>
+              )}
+            </div>
           </li>
         );
       })}</ul>

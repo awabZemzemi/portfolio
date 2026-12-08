@@ -45,7 +45,7 @@ try {
     if (path === "/") {
       assert.match(html, /<section id="home"[^>]*>[\s\S]*?<section[^>]*aria-labelledby="hero-chess-title"[^>]*>[\s\S]*?aria-label="Chessboard"/);
       assert.doesNotMatch(html, /<footer\b[\s\S]*?Up for a challenge\?/);
-      assert.deepEqual([...html.matchAll(/<a\b[^>]*class="project-pair"[^>]*href="\/projects\/([^"]+)"/g)].map(match => match[1]), [
+      assert.deepEqual([...html.matchAll(/<a\b[^>]*class="project-link"[^>]*href="\/projects\/([^"]+)"/g)].map(match => match[1]), [
         "aiops-agent", "5g-spec-assistant", "second-brain", "sentinelml",
       ]);
     }

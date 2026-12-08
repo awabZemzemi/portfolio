@@ -8,26 +8,18 @@
   text-wrap: balance;
 }
 
-.spec-hero-preview {
-  --board-padding: .95rem;
-  --board-ink: var(--text);
-  --board-detail: var(--text-secondary);
-  margin-bottom: 1.15rem;
-}
+.spec-hero-preview { margin-bottom: 1.15rem; }
 .spec-hero-preview .project-preview {
-  min-height: 0;
-  aspect-ratio: auto;
-  gap: .5rem;
-  background: var(--surface);
+  --tone-bg: var(--surface);
+  --tone-ink: var(--text);
+  --tone-label: var(--text-secondary);
+  --tone-line: var(--pine);
+  --tone-marker: var(--gold);
+  --tone-marker-ink: var(--ink);
+  gap: .8rem;
+  padding: 1rem;
   border: 1px solid var(--border);
 }
-.spec-hero-preview .project-flow { --flow-gap: 1.15rem; }
-.spec-hero-preview .project-flow-node {
-  padding: .55rem;
-  border-color: var(--pine);
-  background: var(--surface-raised);
-}
-.spec-hero-preview .project-flow-arrow { color: var(--gold); }
 
 .spec-metrics {
   display: grid;
