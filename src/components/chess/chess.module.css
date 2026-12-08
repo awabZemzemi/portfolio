@@ -38,7 +38,224 @@
 }
 
 .feedback {
-  margin-top: .55rem;
+  min-height: 1.6rem;
+  margin-top: .35rem;
+}
+
+/* Difficulty and orientation. */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .55rem;
+}
+
+.levels {
+  display: inline-flex;
+  border: 1px solid var(--border);
+}
+
+.levels button {
+  min-height: 32px;
+  padding: .15rem .7rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font: .75rem/1.5 var(--font-mono), monospace;
+  letter-spacing: .04em;
+}
+
+.levels button + button {
+  border-left: 1px solid var(--border);
+}
+
+.levels button:hover {
+  color: var(--text);
+}
+
+.levels button[aria-checked="true"] {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.flip {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.flip:hover,
+.flip[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--text);
+}
+
+:is(.levels button, .flip, .reset, .retry, .promotion button, .moves):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* A player's row: name, captured pieces, material lead. Fixed height, so captures never move the board. */
+.tray {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  height: 1.7rem;
+  color: var(--muted);
+  font: .75rem/1 var(--font-mono), monospace;
+  letter-spacing: .04em;
+}
+
+.trayName {
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.trayPieces {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.trayPiece {
+  --piece-body: var(--piece-white);
+  --piece-edge: var(--piece-white-outline);
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-right: -.22rem;
+  overflow: visible;
+}
+
+.trayPiece[data-side="b"] {
+  --piece-body: var(--piece-black);
+  --piece-edge: var(--piece-black-outline);
+}
+
+.trayPiece [data-layer="outline"] { fill: var(--piece-edge); stroke: var(--piece-edge); stroke-width: 3; stroke-linejoin: round; }
+.trayPiece [data-layer="body"] { fill: var(--piece-body); }
+.trayPiece [data-layer="detail"] { fill: none; stroke: var(--piece-edge); stroke-width: 1.3; }
+
+.trayLead {
+  margin-left: .6rem;
+  color: var(--text-secondary);
+}
+
+.thinking {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .16rem;
+  margin-left: auto;
+  color: var(--gold);
+}
+
+.thinking i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .thinking i { animation: thinking 1.1s ease-in-out infinite; }
+  .thinking i:nth-child(2) { animation-delay: .15s; }
+  .thinking i:nth-child(3) { animation-delay: .3s; }
+}
+
+@keyframes thinking {
+  0%, 60%, 100% { opacity: .25; }
+  30% { opacity: 1; }
+}
+
+.boardWrap {
+  position: relative;
+  container-type: inline-size;
+}
+
+/* Result banner: the wager from the tagline, settled. */
+.result {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: 1.25rem;
+  background: color-mix(in srgb, var(--ink) 84%, transparent);
+  text-align: center;
+}
+
+.resultTitle {
+  max-width: 15ch;
+  color: var(--cream);
+  font: 600 clamp(1.3rem, 2.2vw, 1.6rem)/1.15 var(--font-display), var(--font-sans), sans-serif;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.resultDetail {
+  color: var(--sand);
+  font-size: .84rem;
+}
+
+.resultActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .2rem;
+  margin-top: .5rem;
+}
+
+.result .reset {
+  color: var(--sand);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .result { animation: result-in .32s ease-out both; }
+}
+
+@keyframes result-in {
+  from { opacity: 0; }
+}
+
+/* Scoresheet: four rows are visible, the rest scroll. */
+.moves {
+  height: 5.5rem;
+  margin-top: .45rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: .8125rem/1.35rem var(--font-mono), monospace;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pine) transparent;
+}
+
+.moves li {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr 1fr;
+  padding-inline: .6rem;
+}
+
+.moves li:nth-child(even) {
+  background: var(--surface-raised);
+}
+
+.moves li[data-latest] span:last-child:not(:empty),
+.moves li[data-latest] span:nth-child(2):has(+ span:empty) {
+  color: var(--gold);
+}
+
+.moveNumber,
+.movesEmpty {
+  color: var(--muted);
 }
 
 .subtitle,
@@ -187,6 +404,11 @@
 .square[data-tone="dark"] > :is(.rank, .file) { color: var(--coord-on-dark); }
 .rank { top: 2px; left: 3px; }
 .file { right: 3px; bottom: 2px; }
+
+/* On a small board the labels would sit on the pieces; every square still has its name for assistive tech. */
+@container (max-width: 17.5rem) {
+  .rank, .file { display: none; }
+}
 
 .destination,
 .capture {

@@ -28,7 +28,7 @@ export default function Home() {
               {links.email && <a className="editorial-link" href={`mailto:${links.email}`}>Email me<Mail size={16} aria-hidden="true" /></a>}
             </div>
           </div>
-          <ChessGame />
+          <ChessGame cv={cv} email={links.email} />
         </section>
         <ProjectBoard items={projects} />
         <ExperienceTimeline jobs={experience} studies={education} />
