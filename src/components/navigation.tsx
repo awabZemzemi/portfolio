@@ -19,7 +19,7 @@ export function Navigation({ hasProjects, hasExperience, projectPage = false }: 
       const atBottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
       setActive(atBottom ? "contact" : last?.id ?? "home");
     }
-    const desktop = window.matchMedia("(min-width: 761px)");
+    const desktop = window.matchMedia("(min-width: 768px)");
     const closeMenu = () => setOpen(false);
     update();
     desktop.addEventListener("change", closeMenu);

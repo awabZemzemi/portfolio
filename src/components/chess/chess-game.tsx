@@ -1,12 +1,15 @@
 "use client";
 
 import { Chess, type Square } from "chess.js";
+import { ChessKnight, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { isChessMove, MAX_GAME_PLIES, PROMOTIONS, type ChessMove } from "@/lib/chess-game";
 import { ChessBoard, focusSquare, pieceNames } from "./chess-board";
 import styles from "./chess.module.css";
 
 const BOT_MOVE_PAUSE_MS = 400;
+const COMPACT_QUERY = "(max-width: 767px)";
+const FOCUSABLE = 'button:not([disabled]):not([tabindex="-1"]), a[href], [tabindex="0"]';
 
 function waitForBotPace(startedAt: number, signal: AbortSignal) {
   const remaining = BOT_MOVE_PAUSE_MS - (performance.now() - startedAt);
@@ -45,9 +48,65 @@ export default function ChessGame() {
   const [promotion, setPromotion] = useState<ChessMove | null>(null);
   const [waiting, setWaiting] = useState(false);
   const [failed, setFailed] = useState(false);
+  // Below 768px the board lives in a bottom sheet, opened from a button in the hero.
+  const [compact, setCompact] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const request = useRef<AbortController | null>(null);
   const grid = useRef<HTMLDivElement>(null);
   const firstPromotion = useRef<HTMLButtonElement>(null);
+  const sheet = useRef<HTMLDivElement>(null);
+  const launcher = useRef<HTMLButtonElement>(null);
+  const closer = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const query = window.matchMedia(COMPACT_QUERY);
+    const sync = () => {
+      setCompact(query.matches);
+      if (!query.matches) setSheetOpen(false);
+    };
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+
+  const modal = compact && sheetOpen;
+  useEffect(() => {
+    if (!modal) return;
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = "hidden";
+    closer.current?.focus({ preventScroll: true });
+    return () => { root.style.overflow = previous; };
+  }, [modal]);
+
+  function closeSheet() {
+    setSheetOpen(false);
+    launcher.current?.focus({ preventScroll: true });
+  }
+
+  /** Keeps Tab inside the open sheet and lets Escape close it once nothing on the board is pending. */
+  function trapFocus(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (!modal) return;
+    if (event.key === "Escape") {
+      if (promotion) return;
+      event.stopPropagation();
+      if (selected) setSelected(null);
+      else closeSheet();
+      return;
+    }
+    if (event.key !== "Tab" || !sheet.current) return;
+    const focusable = Array.from(sheet.current.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(element => element.getClientRects().length > 0);
+    const first = focusable[0];
+    const last = focusable.at(-1);
+    if (!first || !last) return;
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 
   useEffect(() => () => {
     const pending = request.current;
@@ -153,6 +212,24 @@ export default function ChessGame() {
 
   return (
     <section className={styles.game} aria-labelledby="hero-chess-title">
+      <div className={styles.launch}>
+        <button ref={launcher} className="button secondary" type="button" aria-haspopup="dialog" aria-expanded={sheetOpen} aria-controls="chess-sheet" onClick={() => setSheetOpen(true)}>
+          <ChessKnight size={18} strokeWidth={1.5} aria-hidden="true" />Play me at chess
+        </button>
+        <p aria-hidden="true">If I win, you hire me. If you win, I&apos;ll settle for an interview.</p>
+      </div>
+      {modal && <div className={styles.backdrop} onClick={closeSheet} />}
+      <div
+        ref={sheet}
+        id="chess-sheet"
+        className={styles.sheet}
+        data-open={sheetOpen || undefined}
+        role={modal ? "dialog" : undefined}
+        aria-modal={modal || undefined}
+        aria-labelledby={modal ? "hero-chess-title" : undefined}
+        onKeyDown={trapFocus}
+      >
+      <button ref={closer} className={styles.close} type="button" aria-label="Close the chess board" onClick={closeSheet}><X size={20} aria-hidden="true" /></button>
       <div className={styles.heading}>
         <h2 id="hero-chess-title">Up for a challenge?</h2>
         <button className={styles.reset} type="button" onClick={newGame}>New game</button>
@@ -188,6 +265,7 @@ export default function ChessGame() {
           if (lastMove) focusSquare(grid.current, lastMove.to);
           void requestBotMove(history);
         }}>Retry bot move</button>}
+      </div>
       </div>
     </section>
   );
