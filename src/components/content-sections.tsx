@@ -1,21 +1,15 @@
 import Link from "next/link";
-import { ArrowRight, ChessKnight, ChessPawn, ChessRook, Download, ExternalLink, Mail } from "lucide-react";
+import { ArrowRight, Download, ExternalLink, Mail } from "lucide-react";
 import { type Experience, type Project, links, profile } from "@/config/portfolio";
 import { GitHubIcon } from "./icons";
+import { PieceIcon, pieceNames } from "./piece-icon";
 import { ProjectDiagram } from "./project-diagram";
 import "./project-board.css";
-
-const chessPieces = { rook: ChessRook, knight: ChessKnight, pawn: ChessPawn };
-
-function ChessAccent({ piece }: { piece: keyof typeof chessPieces }) {
-  const Icon = chessPieces[piece];
-  return <Icon className="chess-accent" size={18} strokeWidth={1.5} aria-hidden="true" focusable="false" />;
-}
 
 function SectionHeading({ id, children }: { id: string; children: string }) {
   return (
     <h2 id={id} className="section-heading">
-      <ChessAccent piece="rook" />
+      <PieceIcon piece="rook" />
       <span>{children}</span>
     </h2>
   );
@@ -24,7 +18,7 @@ function SectionHeading({ id, children }: { id: string; children: string }) {
 export function About() {
   return (
     <section id="about" data-nav-section aria-labelledby="about-title" className="section-row">
-      <div><p className="section-kicker mono-label">About</p><SectionHeading id="about-title">Engineering interests</SectionHeading></div>
+      <div><p className="section-kicker mono-label">Style of play</p><SectionHeading id="about-title">Engineering interests</SectionHeading></div>
       <div className="section-copy space-y-4">{profile.about.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
     </section>
   );
@@ -34,7 +28,7 @@ export function ProjectBoard({ items }: { items: readonly Project[] }) {
   if (!items.length) return null;
   return (
     <section id="projects" data-nav-section aria-labelledby="projects-title" className="content-section">
-      <p className="section-kicker mono-label">Case studies</p>
+      <p className="section-kicker mono-label">Middlegame · Case studies</p>
       <SectionHeading id="projects-title">Selected projects</SectionHeading>
       <ul className="project-board" role="list">{items.map((item, index) => {
         const internal = item.url.startsWith("/") && !item.url.startsWith("//");
@@ -48,7 +42,10 @@ export function ProjectBoard({ items }: { items: readonly Project[] }) {
         return (
           <li key={item.id} className={`project-card tone-${body}`}>
             <ProjectDiagram projectId={item.id} preview={item.preview} tone={preview} />
-            <p className="project-category mono-label"><ChessAccent piece={item.piece} />{item.category}</p>
+            <p className="project-category mono-label">
+              <span className="piece-tip"><PieceIcon piece={item.piece} /><span className="piece-tip-text">{pieceNames[item.piece]}: {item.pieceNote}</span></span>
+              {item.category}
+            </p>
             <h3 id={titleId}>{item.title}</h3>
             <p className="project-description">{item.description}</p>
             <ul className="project-tech" role="list" aria-label="Technologies">
@@ -78,7 +75,7 @@ function TimelineGroup({ title, items, professional = false }: { title: string; 
       <h3 className="timeline-group-title mono-label">{title}</h3>
       <ol className={professional ? "timeline professional-timeline" : "timeline"}>{items.map(item => (
         <li key={item.id}>
-          {professional && <ChessAccent piece="pawn" />}
+          {professional && <PieceIcon piece="pawn" />}
           <div className="timeline-header">
             <div>
               <h4>{item.organization}</h4>
@@ -100,7 +97,7 @@ export function ExperienceTimeline({ jobs, studies }: { jobs: Experience[]; stud
   if (!jobs.length && !studies.length) return null;
   return (
     <section id="experience" data-nav-section aria-labelledby="experience-title" className="section-row">
-      <div><p className="section-kicker mono-label">Background</p><SectionHeading id="experience-title">{jobs.length ? "Experience" : "Education"}</SectionHeading></div>
+      <div><p className="section-kicker mono-label">Moves played</p><SectionHeading id="experience-title">{jobs.length ? "Experience" : "Education"}</SectionHeading></div>
       <div className="space-y-8">
         <TimelineGroup title="Professional experience" items={jobs} professional />
         <TimelineGroup title="Education" items={studies} />
@@ -118,7 +115,7 @@ export function Contact({ cv }: { cv?: string }) {
   ].filter(item => item.href);
   return (
     <section id="contact" data-nav-section aria-labelledby="contact-title" className="section-row">
-      <div><p className="section-kicker mono-label">Contact</p><SectionHeading id="contact-title">Let’s talk systems.</SectionHeading></div>
+      <div><p className="section-kicker mono-label">Endgame</p><SectionHeading id="contact-title">Let’s talk systems.</SectionHeading></div>
       <div className="space-y-5"><p className="section-copy">Working on an agent that needs a reliable backend? I’d love to hear about the engineering decisions behind it.</p>
       {contacts.length > 0 && <ul className="flex flex-wrap gap-3">{contacts.map(({ label, href, icon: Icon, download }) => <li key={label}><a className="button secondary" href={href} download={download}><Icon size={16} aria-hidden="true" />{label}</a></li>)}</ul>}</div>
     </section>

@@ -121,6 +121,30 @@
 
 .project-category { display: flex; align-items: center; gap: .6rem; padding-top: var(--card-pad); color: var(--tone-label); }
 .project-category .chess-accent { color: var(--tone-accent); }
+
+/* The piece explains itself on hover, and when the card's link has keyboard focus. */
+.piece-tip { position: relative; z-index: 2; display: inline-flex; margin: -.4rem; padding: .4rem; cursor: help; }
+.piece-tip-text {
+  position: absolute;
+  bottom: calc(100% + .1rem);
+  left: 0;
+  width: max-content;
+  max-width: 15rem;
+  padding: .35rem .6rem;
+  border: 1px solid var(--pine);
+  background: var(--ink);
+  color: var(--cream);
+  font: 500 .8125rem/1.35 var(--font-sans), sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0;
+  pointer-events: none;
+}
+.piece-tip:hover .piece-tip-text,
+.project-card:has(.project-link:focus-visible) .piece-tip-text { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .piece-tip-text { transition: opacity .15s ease-out; }
+}
 .project-card h3 {
   padding-top: .65rem;
   font: 600 clamp(1.6rem, 2.3vw, 1.95rem)/1.08 var(--font-display), var(--font-sans), sans-serif;

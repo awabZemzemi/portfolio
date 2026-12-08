@@ -2,6 +2,7 @@ import { secondBrain } from "./second-brain";
 import { aiops } from "./aiops";
 import { sentinelml } from "./sentinelml";
 import { specAssistant } from "./5g-spec-assistant";
+import type { Piece } from "@/components/piece-icon";
 
 export interface Project {
   id: string;
@@ -12,7 +13,9 @@ export interface Project {
   repository?: string;
   category: string;
   technologies: string[];
-  piece: "rook" | "knight" | "pawn";
+  /** The chess piece shown on the card, and the short note in its tooltip. */
+  piece: Piece;
+  pieceNote: string;
   preview: ProjectPreview;
 }
 
@@ -41,7 +44,7 @@ interface PersonalLinks {
 
 export const profile = {
   name: "Awab Zemzemi",
-  eyebrow: "AI engineering · Software systems",
+  eyebrow: "Opening · AI engineering · Software systems",
   availability: "Open to PFE internships · Feb 2027",
   introduction: "I’m a final-year engineering student at INSAT. I build AI agents, retrieval systems, and the Python services and infrastructure that run them.",
   about: [
@@ -67,6 +70,7 @@ export const projects: Project[] = [
     description: "Investigates Kubernetes failures using LangGraph, restricted diagnostic tools, and namespace-scoped authorization.",
     technologies: ["LangGraph", "FastAPI", "Kubernetes", "RBAC"],
     piece: "rook",
+    pieceNote: "guards the infrastructure",
     preview: {
       kind: "flow",
       title: "Investigation flow",
@@ -86,7 +90,8 @@ export const projects: Project[] = [
     category: "AI engineering · Information retrieval",
     description: specAssistant.description,
     technologies: ["Voyage AI", "Qdrant", "BM25", "Gemini"],
-    piece: "rook",
+    piece: "queen",
+    pieceNote: "covers the whole board",
     preview: specAssistant.preview,
   },
   {
@@ -98,6 +103,7 @@ export const projects: Project[] = [
     description: "Combines semantic search and knowledge-graph relationships through LangGraph to answer questions across personal notes.",
     technologies: ["LangGraph", "Neo4j", "ChromaDB", "LangSmith"],
     piece: "knight",
+    pieceNote: "connects ideas in non-linear jumps",
     preview: { kind: "knowledge-graph", title: "Knowledge graph schema" },
   },
   {
@@ -108,7 +114,8 @@ export const projects: Project[] = [
     category: "MLOps · Streaming ML",
     description: "Pairs MLflow-tracked Isolation Forest training with Kafka transaction processing and a registry-backed inference worker.",
     technologies: ["Kafka", "Python", "MLflow", "Docker", "Jenkins"],
-    piece: "pawn",
+    piece: "bishop",
+    pieceNote: "spots what moves on the diagonal",
     preview: {
       kind: "flow",
       title: "Transaction scoring pipeline",
