@@ -1,6 +1,6 @@
 .game {
   width: 100%;
-  max-width: 18.5rem;
+  max-width: 22.2rem;
 }
 
 .heading {
@@ -76,7 +76,9 @@
 
 .board {
   width: 100%;
+  padding: 5px;
   border: 1px solid var(--border);
+  background: var(--board-frame);
   user-select: none;
 }
 
@@ -91,21 +93,32 @@
   width: 100%;
   aspect-ratio: 1;
   place-items: center;
-  color: var(--cream);
-  background: var(--square-light);
+  background-color: var(--square-light);
   cursor: pointer;
 }
 
 .square[data-tone="dark"] {
-  background: var(--square-dark);
+  background-color: var(--square-dark);
 }
 
 .square[aria-disabled="true"] {
   cursor: default;
 }
 
+/* Last move: both squares carry a translucent gold wash. */
 .square[data-last] {
-  box-shadow: inset 0 0 0 1px var(--square-last);
+  background-image: linear-gradient(var(--square-last), var(--square-last));
+}
+
+/* Selected piece: a gold inset border, plus a wash so it never relies on the border alone. */
+.square[data-selected] {
+  background-image: linear-gradient(var(--square-selected), var(--square-selected));
+  box-shadow: inset 0 0 0 3px var(--gold);
+}
+
+/* Check: a glow centred on the king. */
+.square[data-check] {
+  background-image: radial-gradient(circle, var(--square-check) 0%, color-mix(in srgb, var(--square-check) 55%, transparent) 48%, transparent 74%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -120,49 +133,60 @@
 }
 
 @keyframes bot-arrival {
-  from { opacity: .2; }
+  from { opacity: .25; }
   to { opacity: 0; }
 }
 
-.square[data-tone][data-check] {
-  background: var(--square-check);
-}
-
-.square[data-selected] {
-  box-shadow: inset 0 0 0 2px var(--gold);
-}
-
+/* Keyboard cursor: gold outside, ink inside, so it reads on both square tones. */
 .square:focus-visible {
   z-index: 1;
-  outline: 2px solid var(--cream);
-  outline-offset: -5px;
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px var(--ink);
 }
 
+/* White is solid cream with an ink edge; Black is solid ink with a cream edge. */
 .piece {
-  width: 62%;
-  height: 62%;
+  --piece-body: var(--piece-white);
+  --piece-edge: var(--piece-white-outline);
+  width: 86%;
+  height: 86%;
   pointer-events: none;
-}
-
-.piece[data-side="w"] {
-  color: var(--piece-white);
-  fill: var(--piece-white-fill);
+  overflow: visible;
 }
 
 .piece[data-side="b"] {
-  color: var(--piece-black);
-  fill: var(--piece-black-fill);
+  --piece-body: var(--piece-black);
+  --piece-edge: var(--piece-black-outline);
+}
+
+.piece [data-layer="outline"] {
+  fill: var(--piece-edge);
+  stroke: var(--piece-edge);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+
+.piece [data-layer="body"] { fill: var(--piece-body); }
+
+.piece [data-layer="detail"] {
+  fill: none;
+  stroke: var(--piece-edge);
+  stroke-width: 1.3;
+  stroke-linecap: round;
 }
 
 .rank,
 .file {
   position: absolute;
   pointer-events: none;
-  font: 500 .56rem/1 var(--font-mono), monospace;
+  color: var(--coord-on-light);
+  font: 500 .6875rem/1 var(--font-mono), monospace;
 }
 
-.rank { top: 3px; left: 3px; }
-.file { right: 3px; bottom: 3px; }
+.square[data-tone="dark"] > :is(.rank, .file) { color: var(--coord-on-dark); }
+.rank { top: 2px; left: 3px; }
+.file { right: 3px; bottom: 2px; }
 
 .destination,
 .capture {
@@ -171,15 +195,19 @@
   border-radius: 50%;
 }
 
+/* Legal move: a gold dot with an ink edge, legible on both square tones. */
 .destination {
-  width: 26%;
+  width: 28%;
   aspect-ratio: 1;
-  background: var(--gold);
+  border: 1.5px solid var(--ink);
+  background: var(--square-move);
 }
 
+/* Legal capture: a ring around the piece. */
 .capture {
-  inset: 9%;
-  border: 2px solid var(--gold);
+  inset: 5%;
+  border: 3px solid var(--square-move);
+  box-shadow: 0 0 0 1.5px var(--ink), inset 0 0 0 1.5px var(--ink);
 }
 
 @media (max-width: 760px) {

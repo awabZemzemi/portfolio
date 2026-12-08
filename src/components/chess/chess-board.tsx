@@ -1,10 +1,9 @@
 import { type Chess, type Square } from "chess.js";
-import { ChessBishop, ChessKing, ChessKnight, ChessPawn, ChessQueen, ChessRook } from "lucide-react";
 import { useState, type KeyboardEvent, type RefObject } from "react";
 import type { ChessMove } from "@/lib/chess-game";
+import { ChessPiece } from "./pieces";
 import styles from "./chess.module.css";
 
-const icons = { p: ChessPawn, n: ChessKnight, b: ChessBishop, r: ChessRook, q: ChessQueen, k: ChessKing };
 export const pieceNames = { p: "Pawn", n: "Knight", b: "Bishop", r: "Rook", q: "Queen", k: "King" };
 
 export function focusSquare(grid: HTMLElement | null, square: Square) {
@@ -51,7 +50,6 @@ export function ChessBoard({ game, selected, targets, lastMove, locked, grid, on
             const file = "abcdefgh"[column];
             const rank = 8 - rowIndex;
             const square = `${file}${rank}` as Square;
-            const Icon = piece && icons[piece.type];
             const legal = targets.has(square);
             const checkedKing = check && piece?.type === "k" && piece.color === game.turn();
             const occupant = piece ? `${piece.color === "w" ? "White" : "Black"} ${pieceNames[piece.type].toLowerCase()}` : "empty";
@@ -76,7 +74,7 @@ export function ChessBoard({ game, selected, targets, lastMove, locked, grid, on
                 >
                   {column === 0 && <span aria-hidden="true" className={styles.rank}>{rank}</span>}
                   {rowIndex === 7 && <span aria-hidden="true" className={styles.file}>{file}</span>}
-                  {Icon && <Icon className={styles.piece} data-side={piece.color} strokeWidth={1.7} aria-hidden="true" />}
+                  {piece && <ChessPiece className={styles.piece} type={piece.type} side={piece.color} />}
                   {legal && <span aria-hidden="true" className={piece ? styles.capture : styles.destination} />}
                 </button>
               </div>

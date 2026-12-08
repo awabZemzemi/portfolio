@@ -26,14 +26,19 @@
   --border: #343c34;
 
   /* Chessboard */
-  --square-light: #3b5042;
-  --square-dark: #202b23;
-  --square-check: #734a3d;
-  --square-last: #a98c62;
-  --piece-white: #f3efe5;
-  --piece-white-fill: #f3efe51a;
-  --piece-black: #a9b8a7;
-  --piece-black-fill: #121713;
+  --square-light: #74927b;
+  --square-dark: #2b3f31;
+  --square-last: color-mix(in srgb, var(--gold) 45%, transparent);
+  --square-selected: color-mix(in srgb, var(--gold) 30%, transparent);
+  --square-check: #d9573b;
+  --square-move: var(--gold);
+  --board-frame: #1b251e;
+  --coord-on-light: var(--ink);
+  --coord-on-dark: var(--cream);
+  --piece-white: var(--cream);
+  --piece-white-outline: var(--ink);
+  --piece-black: #161c17;
+  --piece-black-outline: var(--cream);
 
   /* Project cards */
   --card-green: #24372a;
@@ -131,7 +136,7 @@ h1 { font-size: clamp(2.45rem, 5.2vw, 4.55rem); line-height: 1.02; letter-spacin
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(13.5rem, 25vw, 18.5rem);
+  grid-template-columns: minmax(0, 1fr) clamp(14.5rem, 30vw, 22.2rem);
   align-items: center;
   gap: clamp(1.75rem, 4vw, 4rem);
   padding-block: clamp(3.7rem, 6vw, 5.8rem) clamp(3rem, 5vw, 4.25rem);
