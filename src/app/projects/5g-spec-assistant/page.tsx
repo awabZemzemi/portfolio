@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArchitecturePlayer } from "@/components/architecture/architecture-player";
 import { specAnswering, specIndexing } from "@/components/architecture/spec-assistant-data";
 import { Navigation } from "@/components/navigation";
 import { ProjectDiagram } from "@/components/project-diagram";
-import { StudyOverview, StudySources } from "@/components/study-overview";
+import { StudyOverview, StudyPager, StudySources } from "@/components/study-overview";
+import { StudyToc } from "@/components/study-toc";
 import { StudyReveal } from "@/components/study-reveal";
 import { specAssistant as project } from "@/config/5g-spec-assistant";
 import { education, experience, profile } from "@/config/portfolio";
@@ -29,6 +29,7 @@ export default function SpecAssistantStudy() {
       <a className="skip-link" href="#main">Skip to content</a>
       <Navigation hasProjects hasExperience={Boolean(experience.length || education.length)} projectPage />
       <main id="main" className="shell study spec-study" tabIndex={-1}>
+        <StudyToc />
         <StudyOverview
           summary={project.summary}
           title={project.title}
@@ -150,7 +151,7 @@ export default function SpecAssistantStudy() {
         </section>
 
         <StudySources sources={project.sources} />
-        <footer className="study-footer"><Link href="/#projects">Back to selected projects</Link></footer>
+        <StudyPager current={project.id} />
       </main>
     </>
   );

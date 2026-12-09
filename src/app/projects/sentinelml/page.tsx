@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { CodeBlock } from "@/components/code-block";
 import { Navigation } from "@/components/navigation";
-import { StudyOverview, StudyDecisions, StudySources } from "@/components/study-overview";
+import { StudyOverview, StudyDecisions, StudyPager, StudySources } from "@/components/study-overview";
+import { StudyToc } from "@/components/study-toc";
 import { StudyReveal } from "@/components/study-reveal";
 import { ArchitecturePlayer } from "@/components/architecture/architecture-player";
 import { sentinelSystem } from "@/components/architecture/sentinel-data";
@@ -25,6 +25,7 @@ export default function SentinelStudy() {
     <a className="skip-link" href="#main">Skip to content</a>
     <Navigation hasProjects hasExperience={Boolean(education.length || experience.length)} projectPage />
     <main id="main" className="shell study sentinel-study" tabIndex={-1}>
+      <StudyToc />
       <StudyOverview summary={project.summary} title={project.title} category={project.category} objective={project.description} objectiveLabel="Project purpose" technologies={project.technologies} contribution={project.contribution} repository={project.repository} repositories={project.repositories}>
         <p className="sentinel-subtitle">{project.subtitle}</p>
         <div className="sentinel-pipelines" aria-label="Two connected pipelines">
@@ -94,7 +95,7 @@ is_anomaly = anomaly_score >= self.threshold`} /><p className="section-copy">The
       </section>
       <section className="section-row"><h2>Technology stack</h2><dl className="study-stack">{project.stack.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></section>
       <StudySources sources={project.sources} />
-      <footer className="study-footer"><Link href="/#projects">Back to selected projects</Link></footer>
+      <StudyPager current={project.id} />
     </main>
   </>;
 }

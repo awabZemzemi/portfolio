@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { KnowledgeEvidence } from "@/components/knowledge-evidence";
-import { StudyDecisions, StudyOverview, StudySources } from "@/components/study-overview";
+import { StudyDecisions, StudyOverview, StudyPager, StudySources } from "@/components/study-overview";
+import { StudyToc } from "@/components/study-toc";
 import { KnowledgeGraph } from "@/components/knowledge-graph";
 import { KnowledgeWorkflows, RetrievalComparison } from "@/components/knowledge-workflows";
 import { Navigation } from "@/components/navigation";
@@ -24,6 +24,7 @@ export default function SecondBrainStudy() {
     <a className="skip-link" href="#main">Skip to content</a>
     <Navigation hasProjects hasExperience={Boolean(experience.length || education.length)} projectPage />
     <main id="main" className="shell study knowledge-study" tabIndex={-1}>
+      <StudyToc />
       <StudyOverview
         summary={project.summary}
         title="Second Brain"
@@ -73,7 +74,7 @@ export default function SecondBrainStudy() {
         <dl className="study-stack">{project.stack.map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       </section>
       <StudySources sources={[...project.sources, ...project.mcpSources]} />
-      <footer className="study-footer"><Link href="/#projects">Back to selected projects</Link></footer>
+      <StudyPager current={project.id} />
     </main>
   </>;
 }

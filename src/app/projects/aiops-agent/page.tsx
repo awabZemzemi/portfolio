@@ -1,9 +1,9 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { AiopsArchitecture } from "@/components/aiops-architecture";
 import { AiopsEvidence, AiopsValidation } from "@/components/aiops-evidence";
 import { Navigation } from "@/components/navigation";
-import { StudyDecisions, StudyOverview, StudySources } from "@/components/study-overview";
+import { StudyDecisions, StudyOverview, StudyPager, StudySources } from "@/components/study-overview";
+import { StudyToc } from "@/components/study-toc";
 import { aiops } from "@/config/aiops";
 import { siteOrigin } from "@/config/site";
 import { education, experience, profile } from "@/config/portfolio";
@@ -25,6 +25,7 @@ export default function AiopsStudy() {
       <a className="skip-link" href="#main">Skip to content</a>
       <Navigation hasProjects hasExperience={Boolean(experience.length || education.length)} projectPage />
       <main id="main" className="shell study aiops-study" tabIndex={-1}>
+        <StudyToc />
         <StudyOverview
           summary={aiops.summary}
           title={aiops.title}
@@ -44,7 +45,7 @@ export default function AiopsStudy() {
         <AiopsValidation />
         <section className="section-row"><h2>Technology stack</h2><dl className="study-stack">{aiops.stack.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></section>
         <StudySources sources={aiops.sources} />
-        <footer className="study-footer"><Link href="/#projects">Back to selected projects</Link></footer>
+        <StudyPager current={aiops.id} />
       </main>
     </>
   );

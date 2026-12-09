@@ -1,4 +1,5 @@
 import { CodeBlock } from "./code-block";
+import { StudyAccordion } from "./study-overview";
 import { StudyReveal } from "./study-reveal";
 import capture from "../../docs/aiops-demo/evidence.json";
 
@@ -71,11 +72,11 @@ export function AiopsValidation() {
   return (
     <section className="section-row" aria-labelledby="validation-title">
       <h2 id="validation-title">Validation</h2>
-      <div className="study-decisions">
-        <div><h3>Offline automated tests</h3><p>{offlineSuite.passed} tests passed in the audited local run. They cover graph routing, API authorization, error responses, log redaction, and Helm RBAC templates with mocked model and cluster dependencies. GitHub Actions is configured to run offline checks.</p></div>
-        <div><h3>Kind integration</h3><p>The separately run, opt-in <code>test_crash_demo</code> test {liveIntegration.status} against the local lab. It confirms that the restricted collector returns a serializable report for the failing Pod, including its container logs.</p></div>
-        <div><h3>Security verification</h3><p>Live access reviews allowed the lab ServiceAccount to read Pod logs in <code>aiops</code>. Kubernetes denied Pod deletion there and Pod listing in <code>default</code>. No deletion was attempted.</p></div>
-      </div>
+      <StudyAccordion items={[
+        ["Offline automated tests", <>{offlineSuite.passed} tests passed in the audited local run. They cover graph routing, API authorization, error responses, log redaction, and Helm RBAC templates with mocked model and cluster dependencies. GitHub Actions is configured to run offline checks.</>],
+        ["Kind integration", <>The separately run, opt-in <code>test_crash_demo</code> test {liveIntegration.status} against the local lab. It confirms that the restricted collector returns a serializable report for the failing Pod, including its container logs.</>],
+        ["Security verification", <>Live access reviews allowed the lab ServiceAccount to read Pod logs in <code>aiops</code>. Kubernetes denied Pod deletion there and Pod listing in <code>default</code>. No deletion was attempted.</>],
+      ]} />
     </section>
   );
 }

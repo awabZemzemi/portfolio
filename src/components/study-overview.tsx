@@ -1,8 +1,10 @@
 import { StudyReveal } from "./study-reveal";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { projects } from "@/config/portfolio";
 import { GitHubIcon } from "./icons";
+import { PieceIcon } from "./piece-icon";
 
 type Source = { label: string; path: string; href: string };
 
@@ -98,14 +100,46 @@ export function StudyOverview({ title, subtitle, category, objective, objectiveL
   );
 }
 
+/** Collapsible entries; the first one starts open so the section never looks empty. */
+export function StudyAccordion({ items }: { items: readonly (readonly [string, ReactNode])[] }) {
+  return (
+    <StudyReveal className="study-decisions study-accordion">
+      {items.map(([label, body], index) => (
+        <details key={label} open={index === 0}>
+          <summary><h3>{label}</h3></summary>
+          <p>{body}</p>
+        </details>
+      ))}
+    </StudyReveal>
+  );
+}
+
 export function StudyDecisions({ items }: { items: readonly (readonly [string, string])[] }) {
   return (
     <section className="section-row" aria-labelledby="decisions-title">
       <h2 id="decisions-title">Engineering decisions</h2>
-      <StudyReveal className="study-decisions">
-        {items.map(([label, body]) => <div key={label}><h3>{label}</h3><p>{body}</p></div>)}
-      </StudyReveal>
+      <StudyAccordion items={items} />
     </section>
+  );
+}
+
+/** Previous and next case study, in the order of the home page board. */
+export function StudyPager({ current }: { current: string }) {
+  const index = projects.findIndex(project => project.id === current);
+  const previous = projects.at(index - 1)!;
+  const next = projects[(index + 1) % projects.length];
+  return (
+    <nav className="study-pager" aria-label="More case studies">
+      <Link href={previous.url} rel="prev">
+        <span className="mono-label"><ArrowLeft size={14} aria-hidden="true" />Previous project</span>
+        <span className="study-pager-title"><PieceIcon piece={previous.piece} size={20} />{previous.title}</span>
+      </Link>
+      <Link href="/#projects" className="study-pager-all">All projects</Link>
+      <Link href={next.url} rel="next">
+        <span className="mono-label">Next project<ArrowRight size={14} aria-hidden="true" /></span>
+        <span className="study-pager-title"><PieceIcon piece={next.piece} size={20} />{next.title}</span>
+      </Link>
+    </nav>
   );
 }
 
