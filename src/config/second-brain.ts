@@ -10,6 +10,10 @@ export const secondBrain = {
   url: "/projects/second-brain",
   repository: `${repository}/tree/VersionE`,
   contribution: "I built the note-ingestion workflow across three stores, combined semantic and graph retrieval in LangGraph, and evaluated generated answers with LangSmith.",
+  summary: {
+    problem: "A project decision might live in one note and its rationale in another. Keyword search can miss the rationale if the two notes use different terms.",
+    result: "A 31-case LangSmith dataset pairs questions with reference answers. {{TODO: aggregate evaluation result}}",
+  },
   sources: [
     ["Note ingestion and chat routes", "backend/routes/notes_routes.py"],
     ["LangGraph planner and retrieval", "Langgraph_agent/langgraph_agent.py"],

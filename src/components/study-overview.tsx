@@ -8,6 +8,18 @@ type Source = { label: string; path: string; href: string };
 
 export type StudyStat = { value: string; label: string; detail?: string };
 
+/** The short answers a reader wants first. Every sentence is taken from the case study below. */
+export type StudySummary = { problem: string; result: string };
+
+/** Renders {{TODO: …}} markers so that a missing figure stays visible instead of being guessed. */
+function WithPlaceholders({ text }: { text: string }) {
+  return text.split(/(\{\{TODO:[^}]*\}\})/).map((part, index) => (
+    part.startsWith("{{TODO:") ? <span key={index} className="study-placeholder">{part}</span> : part
+  ));
+}
+
+const repositoryName = (href: string) => new URL(href).pathname.split("/").filter(Boolean).slice(0, 2).join("/");
+
 function StatTiles({ items }: { items: readonly StudyStat[] }) {
   return (
     <dl className="stat-tiles" aria-label="Engineering evidence">
@@ -22,7 +34,7 @@ function StatTiles({ items }: { items: readonly StudyStat[] }) {
   );
 }
 
-export function StudyOverview({ title, subtitle, category, objective, objectiveLabel, status, technologies, technologiesLabel = "Key technologies", contribution, repository, repositories, preview, stats, children }: {
+export function StudyOverview({ title, subtitle, category, objective, objectiveLabel, status, technologies, technologiesLabel = "Key technologies", contribution, repository, repositories, preview, stats, summary, children }: {
   title: string;
   subtitle?: string;
   category: string;
@@ -36,6 +48,7 @@ export function StudyOverview({ title, subtitle, category, objective, objectiveL
   repositories?: readonly { label: string; href: string }[];
   preview?: ReactNode;
   stats?: readonly StudyStat[];
+  summary: StudySummary;
   children?: ReactNode;
 }) {
   const sources = repositories?.length ? repositories : [{ label: "View repository", href: repository }];
@@ -52,7 +65,7 @@ export function StudyOverview({ title, subtitle, category, objective, objectiveL
           {sources.map(({ label, href }) => <a key={href} className="button secondary" href={href}><GitHubIcon size={17} />{label}</a>)}
         </div>
       </div>
-      <div className="study-overview-grid">
+      <div className="study-overview-grid" data-preview={preview ? "" : undefined}>
         <div>
           {subtitle && <p className="study-subtitle">{subtitle}</p>}
           {objectiveLabel && <p className="mono-label section-kicker study-objective-label">{objectiveLabel}</p>}
@@ -61,14 +74,24 @@ export function StudyOverview({ title, subtitle, category, objective, objectiveL
             {technologies.map(technology => <li key={technology}>{technology}</li>)}
           </ul>
         </div>
-        <div>
-          {preview}
-          <aside className="study-contribution" aria-label="My contribution">
-            <p className="mono-label section-kicker">My contribution</p>
-            <p>{contribution}</p>
-          </aside>
-        </div>
+        {preview && <div>{preview}</div>}
       </div>
+      <aside className="study-tldr" aria-labelledby="study-tldr-title">
+        <p id="study-tldr-title" className="study-tldr-title mono-label">TL;DR</p>
+        <dl>
+          <div><dt>Problem</dt><dd>{summary.problem}</dd></div>
+          <div><dt>What I built</dt><dd>{contribution}</dd></div>
+          <div><dt>Result</dt><dd><WithPlaceholders text={summary.result} /></dd></div>
+          <div className="study-tldr-repo">
+            <dt>Repo</dt>
+            <dd>{sources.map(({ label, href }) => (
+              <a key={href} href={href}>
+                <GitHubIcon size={15} />{repositories?.length ? `${label} · ` : ""}{repositoryName(href)}
+              </a>
+            ))}</dd>
+          </div>
+        </dl>
+      </aside>
       {stats?.length ? <StatTiles items={stats} /> : null}
       {children}
     </header>

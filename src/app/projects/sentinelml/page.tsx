@@ -25,7 +25,7 @@ export default function SentinelStudy() {
     <a className="skip-link" href="#main">Skip to content</a>
     <Navigation hasProjects hasExperience={Boolean(education.length || experience.length)} projectPage />
     <main id="main" className="shell study sentinel-study" tabIndex={-1}>
-      <StudyOverview title={project.title} category={project.category} objective={project.description} objectiveLabel="Project purpose" technologies={project.technologies} contribution={project.contribution} repository={project.repository} repositories={project.repositories}>
+      <StudyOverview summary={project.summary} title={project.title} category={project.category} objective={project.description} objectiveLabel="Project purpose" technologies={project.technologies} contribution={project.contribution} repository={project.repository} repositories={project.repositories}>
         <p className="sentinel-subtitle">{project.subtitle}</p>
         <div className="sentinel-pipelines" aria-label="Two connected pipelines">
           <div><span className="mono-label">01 / Offline</span><p>Prepare transaction features, train and evaluate an Isolation Forest, then record a versioned model in MLflow.</p></div>

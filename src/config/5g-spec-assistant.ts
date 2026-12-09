@@ -9,6 +9,10 @@ export const specAssistant = {
   subtitle: "Advanced RAG & Information Retrieval for 3GPP Release 18",
   description: "An evidence-grounded RAG system for 3GPP Release 18, combining hybrid retrieval, neural reranking and clause-level citations, evaluated on a frozen technical benchmark.",
   repository,
+  summary: {
+    problem: "3GPP specifications are long, hierarchically organized documents. A verifiable answer needs a route back to each clause it uses.",
+    result: "75.83% Recall@5 and 0.9667 MRR@5 on the frozen benchmark. Human-reviewed correctness: 51 of 60 points, with 3/3 outside-corpus controls passed.",
+  },
   tags: ["RAG", "Information Retrieval", "LLM Evaluation", "Telecommunications"],
   preview: {
     kind: "flow",

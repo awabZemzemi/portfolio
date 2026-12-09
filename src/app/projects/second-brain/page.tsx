@@ -25,6 +25,7 @@ export default function SecondBrainStudy() {
     <Navigation hasProjects hasExperience={Boolean(experience.length || education.length)} projectPage />
     <main id="main" className="shell study knowledge-study" tabIndex={-1}>
       <StudyOverview
+        summary={project.summary}
         title="Second Brain"
         category={project.category}
         objective={project.description}
