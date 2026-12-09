@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title, description: project.description,
   alternates: siteOrigin ? { canonical: project.url } : undefined,
   openGraph: { title, description: project.description, type: "article", url: siteOrigin ? project.url : undefined },
-  twitter: { card: "summary", title, description: project.description },
+  twitter: { card: "summary_large_image", title, description: project.description },
 };
 
 export default function SentinelStudy() {

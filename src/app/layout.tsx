@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   alternates: siteOrigin ? { canonical: "/" } : undefined,
   authors: [{ name: profile.name }],
   openGraph: { type: "website", title, description: profile.introduction, siteName: profile.name, url: siteOrigin ? "/" : undefined },
-  twitter: { card: "summary", title, description: profile.introduction },
+  twitter: { card: "summary_large_image", title, description: profile.introduction },
 };
 export const viewport: Viewport = { themeColor: "#121713", colorScheme: "dark" };
 

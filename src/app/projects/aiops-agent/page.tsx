@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   description: aiops.description,
   alternates: siteOrigin ? { canonical: aiops.url } : undefined,
   openGraph: { title, description: aiops.description, type: "article", url: siteOrigin ? aiops.url : undefined },
-  twitter: { card: "summary", title, description: aiops.description },
+  twitter: { card: "summary_large_image", title, description: aiops.description },
 };
 
 export default function AiopsStudy() {

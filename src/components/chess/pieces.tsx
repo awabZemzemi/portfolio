@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 
-type PieceType = "p" | "n" | "b" | "r" | "q" | "k";
+export type PieceType = "p" | "n" | "b" | "r" | "q" | "k";
 
 const base = <path d="M9.5 35.5v-2.2c0-1 .8-1.8 1.8-1.8h17.4c1 0 1.8.8 1.8 1.8v2.2z" />;
 const collar = <rect x="12.6" y="24.2" width="14.8" height="2.6" rx="1.3" />;
 const skirt = <path d="M13.8 26c0 2.6-1.8 3.6-1.8 5.6h16c0-2-1.8-3-1.8-5.6z" />;
 
 /** Solid silhouettes on a 40-unit grid. Shapes overlap; the outline layer strokes them all first, so only the outer edge shows. */
-const shapes: Record<PieceType, ReactNode> = {
+export const shapes: Record<PieceType, ReactNode> = {
   p: <>
     <circle cx="20" cy="12.2" r="5.1" />
     <rect x="14.4" y="17" width="11.2" height="2.8" rx="1.4" />
