@@ -109,7 +109,7 @@ body {
 }
 code { font-family: var(--font-mono), monospace; }
 ::selection { background: var(--pine); color: var(--text); }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .shell { width: min(calc(100% - 2 * var(--page-gutter)), var(--page-width)); margin-inline: auto; }
 
 .site-header { background: var(--bg); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
@@ -184,7 +184,9 @@ h1 { font-size: clamp(2.45rem, 5.2vw, 4.55rem); line-height: 1.02; letter-spacin
   70%, to { opacity: 0; transform: scale(2.8); }
 }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.6rem; margin-top: 1.35rem; }
+/* Text links: a quiet rule under the label, and a gold one that slides over it on hover or focus. */
 .editorial-link {
+  --rule-y: calc(50% + .82em);
   display: inline-flex;
   align-items: center;
   align-self: center;
@@ -192,20 +194,23 @@ h1 { font-size: clamp(2.45rem, 5.2vw, 4.55rem); line-height: 1.02; letter-spacin
   min-height: 44px;
   width: fit-content;
   font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: var(--pine);
-  text-underline-offset: .32em;
-  transition: text-decoration-color .18s;
+  background:
+    linear-gradient(var(--gold), var(--gold)) no-repeat left var(--rule-y) / 0 1px,
+    linear-gradient(var(--pine), var(--pine)) no-repeat left var(--rule-y) / 100% 1px;
+  transition: background-size .22s ease-out;
 }
-.editorial-link:hover, .editorial-link:focus-visible { text-decoration-color: var(--text); }
+.editorial-link:hover, .editorial-link:focus-visible { background-size: 100% 1px, 100% 1px; }
 .editorial-link svg { color: var(--sage); flex: none; }
 
 .button { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 44px; border-radius: 3px; padding: .55rem .85rem; font-size: .91rem; font-weight: 500; transition: background-color .18s, border-color .18s; }
 .button.primary { padding-inline: 1.15rem 1.25rem; background: var(--gold); color: var(--ink); font-weight: 600; }
 .button.primary:hover { background: var(--gold-bright); }
-.button.primary:focus-visible { outline-offset: 3px; }
-.button.secondary { border: 1px solid var(--pine); }
-.button.secondary:hover { border-color: var(--pine); background: var(--surface); }
+.button.secondary { position: relative; border: 1px solid var(--pine); }
+.button.secondary:hover { background: var(--surface); }
+/* The same gold rule slides along the bottom edge of outlined buttons. */
+.button.secondary::after { position: absolute; inset: auto -1px -1px; height: 2px; border-radius: 0 0 3px 3px; background: var(--gold); content: ""; transform: scaleX(0); transform-origin: left; transition: transform .22s ease-out; }
+.button.secondary:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+
 
 
 .section-row, .content-section { padding-block: clamp(2.5rem, 5vw, 4.25rem); border-top: 1px solid var(--border); }
