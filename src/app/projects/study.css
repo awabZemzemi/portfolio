@@ -62,7 +62,16 @@
 .evidence-facts dl div, .evidence-collectors div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem .85rem; border-top: 1px solid var(--border); padding-block: .45rem; }
 .evidence-facts dt, .evidence-records p, .evidence-note { color: var(--text-secondary); }
 .evidence-facts dd, .evidence-collectors dd { color: var(--sage); font-family: var(--font-mono); font-size: .84rem; }
-.study pre { overflow-x: auto; margin-block: .5rem 1.1rem; padding: .8rem 1rem; border-left: 2px solid var(--pine); background: var(--bg); font: .84rem/1.65 var(--font-mono), monospace; }
+/* Code and log excerpts: a dark surface in either theme, the language on the left, copy on the right. */
+.code-block { margin-block: .5rem 1.1rem; border: 1px solid var(--code-border); background: var(--code-surface); color: var(--code-text); }
+.code-block figcaption { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-left: 1rem; border-bottom: 1px solid var(--code-border); }
+.code-language { color: var(--code-label); font: .75rem/1 var(--font-mono), monospace; letter-spacing: .08em; text-transform: uppercase; }
+.code-copy { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.25rem; padding-inline: .8rem; color: var(--code-label); font: .75rem/1 var(--font-mono), monospace; transition: color .18s, background-color .18s; }
+.code-copy:hover { background: var(--code-border); color: var(--code-text); }
+.code-copy:focus-visible { outline-offset: -2px; }
+.study pre { overflow-x: auto; padding: .8rem 1rem; font: .84rem/1.65 var(--font-mono), monospace; }
+.study pre[data-wrap] { white-space: pre-wrap; overflow-wrap: anywhere; }
+.study pre:focus-visible { outline-offset: -2px; }
 .evidence-events li { display: flex; align-items: baseline; flex-wrap: wrap; gap: .15rem .75rem; padding-block: .25rem; }
 .evidence-events code { color: var(--gold); font-size: .8rem; }
 .evidence-events span:last-child { color: var(--muted); font-size: .88rem; }
@@ -72,7 +81,6 @@
 .evidence-details details { border-top: 1px solid var(--border); }
 .evidence-details summary { min-height: 44px; padding-block: .6rem; cursor: pointer; }
 .evidence-details summary::marker { color: var(--gold); }
-.evidence-details pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .evidence-collectors { margin-block: .7rem 1rem; font-size: .84rem; overflow-wrap: anywhere; }
 @media (max-width: 760px) {
   .study-overview-grid, .evidence-grid { grid-template-columns: minmax(0, 1fr); }

@@ -1,3 +1,4 @@
+import { CodeBlock } from "./code-block";
 import { StudyReveal } from "./study-reveal";
 import capture from "../../docs/aiops-demo/evidence.json";
 
@@ -35,7 +36,7 @@ export function AiopsEvidence() {
         </div>
         <div className="evidence-records">
           <h3>Previous container logs</h3>
-          <pre tabIndex={0} aria-label="Captured previous container log excerpt"><code>{container.logs.previous?.lines.join("\n")}</code></pre>
+          <CodeBlock language="Log" label="Captured previous container log excerpt" code={container.logs.previous?.lines.join("\n") ?? ""} />
           <h3>Kubernetes Events</h3>
           <ul role="list" className="evidence-events">
             {snapshot.events?.map(event => <li key={event.reason}><code>{event.type}</code><span>{event.reason}</span><span>{event.count} reported</span></li>)}
@@ -51,7 +52,7 @@ export function AiopsEvidence() {
         <details>
           <summary>Example investigation request</summary>
           <p className="evidence-note">Requires an authenticated account with access to the requested namespace.</p>
-          <pre tabIndex={0}><code>{request.method} {request.path}{"\n\n"}{JSON.stringify(request.body, null, 2)}</code></pre>
+          <CodeBlock language="HTTP" label="Example investigation request" wrap code={`${request.method} ${request.path}\n\n${JSON.stringify(request.body, null, 2)}`} />
         </details>
         <details>
           <summary>Collectors executed during the capture</summary>

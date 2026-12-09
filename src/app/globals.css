@@ -90,6 +90,10 @@
 :root {
   --page-width: 75rem;
   --page-gutter: clamp(1.25rem, 6vw, 5rem);
+  --code-surface: #0c100d;
+  --code-border: #262e27;
+  --code-text: #e6dfcd;
+  --code-label: #a9b8a7;
   --reading-width: 65ch;
 }
 

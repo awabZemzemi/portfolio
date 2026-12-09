@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CodeBlock } from "@/components/code-block";
 import { Navigation } from "@/components/navigation";
 import { StudyOverview, StudyDecisions, StudySources } from "@/components/study-overview";
 import { StudyReveal } from "@/components/study-reveal";
@@ -78,10 +79,10 @@ export default function SentinelStudy() {
         <h2 id="evidence-title">From a feature vector to a prediction event</h2>
         <p className="section-copy demo-intro">These source excerpts show the scoring operation and the worker entry point. They describe implementation, not a captured end-to-end execution.</p>
         <StudyReveal className="evidence-grid">
-          <div><h3>Score and threshold</h3><pre><code>{`raw_score = self.model.decision_function(x)[0]
+          <div><h3>Score and threshold</h3><CodeBlock language="Python" label="Scoring excerpt" code={`raw_score = self.model.decision_function(x)[0]
 anomaly_score = float(-raw_score)
-is_anomaly = anomaly_score >= self.threshold`}</code></pre><p className="section-copy">The model orders inputs with local metadata before scoring. The prediction schema requires a nonnegative anomaly score, although the negated decision function can be negative; this path needs runtime validation.</p><a className="editorial-link" href={project.modelSource}>Read the scoring implementation</a></div>
-          <div><h3>Worker entry point</h3><pre><code>{`CMD ["python","main.py"]`}</code></pre><p className="section-copy">The container starts a Kafka consumer. Its loop publishes prediction events and conditionally persists scores associated with transaction IDs.</p><a className="editorial-link" href={project.containerSource}>Read the Dockerfile</a></div>
+is_anomaly = anomaly_score >= self.threshold`} /><p className="section-copy">The model orders inputs with local metadata before scoring. The prediction schema requires a nonnegative anomaly score, although the negated decision function can be negative; this path needs runtime validation.</p><a className="editorial-link" href={project.modelSource}>Read the scoring implementation</a></div>
+          <div><h3>Worker entry point</h3><CodeBlock language="Dockerfile" label="Container entry point" code={`CMD ["python","main.py"]`} /><p className="section-copy">The container starts a Kafka consumer. Its loop publishes prediction events and conditionally persists scores associated with transaction IDs.</p><a className="editorial-link" href={project.containerSource}>Read the Dockerfile</a></div>
         </StudyReveal>
       </section>
       <section className="section-row">
