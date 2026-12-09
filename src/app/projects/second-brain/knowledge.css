@@ -1,6 +1,8 @@
 .knowledge-graph { width: 100%; max-width: 29rem; justify-self: end; }
 .knowledge-study .study-objective-label { margin: 1.25rem 0 .4rem; }
 .knowledge-graph svg { display: block; width: 100%; }
+/* The graph is drawn for a dark ground, so it keeps one when the page turns light. */
+:root[data-theme="light"] .knowledge-graph { padding: 1.1rem 1.1rem .9rem; border: 1px solid var(--diagram-zone-border); background: var(--diagram-panel); }
 .knowledge-graph figcaption { text-align: center; color: var(--muted); margin-top: .7rem; }
 .knowledge-architecture > h2 { font-size: clamp(1.8rem, 2.7vw, 2.45rem); line-height: 1.15; font-weight: 500; letter-spacing: -.027em; margin-bottom: 1.25rem; }
 .retrieval-comparison { display: grid; grid-template-columns: 1fr 1fr; }

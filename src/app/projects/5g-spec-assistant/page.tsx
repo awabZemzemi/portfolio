@@ -41,7 +41,7 @@ export default function SpecAssistantStudy() {
           technologiesLabel="Project topics"
           contribution="I built the document ingestion, retrieval and cited generation pipeline, and evaluated where relevant evidence was lost between search and the final answer."
           repository={project.repository}
-          preview={<div className="spec-hero-preview"><ProjectDiagram projectId={project.id} preview={project.preview} tone="green" /></div>}
+          preview={<div className="spec-hero-preview" data-surface="dark"><ProjectDiagram projectId={project.id} preview={project.preview} tone="green" /></div>}
         />
 
         <KeyResults />

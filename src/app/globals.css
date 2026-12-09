@@ -8,32 +8,20 @@
 
 /* Design tokens. Components read these; no colour literals live outside this block. */
 :root {
-  /* Core palette */
-  --bg: #121713;
-  --surface: #191f1a;
-  --surface-raised: #202b23;
+  /* Fixed palette: the same in both themes */
   --cream: #f3efe5;
   --sand: #e6dfcd;
-  --gold: #c0a170;
-  --gold-bright: #d3b98c;
-  --available: #8fd19e;
   --ink: #121713;
-  --pine: #496553;
-  --sage: #a9b8a7;
-
-  /* Text and lines */
-  --text: #f3efe5;
-  --text-secondary: #bbc3b9;
-  --muted: #b1bbaf;
-  --border: #343c34;
+  --gold-fill: #c0a170;
+  --gold-fill-bright: #d3b98c;
 
   /* Chessboard */
   --square-light: #74927b;
   --square-dark: #2b3f31;
-  --square-last: color-mix(in srgb, var(--gold) 45%, transparent);
-  --square-selected: color-mix(in srgb, var(--gold) 30%, transparent);
+  --square-last: color-mix(in srgb, var(--gold-fill) 45%, transparent);
+  --square-selected: color-mix(in srgb, var(--gold-fill) 30%, transparent);
   --square-check: #d9573b;
-  --square-move: var(--gold);
+  --square-move: var(--gold-fill);
   --board-frame: #1b251e;
   --coord-on-light: var(--ink);
   --coord-on-dark: var(--cream);
@@ -85,15 +73,58 @@
   --knowledge-outline: #7e947e;
   --knowledge-text: #f3efe5;
   --knowledge-relation: #c0a170;
-}
 
-:root {
-  --page-width: 75rem;
-  --page-gutter: clamp(1.25rem, 6vw, 5rem);
+  /* Code and log excerpts */
   --code-surface: #0c100d;
   --code-border: #262e27;
   --code-text: #e6dfcd;
   --code-label: #a9b8a7;
+}
+
+/* Dark theme: the default, and every surface that stays dark when the visitor switches sides. */
+:root, [data-surface="dark"] {
+  color-scheme: dark;
+  --bg: #121713;
+  --surface: #191f1a;
+  --surface-raised: #202b23;
+  --text: #f3efe5;
+  --text-secondary: #bbc3b9;
+  --muted: #b1bbaf;
+  --border: #343c34;
+  --gold: #c0a170;
+  --pine: #496553;
+  --sage: #a9b8a7;
+  --available: #8fd19e;
+  --selection: #496553;
+  --button-bg: var(--gold-fill);
+  --button-bg-hover: var(--gold-fill-bright);
+  --button-text: var(--ink);
+}
+
+/* Light theme ("Switch sides"): cream page, dark green text. Gold darkens to bronze wherever it is text or a thin line. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f0e6;
+  --surface: #ece6d8;
+  --surface-raised: #e3dccb;
+  --text: #17201a;
+  --text-secondary: #3a473e;
+  --muted: #4a584e;
+  --border: #cdc5b1;
+  --gold: #7a5a1c;
+  --pine: #5d7a66;
+  --sage: #3f5847;
+  --available: #2f8f4a;
+  --selection: #c9d8c6;
+  --button-bg: #24372a;
+  --button-bg-hover: #2d4233;
+  --button-text: var(--cream);
+}
+:where([data-surface="dark"]) { color: var(--text); }
+
+:root {
+  --page-width: 75rem;
+  --page-gutter: clamp(1.25rem, 6vw, 5rem);
   --reading-width: 65ch;
 }
 
@@ -108,7 +139,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 code { font-family: var(--font-mono), monospace; }
-::selection { background: var(--pine); color: var(--text); }
+::selection { background: var(--selection); color: var(--text); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .shell { width: min(calc(100% - 2 * var(--page-gutter)), var(--page-width)); margin-inline: auto; }
 
@@ -129,7 +160,14 @@ code { font-family: var(--font-mono), monospace; }
 .nav-links a:is(:hover, :focus-visible, [aria-current])::after { transform: scaleX(1); }
 .nav-disabled { color: var(--muted); }
 .menu-toggle { display: none; }
-.skip-link { position: fixed; z-index: 20; top: 0; left: 1rem; padding: .7rem 1rem; color: var(--ink); background: var(--gold); transform: translateY(-150%); }
+.nav-links { margin-left: auto; }
+/* "Switch sides": the theme toggle, drawn as a square that is half light, half dark. */
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 44px; min-height: 44px; margin-left: clamp(1rem, 2.4vw, 1.9rem); color: var(--text-secondary); font: .8125rem/1 var(--font-mono), monospace; letter-spacing: .04em; white-space: nowrap; transition: color .18s; }
+.theme-toggle:hover { color: var(--text); }
+.theme-toggle svg { flex: none; }
+.theme-toggle span { display: none; }
+@media (min-width: 1024px) { .theme-toggle span { display: inline; } }
+.skip-link { position: fixed; z-index: 20; top: 0; left: 1rem; padding: .7rem 1rem; color: var(--button-text); background: var(--button-bg); transform: translateY(-150%); }
 .skip-link:focus { transform: translateY(0); }
 
 .mono-label {
@@ -215,8 +253,8 @@ h1 { font-size: clamp(2.45rem, 5.2vw, 4.55rem); line-height: 1.02; letter-spacin
 .editorial-link svg { color: var(--sage); flex: none; }
 
 .button { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 44px; border-radius: 3px; padding: .55rem .85rem; font-size: .91rem; font-weight: 500; transition: background-color .18s, border-color .18s; }
-.button.primary { padding-inline: 1.15rem 1.25rem; background: var(--gold); color: var(--ink); font-weight: 600; }
-.button.primary:hover { background: var(--gold-bright); }
+.button.primary { padding-inline: 1.15rem 1.25rem; background: var(--button-bg); color: var(--button-text); font-weight: 600; }
+.button.primary:hover { background: var(--button-bg-hover); }
 .button.secondary { position: relative; border: 1px solid var(--pine); }
 .button.secondary:hover { background: var(--surface); }
 /* The same gold rule slides along the bottom edge of outlined buttons. */
@@ -291,7 +329,8 @@ h1 { font-size: clamp(2.45rem, 5.2vw, 4.55rem); line-height: 1.02; letter-spacin
   :root { --page-gutter: clamp(1.2rem, 5.3vw, 2.5rem); }
   html { scroll-padding-top: 4.8rem; }
   .header-inner { height: 4rem; }
-  .menu-toggle { width: 44px; height: 44px; display: grid; place-items: center; }
+  .menu-toggle { order: 3; width: 44px; height: 44px; display: grid; place-items: center; }
+  .theme-toggle { justify-content: center; width: 44px; margin-left: auto; }
   .nav-links { display: none; }
   .nav-links.is-open { display: flex; position: absolute; top: 100%; inset-inline: 0; padding: .5rem var(--page-gutter) 1rem; height: auto; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--border); }
   .nav-links a, .nav-disabled { min-height: 44px; }

@@ -47,7 +47,7 @@ export function KnowledgeGraphDiagram({ markerId, compact = false }: { markerId:
 
 export function KnowledgeGraph() {
   return (
-    <figure className="knowledge-graph">
+    <figure className="knowledge-graph" data-surface="dark">
       <KnowledgeGraphDiagram markerId="knowledge-edge" />
       <figcaption className="mono-label">Conceptual schema · notes and entities</figcaption>
     </figure>

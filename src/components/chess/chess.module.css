@@ -74,8 +74,8 @@
 }
 
 .levels button[aria-checked="true"] {
-  background: var(--gold);
-  color: var(--ink);
+  background: var(--button-bg);
+  color: var(--button-text);
 }
 
 .flip {

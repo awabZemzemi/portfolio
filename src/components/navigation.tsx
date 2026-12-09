@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Brand } from "./brand";
+import { ThemeToggle } from "./theme-toggle";
 
 /** `projectPage` is for pages other than the home page: links lead back to it. `highlight` names the section such a page belongs to. */
 export function Navigation({ hasProjects, hasExperience, projectPage = false, highlight = "projects" }: { hasProjects: boolean; hasExperience: boolean; projectPage?: boolean; highlight?: string | null }) {
@@ -76,6 +77,7 @@ export function Navigation({ hasProjects, hasExperience, projectPage = false, hi
             return <NavLink key={id} href={`${projectPage ? "/" : ""}#${id}`} aria-current={(projectPage ? highlight : active) === id ? "location" : undefined} onClick={() => setOpen(false)}>{item}</NavLink>;
           })}
         </nav>
+        <ThemeToggle />
       </div>
       {projectPage && <div className="reading-progress" aria-hidden="true"><span ref={progress} /></div>}
     </header>

@@ -368,7 +368,7 @@ export default function ChessGame({ cv, email }: { cv?: string; email?: string }
           </button>
         </div>
         {tray(top)}
-        <div className={styles.boardWrap}>
+        <div className={styles.boardWrap} data-surface="dark">
           <ChessBoard
             game={game}
             selected={selected}

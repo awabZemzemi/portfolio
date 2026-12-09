@@ -40,7 +40,7 @@ export function ProjectBoard({ items }: { items: readonly Project[] }) {
         const [body, preview] = index % 2 ? ["sand", "green"] as const : ["green", "sand"] as const;
 
         return (
-          <li key={item.id} className={`project-card tone-${body}`}>
+          <li key={item.id} className={`project-card tone-${body}`} data-surface="dark">
             <ProjectDiagram projectId={item.id} preview={item.preview} tone={preview} />
             <p className="project-category mono-label">
               <span className="piece-tip"><PieceIcon piece={item.piece} /><span className="piece-tip-text">{pieceNames[item.piece]}: {item.pieceNote}</span></span>
