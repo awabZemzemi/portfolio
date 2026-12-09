@@ -211,6 +211,13 @@ h1 { font-size: clamp(2.45rem, 5.2vw, 4.55rem); line-height: 1.02; letter-spacin
 .button.secondary::after { position: absolute; inset: auto -1px -1px; height: 2px; border-radius: 0 0 3px 3px; background: var(--gold); content: ""; transform: scaleX(0); transform-origin: left; transition: transform .22s ease-out; }
 .button.secondary:is(:hover, :focus-visible)::after { transform: scaleX(1); }
 
+/* Sections below the fold fade up once (set by SectionReveal; never under reduced motion). */
+[data-reveal="pending"] { opacity: 0; transform: translateY(14px); }
+[data-reveal="shown"] { animation: section-enter .5s cubic-bezier(.2, .65, .3, 1) both; }
+@keyframes section-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
 
 
 .section-row, .content-section { padding-block: clamp(2.5rem, 5vw, 4.25rem); border-top: 1px solid var(--border); }

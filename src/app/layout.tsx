@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { SectionReveal } from "@/components/section-reveal";
 import { siteOrigin } from "@/config/site";
 import { profile } from "@/config/portfolio";
 import "./globals.css";
@@ -23,7 +24,7 @@ export const viewport: Viewport = { themeColor: "#121713", colorScheme: "dark" }
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${display.variable} ${plexSans.variable} ${plexMono.variable}`}>
-      <body>{children}</body>
+      <body>{children}<SectionReveal /></body>
     </html>
   );
 }
