@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CodeBlock } from "@/components/code-block";
 import { Navigation } from "@/components/navigation";
+import { SiteFooter } from "@/components/site-footer";
 import { StudyOverview, StudyDecisions, StudyPager, StudySources } from "@/components/study-overview";
 import { StudyToc } from "@/components/study-toc";
 import { StudyReveal } from "@/components/study-reveal";
@@ -97,5 +98,6 @@ is_anomaly = anomaly_score >= self.threshold`} /><p className="section-copy">The
       <StudySources sources={project.sources} />
       <StudyPager current={project.id} />
     </main>
+    <SiteFooter />
   </>;
 }

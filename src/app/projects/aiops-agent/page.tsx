@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AiopsArchitecture } from "@/components/aiops-architecture";
 import { AiopsEvidence, AiopsValidation } from "@/components/aiops-evidence";
 import { Navigation } from "@/components/navigation";
+import { SiteFooter } from "@/components/site-footer";
 import { StudyDecisions, StudyOverview, StudyPager, StudySources } from "@/components/study-overview";
 import { StudyToc } from "@/components/study-toc";
 import { aiops } from "@/config/aiops";
@@ -47,6 +48,7 @@ export default function AiopsStudy() {
         <StudySources sources={aiops.sources} />
         <StudyPager current={aiops.id} />
       </main>
+      <SiteFooter />
     </>
   );
 }

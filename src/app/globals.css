@@ -123,7 +123,7 @@ code { font-family: var(--font-mono), monospace; }
 .nav-links { display: flex; align-items: stretch; height: 100%; gap: clamp(1.2rem, 2.8vw, 2.15rem); font-size: .875rem; }
 .nav-links a, .nav-disabled { display: inline-flex; align-items: center; position: relative; }
 .nav-links a { color: var(--text-secondary); transition: color .18s; }
-.nav-links a:hover, .footer a:last-child:hover { color: var(--text); }
+.nav-links a:hover { color: var(--text); }
 .nav-links a[aria-current] { color: var(--text); }
 .nav-links a::after { position: absolute; content: ""; bottom: .95rem; height: 1px; width: 1rem; left: 0; background: var(--gold); transform: scaleX(0); transform-origin: left; }
 .nav-links a:is(:hover, :focus-visible, [aria-current])::after { transform: scaleX(1); }
@@ -265,8 +265,15 @@ h1 { font-size: clamp(2.45rem, 5.2vw, 4.55rem); line-height: 1.02; letter-spacin
 .timeline-highlights li::marker { color: var(--sage); }
 .timeline-technologies { margin-top: .7rem; color: var(--muted); font: .79rem/1.65 var(--font-mono), monospace; max-width: var(--reading-width); }
 
-.footer { padding: 1.45rem 0; border-top: 1px solid var(--border); }
-.footer > div > a:last-child { color: var(--text-secondary); font-size: .875rem; }
+/* Footer: the sign-off, the four links, and the way back up. */
+.footer { margin-top: clamp(1rem, 3vw, 2.5rem); border-top: 1px solid var(--border); }
+.footer-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: .5rem clamp(1.5rem, 4vw, 3rem); padding-block: 1.6rem; }
+.footer-sign { font: 600 clamp(1.25rem, 2.2vw, 1.6rem)/1.2 var(--font-display), var(--font-sans), sans-serif; letter-spacing: -.02em; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem, 2.4vw, 1.75rem); }
+.footer-links a, .footer-top { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--text-secondary); font-size: .9rem; transition: color .18s; }
+.footer-links a:hover, .footer-top:hover { color: var(--text); }
+.footer-links svg { color: var(--sage); flex: none; }
+.footer-top { font-family: var(--font-mono), monospace; font-size: .8125rem; letter-spacing: .04em; }
 
 @media (max-width: 767px) {
   :root { --page-gutter: clamp(1.2rem, 5.3vw, 2.5rem); }
@@ -280,6 +287,7 @@ h1 { font-size: clamp(2.45rem, 5.2vw, 4.55rem); line-height: 1.02; letter-spacin
   .hero { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding-block: 2.4rem 2.6rem; }
   .hero h1 { font-size: clamp(3.35rem, 10vw, 5.4rem); margin-block: .75rem 1rem; }
   .section-row { grid-template-columns: 1fr; gap: 1.2rem; }
+  .footer-inner { grid-template-columns: minmax(0, 1fr); padding-block: 1.4rem 1rem; }
   .timeline { --timeline-line: 2rem; }
   .timeline > li { padding-left: calc(var(--timeline-line) + 1rem); }
   .timeline-header { grid-template-columns: 1fr; }

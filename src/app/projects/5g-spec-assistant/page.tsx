@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArchitecturePlayer } from "@/components/architecture/architecture-player";
 import { specAnswering, specIndexing } from "@/components/architecture/spec-assistant-data";
 import { Navigation } from "@/components/navigation";
+import { SiteFooter } from "@/components/site-footer";
 import { ProjectDiagram } from "@/components/project-diagram";
 import { StudyOverview, StudyPager, StudySources } from "@/components/study-overview";
 import { StudyToc } from "@/components/study-toc";
@@ -153,6 +154,7 @@ export default function SpecAssistantStudy() {
         <StudySources sources={project.sources} />
         <StudyPager current={project.id} />
       </main>
+      <SiteFooter />
     </>
   );
 }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Download, ExternalLink, Mail } from "lucide-react";
 import { type Experience, type Project, links, profile } from "@/config/portfolio";
-import { GitHubIcon } from "./icons";
+import { GitHubIcon, LinkedInIcon } from "./icons";
 import { PieceIcon, pieceNames } from "./piece-icon";
 import { ProjectDiagram } from "./project-diagram";
 import "./project-board.css";
@@ -110,15 +110,15 @@ export function ExperienceTimeline({ jobs, studies }: { jobs: Experience[]; stud
 export function Contact({ cv }: { cv?: string }) {
   const contacts = [
     { label: "Email", href: links.email && `mailto:${links.email}`, icon: Mail },
-    { label: "GitHub", href: links.github, icon: ExternalLink },
-    { label: "LinkedIn", href: links.linkedin, icon: ExternalLink },
+    { label: "GitHub", href: links.github, icon: GitHubIcon },
+    { label: "LinkedIn", href: links.linkedin, icon: LinkedInIcon },
     { label: "Download CV", href: cv, icon: Download, download: true },
   ].filter(item => item.href);
   return (
     <section id="contact" data-nav-section aria-labelledby="contact-title" className="section-row">
       <div><p className="section-kicker mono-label">Endgame</p><SectionHeading id="contact-title">Let’s talk systems.</SectionHeading></div>
       <div className="space-y-5"><p className="section-copy">Working on an agent that needs a reliable backend? I’d love to hear about the engineering decisions behind it.</p>
-      {contacts.length > 0 && <ul className="flex flex-wrap gap-3">{contacts.map(({ label, href, icon: Icon, download }) => <li key={label}><a className="button secondary" href={href} download={download}><Icon size={16} aria-hidden="true" />{label}</a></li>)}</ul>}</div>
+      {contacts.length > 0 && <ul className="flex flex-wrap gap-3">{contacts.map(({ label, href, icon: Icon, download }) => <li key={label}><a className="button secondary" href={href} download={download}><Icon size={16} aria-hidden={true} />{label}</a></li>)}</ul>}</div>
     </section>
   );
 }

@@ -5,6 +5,7 @@ import { StudyToc } from "@/components/study-toc";
 import { KnowledgeGraph } from "@/components/knowledge-graph";
 import { KnowledgeWorkflows, RetrievalComparison } from "@/components/knowledge-workflows";
 import { Navigation } from "@/components/navigation";
+import { SiteFooter } from "@/components/site-footer";
 import { siteOrigin } from "@/config/site";
 import { education, experience, profile } from "@/config/portfolio";
 import { secondBrain as project } from "@/config/second-brain";
@@ -76,5 +77,6 @@ export default function SecondBrainStudy() {
       <StudySources sources={[...project.sources, ...project.mcpSources]} />
       <StudyPager current={project.id} />
     </main>
+    <SiteFooter />
   </>;
 }
