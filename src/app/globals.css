@@ -110,6 +110,8 @@ code { font-family: var(--font-mono), monospace; }
 
 .site-header { background: var(--bg); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
 .header-inner { height: 4.4rem; }
+.reading-progress { position: absolute; inset: auto 0 -1px; height: 2px; pointer-events: none; }
+.reading-progress span { display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
 .brand { font-size: 1.05rem; font-weight: 600; letter-spacing: -.015em; }
 .boardmark { display: grid; grid-template-columns: repeat(2, 9px); grid-template-rows: repeat(2, 9px); gap: 2px; }
 .boardmark i { background: var(--gold); }

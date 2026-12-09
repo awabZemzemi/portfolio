@@ -10,11 +10,17 @@ export function Navigation({ hasProjects, hasExperience, projectPage = false }: 
   const [active, setActive] = useState("home");
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
+  const progress = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-section]"));
     function update() {
-      if (projectPage) return;
+      if (projectPage) {
+        // Case studies show how far the reader is through the page.
+        const distance = document.documentElement.scrollHeight - window.innerHeight;
+        if (progress.current) progress.current.style.transform = `scaleX(${distance > 0 ? Math.min(1, window.scrollY / distance) : 0})`;
+        return;
+      }
       const last = sections.filter(section => section.getBoundingClientRect().top <= window.innerHeight * 0.35).at(-1);
       const atBottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
       setActive(atBottom ? "contact" : last?.id ?? "home");
@@ -70,6 +76,7 @@ export function Navigation({ hasProjects, hasExperience, projectPage = false }: 
           })}
         </nav>
       </div>
+      {projectPage && <div className="reading-progress" aria-hidden="true"><span ref={progress} /></div>}
     </header>
   );
 }
