@@ -16,6 +16,7 @@ export default function Home() {
       <Navigation hasProjects={projects.length > 0} hasExperience={hasBackground} />
       <main id="main" className="shell" tabIndex={-1}>
         <section id="home" data-nav-section aria-labelledby="hero-title" className="hero">
+          <div className="board-texture" aria-hidden="true" />
           <div className="hero-content">
             <p className="hero-eyebrow mono-label"><span aria-hidden="true" />{profile.eyebrow}</p>
             <h1 id="hero-title">{profile.name}</h1>
