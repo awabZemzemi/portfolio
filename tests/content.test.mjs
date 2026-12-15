@@ -5,8 +5,9 @@ import { aiopsDiagram } from "../src/components/architecture/aiops-data.ts";
 import { ingestionDiagram, retrievalDiagram } from "../src/components/architecture/knowledge-data.ts";
 import { resolveSiteOrigin } from "../src/config/site.ts";
 import { sentinelSystem } from "../src/components/architecture/sentinel-data.ts";
+import { specAnswering, specIndexing } from "../src/components/architecture/spec-assistant-data.ts";
 
-for (const diagram of [aiopsDiagram, ingestionDiagram, retrievalDiagram, sentinelSystem]) {
+for (const diagram of [aiopsDiagram, ingestionDiagram, retrievalDiagram, sentinelSystem, specIndexing, specAnswering]) {
   test(`${diagram.title} has valid layout, edge, and playback references`, () => {
     const ids = diagram.nodes.map(node => node.id);
     const edges = diagram.edges.map(edge => edge.id);

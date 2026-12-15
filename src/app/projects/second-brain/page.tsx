@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { KnowledgeEvidence } from "@/components/knowledge-evidence";
-import { StudyDecisions, StudyOverview, StudySources } from "@/components/study-overview";
+import { StudyDecisions, StudyOverview, StudyPager, StudySources } from "@/components/study-overview";
+import { StudyToc } from "@/components/study-toc";
 import { KnowledgeGraph } from "@/components/knowledge-graph";
 import { KnowledgeWorkflows, RetrievalComparison } from "@/components/knowledge-workflows";
 import { Navigation } from "@/components/navigation";
+import { SiteFooter } from "@/components/site-footer";
 import { siteOrigin } from "@/config/site";
 import { education, experience, profile } from "@/config/portfolio";
 import { secondBrain as project } from "@/config/second-brain";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   title, description: project.description,
   alternates: siteOrigin ? { canonical: project.url } : undefined,
   openGraph: { title, description: project.description, type: "article", url: siteOrigin ? project.url : undefined },
-  twitter: { card: "summary", title, description: project.description },
+  twitter: { card: "summary_large_image", title, description: project.description },
 };
 
 export default function SecondBrainStudy() {
@@ -24,7 +25,9 @@ export default function SecondBrainStudy() {
     <a className="skip-link" href="#main">Skip to content</a>
     <Navigation hasProjects hasExperience={Boolean(experience.length || education.length)} projectPage />
     <main id="main" className="shell study knowledge-study" tabIndex={-1}>
+      <StudyToc />
       <StudyOverview
+        summary={project.summary}
         title="Second Brain"
         category={project.category}
         objective={project.description}
@@ -32,13 +35,12 @@ export default function SecondBrainStudy() {
         technologies={project.technologies}
         contribution={project.contribution}
         repository={project.repository}
-      >
-        <div className="knowledge-overview-evidence" aria-label="Engineering evidence">
-          <div><p className="mono-label">Retrieval</p><p><strong>2 paths</strong> · ChromaDB semantics and Neo4j relationships</p></div>
-          <div><p className="mono-label">Persistence</p><p><strong>3 stores</strong> · PostgreSQL, ChromaDB, Neo4j</p></div>
-          <div><p className="mono-label">Evaluation scope</p><p><strong>31 cases</strong> · LangSmith LLM judge</p></div>
-        </div>
-      </StudyOverview>
+        stats={[
+          { value: "2 paths", label: "Retrieval", detail: "ChromaDB semantics and Neo4j relationships" },
+          { value: "3 stores", label: "Persistence", detail: "PostgreSQL, ChromaDB, Neo4j" },
+          { value: "31 cases", label: "Evaluation scope", detail: "LangSmith LLM judge" },
+        ]}
+      />
       <section className="section-row">
         <h2>The engineering problem</h2>
         <p className="section-copy">A project decision might live in one note and its rationale in another. Keyword search can miss the rationale if the two notes use different terms. Vector similarity can recover related wording, but tells you little about whether one entity depends on another. Second Brain indexes both the text and its relationships so an answer can draw on several connected notes.</p>
@@ -73,7 +75,8 @@ export default function SecondBrainStudy() {
         <dl className="study-stack">{project.stack.map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       </section>
       <StudySources sources={[...project.sources, ...project.mcpSources]} />
-      <footer className="study-footer"><Link href="/#projects">Back to selected projects</Link></footer>
+      <StudyPager current={project.id} />
     </main>
+    <SiteFooter />
   </>;
 }

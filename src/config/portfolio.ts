@@ -1,15 +1,21 @@
 import { secondBrain } from "./second-brain";
 import { aiops } from "./aiops";
 import { sentinelml } from "./sentinelml";
+import { specAssistant } from "./5g-spec-assistant";
+import type { Piece } from "@/components/piece-icon";
 
 export interface Project {
   id: string;
   title: string;
   description: string;
   url: string;
+  /** Source repository, linked from the project card. */
+  repository?: string;
   category: string;
   technologies: string[];
-  piece: "rook" | "knight" | "pawn";
+  /** The chess piece shown on the card, and the short note in its tooltip. */
+  piece: Piece;
+  pieceNote: string;
   preview: ProjectPreview;
 }
 
@@ -23,7 +29,7 @@ export interface Experience {
   role: string;
   organization: string;
   period: string;
-  location: string;
+  location?: string;
   highlights?: string[];
   technologies?: string[];
 }
@@ -38,7 +44,8 @@ interface PersonalLinks {
 
 export const profile = {
   name: "Awab Zemzemi",
-  eyebrow: "AI engineering · Software systems",
+  eyebrow: "Opening · AI engineering · Software systems",
+  availability: "Open to PFE internships · Feb 2027",
   introduction: "I’m a final-year engineering student at INSAT. I build AI agents, retrieval systems, and the Python services and infrastructure that run them.",
   about: [
     "I study Computer Networks and Telecommunications at INSAT and build AI agents and LLM applications. My work connects retrieval and model inference with the backend services that make them usable.",
@@ -57,11 +64,13 @@ export const projects: Project[] = [
   {
     id: aiops.id,
     url: aiops.url,
+    repository: aiops.repository,
     title: aiops.title,
     category: "Infrastructure diagnostics",
     description: "Investigates Kubernetes failures using LangGraph, restricted diagnostic tools, and namespace-scoped authorization.",
     technologies: ["LangGraph", "FastAPI", "Kubernetes", "RBAC"],
     piece: "rook",
+    pieceNote: "guards the infrastructure",
     preview: {
       kind: "flow",
       title: "Investigation flow",
@@ -74,23 +83,39 @@ export const projects: Project[] = [
     },
   },
   {
+    id: specAssistant.id,
+    url: specAssistant.url,
+    repository: specAssistant.repository,
+    title: specAssistant.title,
+    category: "AI engineering · Information retrieval",
+    description: specAssistant.description,
+    technologies: ["Voyage AI", "Qdrant", "BM25", "Gemini"],
+    piece: "queen",
+    pieceNote: "covers the whole board",
+    preview: specAssistant.preview,
+  },
+  {
     id: secondBrain.id,
     url: secondBrain.url,
+    repository: secondBrain.repository,
     title: "Second Brain",
     category: "Knowledge retrieval",
     description: "Combines semantic search and knowledge-graph relationships through LangGraph to answer questions across personal notes.",
     technologies: ["LangGraph", "Neo4j", "ChromaDB", "LangSmith"],
     piece: "knight",
+    pieceNote: "connects ideas in non-linear jumps",
     preview: { kind: "knowledge-graph", title: "Knowledge graph schema" },
   },
   {
     id: sentinelml.id,
     url: sentinelml.url,
+    repository: sentinelml.repository,
     title: sentinelml.title,
     category: "MLOps · Streaming ML",
     description: "Pairs MLflow-tracked Isolation Forest training with Kafka transaction processing and a registry-backed inference worker.",
     technologies: ["Kafka", "Python", "MLflow", "Docker", "Jenkins"],
-    piece: "pawn",
+    piece: "bishop",
+    pieceNote: "spots what moves on the diagonal",
     preview: {
       kind: "flow",
       title: "Transaction scoring pipeline",
@@ -105,6 +130,17 @@ export const projects: Project[] = [
 ];
 
 export const experience: Experience[] = [
+  {
+    id: "vamisec",
+    organization: "VamiSec",
+    role: "AI Engineer (Part-time)",
+    period: "December 2026 – Present",
+    highlights: [
+      "Working on the migration of a multi-tenant GRC knowledge graph from PostgreSQL-derived in-memory graphs to Neo4j, covering graph modelling, synchronization and access control.",
+      "Scope includes ontology design and GraphRAG integration with the existing AI assistant for grounded risk and compliance reasoning.",
+    ],
+    technologies: ["Neo4j", "PostgreSQL", "GraphRAG"],
+  },
   {
     id: "bit-and-books",
     organization: "Bit&Books Inc.",

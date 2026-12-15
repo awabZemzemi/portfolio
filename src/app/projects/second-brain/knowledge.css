@@ -1,34 +1,24 @@
 .knowledge-graph { width: 100%; max-width: 29rem; justify-self: end; }
 .knowledge-study .study-objective-label { margin: 1.25rem 0 .4rem; }
-.knowledge-overview-evidence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(2rem, 4vw, 3rem); border-block: 1px solid var(--color-edge); }
-.knowledge-overview-evidence > div { min-width: 0; padding: 1.1rem clamp(.8rem, 2vw, 1.5rem); }
-.knowledge-overview-evidence > div:first-child { padding-left: 0; }
-.knowledge-overview-evidence > div + div { border-left: 1px solid var(--color-edge); }
-.knowledge-overview-evidence .mono-label { margin-bottom: .4rem; color: var(--color-sage); font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; }
-.knowledge-overview-evidence p:last-child { color: var(--color-secondary); font-size: .91rem; line-height: 1.5; }
-.knowledge-overview-evidence strong { color: var(--color-paper); font-weight: 600; }
 .knowledge-graph svg { display: block; width: 100%; }
-.knowledge-graph figcaption { text-align: center; color: var(--color-muted); margin-top: .7rem; }
+/* The graph is drawn for a dark ground, so it keeps one when the page turns light. */
+:root[data-theme="light"] .knowledge-graph { padding: 1.1rem 1.1rem .9rem; border: 1px solid var(--diagram-zone-border); background: var(--diagram-panel); }
+.knowledge-graph figcaption { text-align: center; color: var(--muted); margin-top: .7rem; }
 .knowledge-architecture > h2 { font-size: clamp(1.8rem, 2.7vw, 2.45rem); line-height: 1.15; font-weight: 500; letter-spacing: -.027em; margin-bottom: 1.25rem; }
 .retrieval-comparison { display: grid; grid-template-columns: 1fr 1fr; }
 .retrieval-comparison h3 { display: flex; align-items: center; gap: .7rem; }
-.retrieval-comparison p { color: var(--color-secondary); max-width: var(--reading-width); }
-.retrieval-comparison svg { color: var(--color-sage); width: 1.2rem; }
+.retrieval-comparison p { color: var(--text-secondary); max-width: var(--reading-width); }
+.retrieval-comparison svg { color: var(--sage); width: 1.2rem; }
 .retrieval-comparison { margin-top: 1.8rem; gap: 1.5rem 3rem; }
-.retrieval-comparison > div { padding-left: 1.2rem; border-left: 2px solid var(--color-pine); }
-.retrieval-comparison > div:nth-child(2) { border-color: var(--color-gold); }
-.retrieval-comparison figcaption { grid-column: 1/-1; padding-top: 1rem; border-top: 1px solid var(--color-edge); max-width: 80ch; color: var(--color-secondary); }
+.retrieval-comparison > div { padding-left: 1.2rem; border-left: 2px solid var(--pine); }
+.retrieval-comparison > div:nth-child(2) { border-color: var(--gold); }
+.retrieval-comparison figcaption { grid-column: 1/-1; padding-top: 1rem; border-top: 1px solid var(--border); max-width: 80ch; color: var(--text-secondary); }
 .eval-body .study-stack { margin-block: 1.2rem; }
-.evaluation-flow { margin-top: 1.25rem; padding-left: 1.35rem; color: var(--color-secondary); list-style: decimal; }
+.evaluation-flow { margin-top: 1.25rem; padding-left: 1.35rem; color: var(--text-secondary); list-style: decimal; }
 .evaluation-flow li { padding: .2rem 0 .2rem .25rem; }
-.evaluation-flow li::marker { color: var(--color-sage); font-family: var(--font-mono), monospace; }
+.evaluation-flow li::marker { color: var(--sage); font-family: var(--font-mono), monospace; }
 .knowledge-mcp-note { margin-top: 1.2rem; max-width: 76ch; }
-.knowledge-study code { font-size: .9em; color: var(--color-paper); }
-@media(max-width: 700px) {
-  .knowledge-overview-evidence { grid-template-columns: minmax(0, 1fr); }
-  .knowledge-overview-evidence > div { padding: .85rem 0; }
-  .knowledge-overview-evidence > div + div { border-left: 0; border-top: 1px solid var(--color-edge); }
-}
+.knowledge-study code { font-size: .9em; color: var(--text); }
 @media(max-width: 760px) {
   .retrieval-comparison { grid-template-columns: 1fr; }
   .knowledge-graph { justify-self: center; max-width: 24rem; }

@@ -1,0 +1,20 @@
+.not-found { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(2rem, 6vw, 5rem); min-height: calc(100vh - 14rem); padding-block: clamp(3rem, 8vw, 6rem); }
+.not-found h1 { font-size: clamp(3rem, 7.5vw, 6.4rem); margin-block: .6rem 1.2rem; }
+
+/* A corner of the board: the knight, and the square it cannot reach. */
+.mini-board { display: grid; grid-template-columns: repeat(4, 1fr); width: clamp(11rem, 24vw, 16rem); padding: 5px; border: 1px solid var(--border); background: var(--board-frame); }
+.mini-board > span { position: relative; display: grid; place-items: center; aspect-ratio: 1; background: var(--square-dark); }
+.mini-board > span[data-tone="light"] { background: var(--square-light); }
+.mini-board > span[data-illegal] { box-shadow: inset 0 0 0 3px var(--square-check); }
+.mini-board > span[data-illegal]::before,
+.mini-board > span[data-illegal]::after { position: absolute; width: 46%; height: 3px; background: var(--square-check); content: ""; transform: rotate(45deg); }
+.mini-board > span[data-illegal]::after { transform: rotate(-45deg); }
+.mini-board svg { width: 84%; height: 84%; }
+.mini-board [data-layer="outline"] { fill: var(--piece-white-outline); stroke: var(--piece-white-outline); stroke-width: 3; stroke-linejoin: round; }
+.mini-board [data-layer="body"] { fill: var(--piece-white); }
+.mini-board [data-layer="detail"] { fill: none; stroke: var(--piece-white-outline); stroke-width: 1.3; stroke-linecap: round; }
+
+@media (max-width: 767px) {
+  .not-found { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .mini-board { order: -1; }
+}

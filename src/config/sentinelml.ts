@@ -14,6 +14,10 @@ export const sentinelml = {
   category: "MLOps · Streaming ML · Anomaly Detection",
   description: "A bank transaction anomaly detection project connecting offline Isolation Forest training and MLflow model management with Kafka-based streaming inference.",
   contribution: "I built components across Kafka-based transaction processing, Isolation Forest training and evaluation, MLflow tracking, and containerized inference.",
+  summary: {
+    problem: "Model development and transaction scoring run on different data paths. The offline path needs repeatable experiments and a model version; the streaming path needs a compatible feature vector, decision threshold, and reliable event handoff.",
+    result: "The repositories establish training, model registration, registry lookup, and Kafka scoring components. A successful combined execution, a matching deployed feature schema, and an automatically promoted or reloaded model remain unverified.",
+  },
   technologies: ["Kafka", "Python", "MLflow", "Isolation Forest", "Docker", "Jenkins"],
   repository: runtime,
   repositories: [

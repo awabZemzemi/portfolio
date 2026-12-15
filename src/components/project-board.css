@@ -1,175 +1,212 @@
-.project-board {
-  --board-dark: #24372a;
-  --board-ink: #203228;
-  --board-detail: #496052;
-  --board-padding: clamp(1.15rem, 3.5vw, 3.25rem);
-  margin-top: 1.65rem;
-  max-width: 1200px;
-  margin-inline: auto;
-  border: 1px solid #698172;
+/* Two surface tones. A card uses one for its text and the other for its preview. */
+.tone-green {
+  --tone-bg: var(--card-green);
+  --tone-ink: var(--cream);
+  --tone-text: var(--card-green-text);
+  --tone-label: var(--card-green-label);
+  --tone-line: var(--card-green-border);
+  --tone-accent: var(--gold);
+  --tone-marker: var(--cream);
+  --tone-marker-ink: var(--card-ink);
+  --knowledge-edge: var(--card-green-rule);
+  --knowledge-node: var(--card-green-hover);
+  --knowledge-outline: var(--card-green-rule);
+  --knowledge-text: var(--cream);
+  --knowledge-relation: var(--gold);
+}
+.tone-sand {
+  --tone-bg: var(--sand);
+  --tone-ink: var(--card-ink);
+  --tone-text: var(--card-ink-body);
+  --tone-label: var(--card-ink-detail);
+  --tone-line: var(--card-node-border);
+  --tone-accent: var(--card-ink-strong);
+  --tone-marker: var(--card-ink);
+  --tone-marker-ink: var(--cream);
+  --knowledge-edge: var(--card-ink-line);
+  --knowledge-node: var(--card-node);
+  --knowledge-outline: var(--card-node-border);
+  --knowledge-text: var(--card-ink);
+  --knowledge-relation: var(--card-ink-relation);
 }
 
-.project-pair {
-  position: relative;
+.project-board {
+  --card-pad: clamp(1.15rem, 2vw, 1.6rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  gap: clamp(.9rem, 1.6vw, 1.25rem);
+  margin-top: 1.65rem;
 }
 
-.project-entry, .project-preview {
+/* One card per project. Rows are shared across a row of cards, so previews, titles, copy, tags and links line up. */
+.project-card {
+  position: relative;
   display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+  row-gap: 0;
   min-width: 0;
-  padding: var(--board-padding);
-  transition: background-color .2s ease;
+  background: var(--tone-bg);
+  color: var(--tone-ink);
 }
+.project-card > * { min-width: 0; padding-inline: var(--card-pad); }
 
-.project-entry {
-  grid-template-rows: auto 1fr auto;
-  gap: clamp(1.15rem, 2.5vw, 2rem);
-  color: var(--color-paper);
-  background: var(--board-dark);
+/* Same state as a selected square: a gold inset border. The ink line keeps it visible on sand. */
+.project-card::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  content: "";
+  pointer-events: none;
+  transition: box-shadow .16s ease-out;
 }
-.project-entry > div { align-self: center; }
-.project-category { display: flex; align-items: center; gap: .65rem; color: #d5dfd2; }
-.project-entry h3 {
-  max-inline-size: 16ch;
-  margin-bottom: .8rem;
-  font: 600 clamp(2rem, 4.2vw, 3.55rem)/1.02 var(--font-display), var(--font-sans), sans-serif;
-  letter-spacing: -.035em;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
+.project-card:hover::after,
+.project-card:has(.project-link:focus-visible)::after {
+  box-shadow: inset 0 0 0 3px var(--gold), inset 0 0 0 4px var(--ink);
 }
-.project-description { max-inline-size: 35ch; color: #e0e5dc; line-height: 1.55; }
-.project-tech { margin-top: 1rem; color: #c5d6c6; font: .81rem/1.75 var(--font-mono), monospace; }
-.project-action {
-  display: inline-flex;
-  width: fit-content;
-  align-items: center;
-  gap: .55rem;
-  font-size: .94rem;
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: #a2b6a6;
-  text-underline-offset: .25em;
+@media (prefers-reduced-motion: no-preference) {
+  .project-card { transition: transform .18s ease-out; }
+  .project-card:hover, .project-card:has(.project-link:focus-visible) { transform: translateY(-3px); }
+  .project-card:is(:hover, :has(.project-link:focus-visible)) .project-link svg { transform: translateX(4px); }
 }
-.project-action svg { flex: none; color: var(--color-gold); transition: transform .2s ease; }
 
 .project-preview {
+  display: grid;
   grid-template-rows: auto 1fr;
   align-items: center;
   gap: 1rem;
-  color: var(--board-ink);
-  background: var(--color-paper);
+  padding-block: var(--card-pad);
+  container-type: inline-size;
+  background: var(--tone-bg);
+  color: var(--tone-ink);
 }
-.project-preview figcaption { color: var(--board-detail); }
-.project-preview .knowledge-graph-diagram {
-  --knowledge-edge: #536b5a;
-  --knowledge-node: #e5eadf;
-  --knowledge-outline: #748879;
-  --knowledge-text: #203228;
-  --knowledge-relation: #435848;
-  width: 100%;
-  max-width: 29rem;
-  margin-inline: auto;
-}
+.project-preview figcaption { color: var(--tone-label); }
+.project-preview .knowledge-graph-diagram { width: 100%; max-width: 21rem; margin-inline: auto; }
 
-.project-flow {
-  --flow-gap: clamp(1.35rem, 3vw, 2.75rem);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--flow-gap);
-  width: 100%;
-  max-width: 27rem;
-  margin-inline: auto;
-  margin-block: .35rem .6rem;
-}
+.project-flow { display: grid; gap: .8rem 1.5rem; margin: 0; }
 .project-flow-node {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: .15rem;
-  padding: clamp(.55rem, 1.1vw, .95rem);
-  border: 1px solid #748879;
-  background: #e5eadf;
-  font-size: clamp(.875rem, 1.45vw, 1.06rem);
-  line-height: 1.25;
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  column-gap: .75rem;
+  align-items: start;
+  line-height: 1.3;
 }
-.project-flow-node strong { font-weight: 600; }
-.project-flow-node span { color: var(--board-detail); font-size: .81em; }
-.project-flow-node:nth-child(3) { grid-area: 2 / 2; }
-.project-flow-node:nth-child(4) { grid-area: 2 / 1; }
-.project-flow-arrow {
-  position: absolute;
-  top: 50%;
-  left: calc(100% + var(--flow-gap) / 2);
-  transform: translate(-50%, -50%);
-  color: #536b5a;
-  transition: color .2s ease;
+.project-flow-node strong { font-size: .97rem; font-weight: 600; }
+.project-flow-detail { grid-column: 2; color: var(--tone-label); font-size: .82rem; }
+/* Step markers alternate like squares on a file. */
+.project-flow-marker {
+  display: grid;
+  grid-row: span 2;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border: 1px solid var(--tone-marker);
+  color: var(--tone-marker);
+  font: .75rem/1 var(--font-mono), monospace;
 }
-.project-flow-node:nth-child(2) .project-flow-arrow { top: calc(100% + var(--flow-gap) / 2); left: 50%; }
-.project-flow-node:nth-child(3) .project-flow-arrow { left: calc(var(--flow-gap) / -2); }
-
-.project-pair:is(:hover, :focus-visible) .project-entry { background: #2d4233; }
-.project-pair:is(:hover, :focus-visible) .project-preview { background: #ebe4d5; }
-.project-pair:is(:hover, :focus-visible) .project-action { text-decoration-color: currentColor; }
-.project-pair:is(:hover, :focus-visible) .project-flow-arrow { color: #304b39; }
-.project-preview .knowledge-graph-connections { transition: stroke .2s ease; }
-.project-pair:is(:hover, :focus-visible) .knowledge-graph-connections { stroke: #304b39; }
-.project-pair:focus-visible { outline: none; }
-.project-pair:focus-visible::after {
+.project-flow-node:nth-child(odd) .project-flow-marker { background: var(--tone-marker); color: var(--tone-marker-ink); }
+.project-flow-node:not(:last-child)::before {
   position: absolute;
-  inset: 0;
-  border: 2px solid var(--color-paper);
-  box-shadow: inset 0 0 0 2px var(--color-canvas);
+  top: 1.5rem;
+  bottom: -.8rem;
+  left: calc(.75rem - .5px);
+  border-left: 1px solid var(--tone-line);
   content: "";
+}
+@container (min-width: 27rem) {
+  .project-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 34rem; }
+  .project-flow-node:not(:last-child)::before { content: none; }
+}
+
+.project-category { display: flex; align-items: center; gap: .6rem; padding-top: var(--card-pad); color: var(--tone-label); }
+.project-category .chess-accent { color: var(--tone-accent); }
+
+/* The piece explains itself on hover, and when the card's link has keyboard focus. */
+.piece-tip { position: relative; z-index: 2; display: inline-flex; margin: -.4rem; padding: .4rem; cursor: help; }
+.piece-tip-text {
+  position: absolute;
+  bottom: calc(100% + .1rem);
+  left: 0;
+  width: max-content;
+  max-width: 15rem;
+  padding: .35rem .6rem;
+  border: 1px solid var(--pine);
+  background: var(--ink);
+  color: var(--cream);
+  font: 500 .8125rem/1.35 var(--font-sans), sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0;
   pointer-events: none;
 }
-
+.piece-tip:hover .piece-tip-text,
+.project-card:has(.project-link:focus-visible) .piece-tip-text { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
-  .project-pair:is(:hover, :focus-visible) .project-action svg { transform: translateX(4px); }
+  .piece-tip-text { transition: opacity .15s ease-out; }
 }
-
-@media (min-width: 701px) {
-  .project-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .project-board > li:nth-child(even) .project-entry { grid-area: 1 / 2; }
-  .project-board > li:nth-child(even) .project-preview { grid-area: 1 / 1; }
+.project-card h3 {
+  padding-top: .65rem;
+  font: 600 clamp(1.6rem, 2.3vw, 1.95rem)/1.08 var(--font-display), var(--font-sans), sans-serif;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
-
-@media (max-width: 979px), (min-width: 1100px) {
-  .project-preview .knowledge-graph-node-labels { font-size: 16px; }
-  .project-preview .knowledge-graph-edge-labels { font-size: 14px; }
+.project-description { padding-top: .7rem; color: var(--tone-text); font-size: .97rem; line-height: 1.55; }
+.project-tech { display: flex; flex-wrap: wrap; align-content: start; gap: .4rem; padding-top: 1rem; }
+.project-tech li {
+  padding: .12rem .5rem;
+  border: 1px solid var(--tone-line);
+  color: var(--tone-label);
+  font: .75rem/1.6 var(--font-mono), monospace;
 }
-
-@media (min-width: 980px) and (max-width: 1099px) {
-  .project-entry, .project-preview { aspect-ratio: 10 / 9; }
+.project-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.15rem calc(var(--card-pad) - .35rem);
 }
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  font-size: .95rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--tone-line);
+  text-underline-offset: .28em;
+}
+/* The link covers the whole card; the card draws the focus state. */
+.project-link::after { position: absolute; inset: 0; z-index: 1; content: ""; }
+.project-link:focus-visible { outline: none; }
+.project-card:is(:hover, :has(.project-link:focus-visible)) .project-link { text-decoration-color: currentColor; }
+.project-link svg { flex: none; color: var(--tone-accent); transition: transform .18s ease-out; }
+.project-source {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin-right: -.6rem;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--tone-label);
+  transition: color .16s, background-color .16s;
+}
+.project-source:hover { background: color-mix(in srgb, var(--tone-ink) 12%, transparent); color: var(--tone-ink); }
+.project-source:focus-visible { outline: 2px solid var(--tone-ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--gold); }
 
+@media (min-width: 700px) {
+  .project-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (min-width: 1100px) {
-  .project-board {
-    --board-padding: clamp(1.25rem, 2vw, 1.8rem);
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .project-board > li, .project-pair {
-    display: grid;
-    grid-row: span 2;
-    grid-template-rows: subgrid;
-    grid-template-columns: minmax(0, 1fr);
-    min-width: 0;
-  }
-  .project-entry, .project-preview {
-    min-height: clamp(360px, 30vw, 400px);
-  }
-  .project-board > li .project-entry { grid-area: 1 / 1; }
-  .project-board > li .project-preview { grid-area: 2 / 1; }
-  /* Repeat the same column colors for each additional two-row band. */
-  .project-board > li:nth-child(3n + 2) .project-entry { grid-area: 2 / 1; }
-  .project-board > li:nth-child(3n + 2) .project-preview { grid-area: 1 / 1; }
-  .project-entry { gap: 1rem; }
-  .project-entry h3 { font-size: clamp(1.8rem, 2.6vw, 2.25rem); }
-  .project-description { font-size: .94rem; }
-  .project-category { font-size: .68rem; letter-spacing: .03em; }
-  .project-tech { font-size: .75rem; margin-top: .75rem; }
-  .project-flow { --flow-gap: 1.4rem; }
-  .project-flow-node { padding: .65rem; font-size: .88rem; }
+  .project-board:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+@media (min-width: 1360px) {
+  .project-board:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* On the cream page the sand halves need an edge of their own. */
+:root[data-theme="light"] .project-card { box-shadow: 0 0 0 1px var(--border); }

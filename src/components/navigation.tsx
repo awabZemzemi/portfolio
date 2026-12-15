@@ -4,22 +4,30 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Brand } from "./brand";
+import { ThemeToggle } from "./theme-toggle";
 
-export function Navigation({ hasProjects, hasExperience, projectPage = false }: { hasProjects: boolean; hasExperience: boolean; projectPage?: boolean }) {
+/** `projectPage` is for pages other than the home page: links lead back to it. `highlight` names the section such a page belongs to. */
+export function Navigation({ hasProjects, hasExperience, projectPage = false, highlight = "projects" }: { hasProjects: boolean; hasExperience: boolean; projectPage?: boolean; highlight?: string | null }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
+  const progress = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-section]"));
     function update() {
-      if (projectPage) return;
+      if (projectPage) {
+        // Case studies show how far the reader is through the page.
+        const distance = document.documentElement.scrollHeight - window.innerHeight;
+        if (progress.current) progress.current.style.transform = `scaleX(${distance > 0 ? Math.min(1, window.scrollY / distance) : 0})`;
+        return;
+      }
       const last = sections.filter(section => section.getBoundingClientRect().top <= window.innerHeight * 0.35).at(-1);
       const atBottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
       setActive(atBottom ? "contact" : last?.id ?? "home");
     }
-    const desktop = window.matchMedia("(min-width: 761px)");
+    const desktop = window.matchMedia("(min-width: 768px)");
     const closeMenu = () => setOpen(false);
     update();
     desktop.addEventListener("change", closeMenu);
@@ -66,10 +74,12 @@ export function Navigation({ hasProjects, hasExperience, projectPage = false }: 
             const id = item.toLowerCase();
             if (id === "projects" && !hasProjects) return <span key={id} aria-disabled="true" className="nav-disabled">{item}</span>;
             const NavLink = projectPage ? Link : "a";
-            return <NavLink key={id} href={`${projectPage ? "/" : ""}#${id}`} aria-current={(projectPage ? "projects" : active) === id ? "location" : undefined} onClick={() => setOpen(false)}>{item}</NavLink>;
+            return <NavLink key={id} href={`${projectPage ? "/" : ""}#${id}`} aria-current={(projectPage ? highlight : active) === id ? "location" : undefined} onClick={() => setOpen(false)}>{item}</NavLink>;
           })}
         </nav>
+        <ThemeToggle />
       </div>
+      {projectPage && <div className="reading-progress" aria-hidden="true"><span ref={progress} /></div>}
     </header>
   );
 }

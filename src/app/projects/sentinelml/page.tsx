@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { CodeBlock } from "@/components/code-block";
 import { Navigation } from "@/components/navigation";
-import { StudyOverview, StudyDecisions, StudySources } from "@/components/study-overview";
+import { SiteFooter } from "@/components/site-footer";
+import { StudyOverview, StudyDecisions, StudyPager, StudySources } from "@/components/study-overview";
+import { StudyToc } from "@/components/study-toc";
 import { StudyReveal } from "@/components/study-reveal";
 import { ArchitecturePlayer } from "@/components/architecture/architecture-player";
 import { sentinelSystem } from "@/components/architecture/sentinel-data";
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
   title, description: project.description,
   alternates: siteOrigin ? { canonical: project.url } : undefined,
   openGraph: { title, description: project.description, type: "article", url: siteOrigin ? project.url : undefined },
-  twitter: { card: "summary", title, description: project.description },
+  twitter: { card: "summary_large_image", title, description: project.description },
 };
 
 export default function SentinelStudy() {
@@ -24,7 +26,8 @@ export default function SentinelStudy() {
     <a className="skip-link" href="#main">Skip to content</a>
     <Navigation hasProjects hasExperience={Boolean(education.length || experience.length)} projectPage />
     <main id="main" className="shell study sentinel-study" tabIndex={-1}>
-      <StudyOverview title={project.title} category={project.category} objective={project.description} objectiveLabel="Project purpose" technologies={project.technologies} contribution={project.contribution} repository={project.repository} repositories={project.repositories}>
+      <StudyToc />
+      <StudyOverview summary={project.summary} title={project.title} category={project.category} objective={project.description} objectiveLabel="Project purpose" technologies={project.technologies} contribution={project.contribution} repository={project.repository} repositories={project.repositories}>
         <p className="sentinel-subtitle">{project.subtitle}</p>
         <div className="sentinel-pipelines" aria-label="Two connected pipelines">
           <div><span className="mono-label">01 / Offline</span><p>Prepare transaction features, train and evaluate an Isolation Forest, then record a versioned model in MLflow.</p></div>
@@ -78,10 +81,10 @@ export default function SentinelStudy() {
         <h2 id="evidence-title">From a feature vector to a prediction event</h2>
         <p className="section-copy demo-intro">These source excerpts show the scoring operation and the worker entry point. They describe implementation, not a captured end-to-end execution.</p>
         <StudyReveal className="evidence-grid">
-          <div><h3>Score and threshold</h3><pre><code>{`raw_score = self.model.decision_function(x)[0]
+          <div><h3>Score and threshold</h3><CodeBlock language="Python" label="Scoring excerpt" code={`raw_score = self.model.decision_function(x)[0]
 anomaly_score = float(-raw_score)
-is_anomaly = anomaly_score >= self.threshold`}</code></pre><p className="section-copy">The model orders inputs with local metadata before scoring. The prediction schema requires a nonnegative anomaly score, although the negated decision function can be negative; this path needs runtime validation.</p><a className="editorial-link" href={project.modelSource}>Read the scoring implementation</a></div>
-          <div><h3>Worker entry point</h3><pre><code>{`CMD ["python","main.py"]`}</code></pre><p className="section-copy">The container starts a Kafka consumer. Its loop publishes prediction events and conditionally persists scores associated with transaction IDs.</p><a className="editorial-link" href={project.containerSource}>Read the Dockerfile</a></div>
+is_anomaly = anomaly_score >= self.threshold`} /><p className="section-copy">The model orders inputs with local metadata before scoring. The prediction schema requires a nonnegative anomaly score, although the negated decision function can be negative; this path needs runtime validation.</p><a className="editorial-link" href={project.modelSource}>Read the scoring implementation</a></div>
+          <div><h3>Worker entry point</h3><CodeBlock language="Dockerfile" label="Container entry point" code={`CMD ["python","main.py"]`} /><p className="section-copy">The container starts a Kafka consumer. Its loop publishes prediction events and conditionally persists scores associated with transaction IDs.</p><a className="editorial-link" href={project.containerSource}>Read the Dockerfile</a></div>
         </StudyReveal>
       </section>
       <section className="section-row">
@@ -93,7 +96,8 @@ is_anomaly = anomaly_score >= self.threshold`}</code></pre><p className="section
       </section>
       <section className="section-row"><h2>Technology stack</h2><dl className="study-stack">{project.stack.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></section>
       <StudySources sources={project.sources} />
-      <footer className="study-footer"><Link href="/#projects">Back to selected projects</Link></footer>
+      <StudyPager current={project.id} />
     </main>
+    <SiteFooter />
   </>;
 }

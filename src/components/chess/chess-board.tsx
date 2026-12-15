@@ -1,22 +1,28 @@
 import { type Chess, type Square } from "chess.js";
-import { ChessBishop, ChessKing, ChessKnight, ChessPawn, ChessQueen, ChessRook } from "lucide-react";
 import { useState, type KeyboardEvent, type RefObject } from "react";
 import type { ChessMove } from "@/lib/chess-game";
+import { ChessPiece } from "./pieces";
 import styles from "./chess.module.css";
 
-const icons = { p: ChessPawn, n: ChessKnight, b: ChessBishop, r: ChessRook, q: ChessQueen, k: ChessKing };
 export const pieceNames = { p: "Pawn", n: "Knight", b: "Bishop", r: "Rook", q: "Queen", k: "King" };
+const files = "abcdefgh";
+
+/** Square shown at a display position. White sits at the bottom unless the board is flipped. */
+function squareAt(row: number, column: number, flipped: boolean) {
+  return (flipped ? `${files[7 - column]}${row + 1}` : `${files[column]}${8 - row}`) as Square;
+}
 
 export function focusSquare(grid: HTMLElement | null, square: Square) {
   grid?.querySelector<HTMLButtonElement>(`[data-square="${square}"]`)?.focus({ preventScroll: true });
 }
 
-export function ChessBoard({ game, selected, targets, lastMove, locked, grid, onSelect, onClear }: {
+export function ChessBoard({ game, selected, targets, lastMove, locked, flipped = false, grid, onSelect, onClear }: {
   game: Chess;
   selected: Square | null;
   targets: ReadonlySet<Square>;
   lastMove?: ChessMove;
   locked: boolean;
+  flipped?: boolean;
   grid: RefObject<HTMLDivElement | null>;
   onSelect: (square: Square) => void;
   onClear: () => void;
@@ -40,18 +46,18 @@ export function ChessBoard({ game, selected, targets, lastMove, locked, grid, on
     }
     event.preventDefault();
     if (nextRow < 0 || nextRow > 7 || nextColumn < 0 || nextColumn > 7) return;
-    focusSquare(grid.current, `${"abcdefgh"[nextColumn]}${8 - nextRow}` as Square);
+    focusSquare(grid.current, squareAt(nextRow, nextColumn, flipped));
   }
 
   return (
     <div ref={grid} role="grid" aria-label="Chessboard" aria-describedby="chess-instructions" className={styles.board}>
-      {game.board().map((row, rowIndex) => (
-        <div role="row" className={styles.boardRow} key={8 - rowIndex}>
-          {row.map((piece, column) => {
-            const file = "abcdefgh"[column];
-            const rank = 8 - rowIndex;
-            const square = `${file}${rank}` as Square;
-            const Icon = piece && icons[piece.type];
+      {Array.from({ length: 8 }, (_, row) => (
+        <div role="row" className={styles.boardRow} key={row}>
+          {Array.from({ length: 8 }, (_, column) => {
+            const square = squareAt(row, column, flipped);
+            const file = square[0];
+            const rank = Number(square[1]);
+            const piece = game.get(square);
             const legal = targets.has(square);
             const checkedKing = check && piece?.type === "k" && piece.color === game.turn();
             const occupant = piece ? `${piece.color === "w" ? "White" : "Black"} ${pieceNames[piece.type].toLowerCase()}` : "empty";
@@ -64,19 +70,19 @@ export function ChessBoard({ game, selected, targets, lastMove, locked, grid, on
                   aria-disabled={locked || undefined}
                   tabIndex={focused === square ? 0 : -1}
                   data-square={square}
-                  data-tone={(rowIndex + column) % 2 ? "dark" : "light"}
+                  data-tone={(files.indexOf(file) + rank) % 2 ? "dark" : "light"}
                   data-selected={selected === square || undefined}
                   data-last={lastMove?.from === square || lastMove?.to === square || undefined}
                   data-bot-arrival={botDestination === square || undefined}
                   data-check={checkedKing || undefined}
                   onFocus={() => setFocused(square)}
                   onClick={() => onSelect(square)}
-                  onKeyDown={event => navigate(event, rowIndex, column)}
+                  onKeyDown={event => navigate(event, row, column)}
                   className={styles.square}
                 >
                   {column === 0 && <span aria-hidden="true" className={styles.rank}>{rank}</span>}
-                  {rowIndex === 7 && <span aria-hidden="true" className={styles.file}>{file}</span>}
-                  {Icon && <Icon className={styles.piece} data-side={piece.color} strokeWidth={1.7} aria-hidden="true" />}
+                  {row === 7 && <span aria-hidden="true" className={styles.file}>{file}</span>}
+                  {piece && <ChessPiece className={styles.piece} type={piece.type} side={piece.color} />}
                   {legal && <span aria-hidden="true" className={piece ? styles.capture : styles.destination} />}
                 </button>
               </div>

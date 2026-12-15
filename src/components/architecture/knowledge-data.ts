@@ -38,9 +38,11 @@ export const ingestionDiagram: Diagram = {
     medium: {
       size: [656, 316],
       boxes: {
-        react: [12, 22, 118, 87], api: [154, 22, 125, 87], llm: [303, 22, 153, 87], extract: [480, 22, 162, 87],
+        react: [12, 22, 104, 87], api: [140, 22, 142, 87], llm: [306, 22, 150, 87], extract: [480, 22, 162, 87],
         postgres: [490, 198, 152, 90], chroma: [255, 198, 143, 90], neo: [12, 198, 151, 90],
       },
+      // The gaps between stores are narrower than the labels, so the labels sit above the row.
+      labelShift: { embed: [0, -50], connect: [0, -50] },
     },
     narrow: {
       size: [320, 774],
@@ -92,6 +94,7 @@ export const retrievalDiagram: Diagram = {
         chroma: [463, 51, 158, 76], neo: [463, 176, 158, 83], context: [666, 116, 140, 74],
         answer: [834, 116, 157, 74], result: [1076, 116, 102, 74],
       },
+      labelShift: { return: [0, -42] },
     },
     medium: {
       size: [656, 440],
@@ -101,6 +104,7 @@ export const retrievalDiagram: Diagram = {
         context: [456, 339, 176, 74], answer: [226, 339, 162, 74], result: [24, 339, 126, 74],
       },
       axes: { "vector-query": "vertical", "graph-query": "vertical", passages: "vertical", relations: "vertical" },
+      labelShift: { return: [0, -42] },
     },
     narrow: {
       size: [320, 813],

@@ -1,4 +1,5 @@
 import { Chess } from "chess.js";
+import { chooseMove } from "@/lib/chess-bot";
 import { isChessMove, MAX_GAME_PLIES, type ChessMove } from "@/lib/chess-game";
 
 const MAX_BODY_BYTES = 32 * 1024;
@@ -52,8 +53,14 @@ export async function POST(request: Request) {
   }
 
   if (game.isGameOver()) return reply({ move: null });
-  const moves = game.moves({ verbose: true });
-  const { from, to, promotion } = moves[Math.floor(Math.random() * moves.length)];
-  const move = { from, to, promotion };
+  // Anything other than an explicit "serious" keeps the original random-move bot.
+  const level = payload && typeof payload === "object" && "level" in payload && payload.level === "serious" ? "serious" : "casual";
+  let move = chooseMove(game, level);
+  try {
+    // The search works on chess.js internals, so its choice is checked through the public API.
+    new Chess(game.fen()).move(move);
+  } catch {
+    move = chooseMove(game, "casual");
+  }
   return isChessMove(move) ? reply({ move }) : reply({ error: "Invalid bot move." }, 500);
 }

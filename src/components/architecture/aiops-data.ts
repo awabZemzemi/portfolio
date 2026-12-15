@@ -1,8 +1,9 @@
 import type { Box, Diagram } from "./model";
 
+// Zone-crossing gaps are 70 units so a step badge fits between two zone frames.
 const narrowPositions: [string, number, number][] = [
-  ["operator", 46, 65], ["api", 172, 81], ["agent", 299, 65], ["tool", 405, 65],
-  ["collector", 511, 81], ["kube", 638, 81], ["records", 761, 81],
+  ["operator", 46, 65], ["api", 181, 81], ["agent", 332, 65], ["tool", 438, 65],
+  ["collector", 544, 81], ["kube", 695, 81], ["records", 818, 81],
 ];
 const narrow = Object.fromEntries(narrowPositions.map(([id, y, height]): [string, Box] => [id, [25, y, 270, height]]));
 
@@ -27,39 +28,43 @@ export const aiopsDiagram: Diagram = {
     { id: "records", title: "Cluster evidence", details: ["Pod status · Logs · Events", "Metrics when available"], kind: "store" },
   ],
   edges: [
-    { id: "request", from: "operator", to: "api", flow: "request", signalColor: "#c0a170", offset: -9, label: "POST" },
-    { id: "invoke", from: "api", to: "agent", flow: "request", offset: -9, label: "invoke" },
-    { id: "select", from: "agent", to: "tool", flow: "tools", offset: -9, label: "tool call" },
+    { id: "request", from: "operator", to: "api", flow: "request", signalColor: "var(--flow-gold)", offset: -9, label: "POST", step: 1 },
+    { id: "invoke", from: "api", to: "agent", flow: "request", offset: -9, label: "invoke", step: 2 },
+    { id: "select", from: "agent", to: "tool", flow: "tools", offset: -9, label: "tool call", step: 3 },
     { id: "dispatch", from: "tool", to: "collector", flow: "tools", offset: -9 },
-    { id: "query", from: "collector", to: "kube", flow: "tools", offset: -9, label: "read" },
+    { id: "query", from: "collector", to: "kube", flow: "tools", offset: -9, label: "read", step: 4 },
     { id: "read", from: "records", to: "kube", flow: "evidence", label: "Resource data" },
-    { id: "evidence", from: "kube", to: "collector", flow: "evidence", offset: 9 },
+    { id: "evidence", from: "kube", to: "collector", flow: "evidence", offset: 9, label: "evidence", step: 5 },
     { id: "result", from: "collector", to: "tool", flow: "evidence", offset: 9 },
     { id: "resume", from: "tool", to: "agent", flow: "evidence", offset: 9 },
     { id: "diagnosis", from: "agent", to: "api", flow: "response", offset: 9 },
-    { id: "response", from: "api", to: "operator", flow: "response", offset: 9 },
+    { id: "response", from: "api", to: "operator", flow: "response", offset: 9, label: "response", step: 6 },
   ],
   layouts: {
     wide: {
-      size: [1120, 375],
+      // Two rows: the request runs left to right along the top, the cluster read runs right to left along the bottom.
+      size: [1120, 300],
       boxes: {
-        operator: [20, 52, 168, 80], api: [238, 52, 208, 80],
-        agent: [506, 52, 250, 80], tool: [506, 165, 250, 68], collector: [506, 267, 250, 78],
-        kube: [817, 267, 283, 78], records: [817, 143, 283, 78],
+        operator: [20, 52, 140, 84], api: [270, 52, 200, 84], agent: [560, 52, 200, 84], tool: [875, 52, 225, 84],
+        records: [20, 198, 195, 84], kube: [345, 198, 185, 84], collector: [875, 198, 225, 84],
       },
     },
     medium: {
-      size: [656, 546], hiddenLabels: ["read", "invoke"],
+      size: [656, 562], hiddenLabels: ["read", "invoke"],
       boxes: {
-        operator: [22, 48, 254, 80], api: [368, 48, 266, 80],
-        agent: [22, 203, 254, 73], tool: [22, 321, 254, 73], collector: [22, 438, 254, 80],
-        kube: [368, 438, 266, 80], records: [368, 307, 266, 80],
+        operator: [22, 48, 240, 80], api: [368, 48, 266, 80],
+        agent: [22, 219, 240, 73], tool: [22, 337, 240, 73], collector: [22, 454, 240, 80],
+        kube: [368, 454, 266, 80], records: [368, 323, 266, 80],
       },
+      labelShift: { invoke: [0, -12] },
       verticalTrack: .85,
       axes: { invoke: "vertical", diagnosis: "vertical" },
     },
     narrow: {
-      size: [320, 867], boxes: narrow, verticalTrack: .85, hiddenLabels: ["read", "request", "invoke", "select", "query"],
+      size: [320, 917], boxes: narrow, verticalTrack: .93,
+      // The caption lists the numbered steps, so the narrow drawing keeps the badges and drops the words.
+      hiddenLabels: ["read", "request", "invoke", "select", "query", "evidence", "response"],
+      labelShift: { request: [0, -10], response: [0, -10], invoke: [0, -10], query: [0, -10], evidence: [0, -10] },
     },
   },
   steps: [

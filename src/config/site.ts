@@ -8,4 +8,4 @@ export function resolveSiteOrigin(value: string | undefined) {
   return url.origin;
 }
 
-export const siteOrigin = resolveSiteOrigin(process.env.PORTFOLIO_SITE_URL);
+export const siteOrigin = resolveSiteOrigin(process.env.PORTFOLIO_SITE_URL) ?? "https://awabzemzemi.live";
