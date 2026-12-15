@@ -37,7 +37,6 @@ export const aiops = {
   ].map(([label, path]) => ({ label, path, href: `${repository}/blob/${revision}/${path}` })),
   stats: [
     { value: `${capture.verification.offlineSuite.passed} passed`, label: "Offline tests", detail: "In the audited local run" },
-    { value: "{{TODO: number}}", label: "Failure scenarios diagnosed" },
     { value: String(collectors.length), label: "Read-only diagnostic tools" },
   ],
   stack: [

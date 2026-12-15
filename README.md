@@ -1,6 +1,6 @@
 # Awab Zemzemi · Engineering portfolio
 
-A portfolio with three project case studies built with the Next.js App Router, TypeScript, Tailwind CSS, and Lucide. The homepage is prerendered at build time. Next.js fetches Bricolage Grotesque and the IBM Plex fonts at build time and serves them with the site.
+A portfolio with four project case studies built with the Next.js App Router, TypeScript, Tailwind CSS, and Lucide. The homepage is prerendered at build time. Next.js fetches Bricolage Grotesque and the IBM Plex fonts at build time and serves them with the site.
 
 ## Run locally
 
@@ -36,8 +36,8 @@ GitHub Actions runs **CI → Portfolio checks** on pushes to `main` and pull req
 ## Continuous deployment on Vercel
 
 1. Open **Vercel Dashboard → Add New → Project** and connect GitHub. Grant the Vercel GitHub app access to `awabZemzemi/portfolio`, then select **Import** beside the repository.
-2. Use the **Next.js** framework preset and leave the root directory and build settings at their defaults. The build uses the repository’s `build` script. The package declares Node.js 22 and the site requires no environment variables. Select **Deploy**. [Vercel Node.js settings](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)
-3. Verify **Project Settings → Environments → Production → Branch Tracking** is set to `main`. Open the production URL from **Deployments** and check the homepage and both project routes.
+2. Use the **Next.js** framework preset and leave the root directory and build settings at their defaults. Use Node.js 22 and the repository’s `build` script. The chess API needs a server runtime. The default public origin is `https://awabzemzemi.live`. For a different domain, set `PORTFOLIO_SITE_URL` before building. Select **Deploy**. [Vercel Node.js settings](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)
+3. Verify **Project Settings → Environments → Production → Branch Tracking** is set to `main`. Open the production URL from **Deployments** and check the homepage, CV download, chess game, and all four case studies. Verify that `/sitemap.xml` lists five URLs and `/robots.txt` links to it.
 4. For subsequent changes, push a feature branch and open a PR to `main`. Vercel creates the preview through its Git integration and surfaces the link on GitHub. When the PR merges, Vercel builds the new `main` commit for production. [Vercel GitHub integration](https://vercel.com/docs/git/vercel-for-github)
 
 Vercel’s Git deployments run independently of GitHub Actions. The protected merge workflow keeps failing changes off `main` while Vercel can still build previews for review.
@@ -46,7 +46,7 @@ To connect a domain later, open **Project Settings → Domains**, add a domain y
 
 ## Search indexing and evidence
 
-Set `PORTFOLIO_SITE_URL` to the verified public HTTPS origin in the production environment and rebuild to populate canonical URLs and sitemap entries. Without it, the sitemap has no entries and robots.txt omits its reference.
+Canonical links, social preview images, robots.txt and the sitemap use `https://awabzemzemi.live` unless overridden with a valid HTTPS origin. Rebuild after changing `PORTFOLIO_SITE_URL`. See [deferred metrics](TO%20BE%20ADDED.md) for the evidence needed before publishing additional results.
 
 The AIOps case study uses the sanitized [Kind capture](docs/aiops-demo/evidence.json), with provenance documented in the [evidence notes](docs/aiops-demo/README.md). Update the JSON only with reviewed evidence.
 
@@ -59,7 +59,7 @@ src/
   app/
     layout.tsx             Fonts and SEO metadata
     page.tsx               Homepage composition and CV availability
-    projects/              AIOps, Second Brain, and SentinelML case studies
+    projects/              AIOps, 5G Spec Assistant, Second Brain, and SentinelML case studies
     globals.css            Design tokens, layouts, and responsive styles
     icon.svg               Portfolio mark
   components/

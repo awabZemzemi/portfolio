@@ -41,6 +41,7 @@ try {
     const response = await fetch(base + path);
     assert.equal(response.status, 200, path);
     const html = await response.text();
+    assert.doesNotMatch(html, /\{\{TODO:/, path);
     assert.ok(!html.includes("architecture-controls"), `${path} should omit video controls`);
     if (path === "/") {
       assert.match(html, /<section id="home"[^>]*>[\s\S]*?<section[^>]*aria-labelledby="hero-chess-title"[^>]*>[\s\S]*?aria-label="Chessboard"/);
@@ -62,6 +63,13 @@ try {
   for (const path of ["/icon.svg", "/robots.txt", "/sitemap.xml"]) {
     assert.equal((await fetch(base + path)).status, 200, path);
   }
+
+  const sitemap = await (await fetch(base + "/sitemap.xml")).text();
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]));
+  assert.deepEqual(urls.map(url => url.pathname).sort(), pages.map(([path]) => path).sort());
+  assert.ok(urls.every(url => url.protocol === "https:" && url.origin === urls[0].origin));
+  const robots = await (await fetch(base + "/robots.txt")).text();
+  assert.ok(robots.includes(`Sitemap: ${urls[0].origin}/sitemap.xml`));
 
   const postChess = (history) => fetch(base + "/api/chess/move", {
     method: "POST",

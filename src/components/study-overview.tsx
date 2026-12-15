@@ -13,13 +13,6 @@ export type StudyStat = { value: string; label: string; detail?: string };
 /** The short answers a reader wants first. Every sentence is taken from the case study below. */
 export type StudySummary = { problem: string; result: string };
 
-/** Renders {{TODO: …}} markers so that a missing figure stays visible instead of being guessed. */
-function WithPlaceholders({ text }: { text: string }) {
-  return text.split(/(\{\{TODO:[^}]*\}\})/).map((part, index) => (
-    part.startsWith("{{TODO:") ? <span key={index} className="study-placeholder">{part}</span> : part
-  ));
-}
-
 const repositoryName = (href: string) => new URL(href).pathname.split("/").filter(Boolean).slice(0, 2).join("/");
 
 function StatTiles({ items }: { items: readonly StudyStat[] }) {
@@ -28,7 +21,7 @@ function StatTiles({ items }: { items: readonly StudyStat[] }) {
       {items.map(({ value, label, detail }) => (
         <div key={label}>
           <dt>{label}</dt>
-          <dd className="stat-value" data-placeholder={value.startsWith("{{") || undefined}>{value}</dd>
+          <dd className="stat-value">{value}</dd>
           {detail && <dd className="stat-detail">{detail}</dd>}
         </div>
       ))}
@@ -83,7 +76,7 @@ export function StudyOverview({ title, subtitle, category, objective, objectiveL
         <dl>
           <div><dt>Problem</dt><dd>{summary.problem}</dd></div>
           <div><dt>What I built</dt><dd>{contribution}</dd></div>
-          <div><dt>Result</dt><dd><WithPlaceholders text={summary.result} /></dd></div>
+          <div><dt>Result</dt><dd>{summary.result}</dd></div>
           <div className="study-tldr-repo">
             <dt>Repo</dt>
             <dd>{sources.map(({ label, href }) => (
