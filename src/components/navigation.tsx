@@ -59,7 +59,7 @@ export function Navigation({ hasProjects, hasExperience, projectPage = false, hi
     };
   }, [open]);
 
-  const items = ["Home", "Projects", ...(hasExperience ? ["Experience"] : []), "About", "Contact"];
+  const items = ["Home", "Projects", "Expertise", ...(hasExperience ? ["Experience"] : []), "About", "Contact"];
   return (
     <header ref={header} className="site-header" onBlur={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);

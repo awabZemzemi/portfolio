@@ -1,12 +1,14 @@
 import { ArrowRight, Download, Mail } from "lucide-react";
 import ChessGame from "@/components/chess/chess-game";
 import { About, Contact, ExperienceTimeline, ProjectBoard } from "@/components/content-sections";
+import { Expertise } from "@/components/expertise";
 import { Navigation } from "@/components/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { education, experience, links, profile, projects } from "@/config/portfolio";
 import { cvPath } from "@/lib/cv";
 
 export default function Home() {
+  const [firstName, ...surname] = profile.name.split(" ");
   const cv = cvPath();
   const hasBackground = experience.length + education.length > 0;
   const workTarget = projects.length ? "#projects" : hasBackground ? "#experience" : "#about";
@@ -19,7 +21,7 @@ export default function Home() {
           <div className="board-texture" aria-hidden="true" />
           <div className="hero-content">
             <p className="hero-eyebrow mono-label"><span aria-hidden="true" />{profile.eyebrow}</p>
-            <h1 id="hero-title">{profile.name}</h1>
+            <h1 id="hero-title">{firstName} <span>{surname.join(" ")}</span></h1>
             <p className="intro">{profile.introduction}</p>
             <p className="availability"><span className="availability-dot" aria-hidden="true" />{profile.availability}</p>
             <div className="hero-actions">
@@ -31,6 +33,7 @@ export default function Home() {
           <ChessGame cv={cv} email={links.email} />
         </section>
         <ProjectBoard items={projects} />
+        <Expertise />
         <ExperienceTimeline jobs={experience} studies={education} />
         <About />
         <Contact cv={cv} />

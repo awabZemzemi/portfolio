@@ -1,8 +1,23 @@
+import { Diagnostics, TransactionStream } from "./engineering-previews";
+import { Gallery, Replay } from "./preview-controls";
 import type { ProjectPreview } from "@/config/portfolio";
 import { KnowledgeGraphDiagram } from "./knowledge-graph";
 import { ProjectScreenshot } from "./project-screenshot";
 
-export function ProjectDiagram({ projectId, preview, tone = "sand" }: { projectId: string; preview: ProjectPreview; tone?: "sand" | "green" }) {
+export function ProjectDiagram({ projectId, name, preview, tone = "sand" }: { projectId: string; name?: string; preview: ProjectPreview; tone?: "sand" | "green" }) {
+  if (preview.kind === "diagnostics" || preview.kind === "stream" || preview.kind === "gallery") {
+    return (
+      <div className={`project-preview project-showcase tone-${tone}`}>
+        {preview.kind === "gallery" ? (
+          <Gallery slides={preview.slides} name={name ?? projectId} />
+        ) : (
+          <Replay title={preview.title}>
+            {preview.kind === "diagnostics" ? <Diagnostics /> : <TransactionStream />}
+          </Replay>
+        )}
+      </div>
+    );
+  }
   return (
     <figure className={`project-preview tone-${tone}`}>
       <figcaption className="mono-label">{preview.title}</figcaption>

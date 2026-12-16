@@ -21,7 +21,7 @@ export function SectionReveal() {
     }, { rootMargin: "0px 0px -8% 0px" });
 
     const pending: HTMLElement[] = [];
-    for (const section of document.querySelectorAll<HTMLElement>("main > section, main > figure, main > nav.study-pager")) {
+    for (const section of document.querySelectorAll<HTMLElement>("main > section, .timeline > li, main > figure, main > nav.study-pager")) {
       // Only what starts below the fold is hidden, so the first screen never flashes.
       if (section.dataset.reveal || section.getBoundingClientRect().top < window.innerHeight) continue;
       section.dataset.reveal = "pending";

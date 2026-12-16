@@ -67,6 +67,8 @@ src/
   components/
     brand.tsx              Name and board mark
     content-sections.tsx   About, project board, timeline, and contact
+    expertise.tsx          Skill groups and server-rendered Simple Icons
+    preview-controls.tsx   Screenshot galleries, note graph and replay controls
     architecture/          Responsive SVG diagrams and viewport-triggered motion
     navigation.tsx         Section navigation and mobile disclosure
   config/
@@ -79,7 +81,7 @@ Edit `src/config/portfolio.ts`. The `profile` object supplies the name, introduc
 
 The public résumé is at `public/cv.pdf`. Use a copy with private contact details removed when replacing it and set `links.cv` to `"/cv.pdf"`. If you keep a different filename, set `links.cv` to the matching root-relative URL. Both download links appear only when the configured file exists. Rebuild after changing content or adding the file.
 
-Add verified roles to `experience` and academic entries to `education`, in display order. Each entry has an ID, role, organization, period, and location. Add optional highlights and a technology list. Empty groups are hidden.
+Add verified roles to `experience` and academic entries to `education`, in display order. Each entry has an ID, role, organization, period and chess piece marker. Optional fields include location, highlights, a result, a technology list and a current role flag. Empty groups are hidden.
 
 ## Add a project to the gallery
 
@@ -87,4 +89,4 @@ Add verified roles to `experience` and academic entries to `education`, in displ
 2. Append one record with a unique `id`, a working `url`, a title, a short description, a category, and three or four technologies. Select a `piece` and supply a technical `preview`. A `flow` preview accepts four ordered nodes with titles and short details. Extend `ProjectDiagram` when a project needs a different visual.
 3. Arrange the records in the desired reading order and run the checks above.
 
-Each project adds a vertical pair to the desktop checkerboard, with three pairs per two-row band. The middle column reverses the information and preview positions to preserve the alternating colors. Tablet uses one horizontal pair per row. Mobile stacks each project’s information above its preview. With an empty project list, Selected Work points to Experience, or About if the timeline is also empty.
+The checkerboard uses two columns from 700px and one below that. Each card places a preview above the project description. A gallery can contain screenshots and an interactive note graph. The AIOps preview replays a saved Kind capture. The SentinelML chart uses illustrative transactions. Both animations play once on entry, support replay and show static content when reduced motion is enabled.

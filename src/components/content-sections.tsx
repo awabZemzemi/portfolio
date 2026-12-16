@@ -37,11 +37,11 @@ export function ProjectBoard({ items }: { items: readonly Project[] }) {
         const titleId = `project-title-${item.id}`;
         const actionId = `project-action-${item.id}`;
         // Tones alternate per card and per section, so the grid still reads as a checkerboard.
-        const [body, preview] = index % 2 ? ["sand", "green"] as const : ["green", "sand"] as const;
+        const [body, preview] = (index + Math.floor(index / 2)) % 2 ? ["sand", "green"] as const : ["green", "sand"] as const;
 
         return (
           <li key={item.id} className={`project-card tone-${body}`} data-surface="dark">
-            <ProjectDiagram projectId={item.id} preview={item.preview} tone={preview} />
+            <ProjectDiagram name={item.title} projectId={item.id} preview={item.preview} tone={preview} />
             <p className="project-category mono-label">
               <span className="piece-tip"><PieceIcon piece={item.piece} /><span className="piece-tip-text">{pieceNames[item.piece]}: {item.pieceNote}</span></span>
               {item.category}
@@ -68,28 +68,29 @@ export function ProjectBoard({ items }: { items: readonly Project[] }) {
   );
 }
 
-function TimelineGroup({ title, items, numbered = false }: { title: string; items: Experience[]; numbered?: boolean }) {
+function TimelineGroup({ title, items }: { title: string; items: Experience[] }) {
   if (!items.length) return null;
   return (
-    <div>
+    <div className="timeline-group">
       <h3 className="timeline-group-title mono-label">{title}</h3>
-      {/* A scoresheet read from the latest move down: the newest entry carries the highest number. */}
-      <ol className="timeline" reversed={numbered}>{items.map((item, index) => (
-        <li key={item.id} data-latest={numbered && index === 0 ? "" : undefined}>
-          {numbered && <span className="timeline-move" aria-hidden="true">{items.length - index}.</span>}
-          <div className="timeline-header">
-            <div>
-              <h4>{item.organization}</h4>
-              <p className="timeline-role">{item.role}</p>
+      <ol className="timeline" role="list">
+        {items.map(item => (
+          <li key={item.id} data-current={item.current || undefined}>
+            <div className="timeline-meta">
+              <span>{item.period}</span>
+              {item.location && <span>{item.location}</span>}
             </div>
-            <p className="timeline-meta"><span>{item.period}</span>{item.location && <span>{item.location}</span>}</p>
-          </div>
-          {item.highlights?.length ? (
-            <ul className="timeline-highlights">{item.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
-          ) : null}
-          {item.technologies?.length ? <p className="timeline-technologies">{item.technologies.join(" · ")}</p> : null}
-        </li>
-      ))}</ol>
+            <span className="timeline-marker"><PieceIcon piece={item.marker} size={22} /></span>
+            <div className="timeline-entry">
+              <h4>{item.organization}{item.current && <span className="current-role">Current</span>}</h4>
+              <p className="timeline-role">{item.role}</p>
+              {item.result && <p className="timeline-result">{item.result}</p>}
+              {item.highlights && <ul className="timeline-highlights">{item.highlights.map(line => <li key={line}>{line}</li>)}</ul>}
+              {item.technologies && <ul className="timeline-technologies" role="list">{item.technologies.map(tech => <li key={tech}>{tech}</li>)}</ul>}
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
@@ -97,12 +98,11 @@ function TimelineGroup({ title, items, numbered = false }: { title: string; item
 export function ExperienceTimeline({ jobs, studies }: { jobs: Experience[]; studies: Experience[] }) {
   if (!jobs.length && !studies.length) return null;
   return (
-    <section id="experience" data-nav-section aria-labelledby="experience-title" className="section-row">
-      <div><p className="section-kicker mono-label">Moves played</p><SectionHeading id="experience-title">{jobs.length ? "Experience" : "Education"}</SectionHeading></div>
-      <div className="space-y-8">
-        <TimelineGroup title="Professional experience" items={jobs} numbered />
-        <TimelineGroup title="Education" items={studies} />
-      </div>
+    <section id="experience" data-nav-section aria-labelledby="experience-title" className="content-section">
+      <p className="section-kicker mono-label">Moves played</p>
+      <SectionHeading id="experience-title">{jobs.length ? "Experience" : "Education"}</SectionHeading>
+      <TimelineGroup title="Professional experience" items={jobs} />
+      <TimelineGroup title="Education" items={studies} />
     </section>
   );
 }

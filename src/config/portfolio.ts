@@ -20,10 +20,13 @@ export interface Project {
 }
 
 type FlowNode = { title: string; detail: string };
+export type Screenshot = { kind: "screenshot"; title: string; src: string; width: number; height: number; alt: string };
 export type ProjectPreview =
+  | { kind: "gallery"; slides: (Screenshot | { kind: "graph"; title: string })[] }
+  | { kind: "diagnostics" | "stream"; title: string }
   | { kind: "flow"; title: string; nodes: [FlowNode, FlowNode, FlowNode, FlowNode] }
   | { kind: "knowledge-graph"; title: string }
-  | { kind: "screenshot"; title: string; src: string; width: number; height: number; alt: string };
+  | Screenshot;
 
 export interface Experience {
   id: string;
@@ -31,6 +34,9 @@ export interface Experience {
   organization: string;
   period: string;
   location?: string;
+  marker: Piece;
+  current?: boolean;
+  result?: string;
   highlights?: string[];
   technologies?: string[];
 }
@@ -72,16 +78,7 @@ export const projects: Project[] = [
     technologies: ["LangGraph", "FastAPI", "Kubernetes", "RBAC"],
     piece: "rook",
     pieceNote: "guards the infrastructure",
-    preview: {
-      kind: "flow",
-      title: "Investigation flow",
-      nodes: [
-        { title: "FastAPI", detail: "Authorize namespace" },
-        { title: "LangGraph", detail: "Select a tool" },
-        { title: "Diagnostic tools", detail: "Collect evidence" },
-        { title: "Kubernetes", detail: "Enforce read-only RBAC" },
-      ],
-    },
+    preview: { kind: "diagnostics", title: "Kubernetes investigation" },
   },
   {
     id: specAssistant.id,
@@ -93,7 +90,7 @@ export const projects: Project[] = [
     technologies: ["Voyage AI", "Qdrant", "BM25", "Gemini"],
     piece: "queen",
     pieceNote: "covers the whole board",
-    preview: specAssistant.workspace,
+    preview: { kind: "gallery", slides: [specAssistant.workspace, specAssistant.dashboard] },
   },
   {
     id: secondBrain.id,
@@ -105,7 +102,13 @@ export const projects: Project[] = [
     technologies: ["LangGraph", "Neo4j", "ChromaDB", "LangSmith"],
     piece: "knight",
     pieceNote: "connects ideas in non-linear jumps",
-    preview: secondBrain.welcome,
+    preview: {
+      kind: "gallery",
+      slides: [
+        { kind: "graph", title: "Explore the graph" },
+        secondBrain.workspace, secondBrain.graph, secondBrain.welcome,
+      ],
+    },
   },
   {
     id: sentinelml.id,
@@ -117,46 +120,42 @@ export const projects: Project[] = [
     technologies: ["Kafka", "Python", "MLflow", "Docker", "Jenkins"],
     piece: "bishop",
     pieceNote: "spots what moves on the diagonal",
-    preview: {
-      kind: "flow",
-      title: "Transaction scoring pipeline",
-      nodes: [
-        { title: "Transactions", detail: "Dataset replay" },
-        { title: "Kafka", detail: "Raw event stream" },
-        { title: "Features", detail: "Process and publish" },
-        { title: "Inference", detail: "Score → predictions" },
-      ],
-    },
+    preview: { kind: "stream", title: "Transaction scoring" },
   },
 ];
 
 export const experience: Experience[] = [
   {
     id: "vamisec",
+    marker: "queen",
     organization: "VamiSec",
     role: "AI Engineer (Part-time)",
+    current: true,
     period: "December 2026 – Present",
     highlights: [
-      "Working on the migration of a multi-tenant GRC knowledge graph from PostgreSQL-derived in-memory graphs to Neo4j, covering graph modelling, synchronization and access control.",
-      "Scope includes ontology design and GraphRAG integration with the existing AI assistant for grounded risk and compliance reasoning.",
+      "Migrating a multi-tenant risk and compliance graph to Neo4j. The work covers graph modeling, synchronization with PostgreSQL and access controls.",
+      "Designing the ontology for a GraphRAG integration with the existing AI assistant.",
     ],
     technologies: ["Neo4j", "PostgreSQL", "GraphRAG"],
   },
   {
     id: "bit-and-books",
+    marker: "knight",
     organization: "Bit&Books Inc.",
     role: "AI Intern",
+    result: "1,880 items processed during the internship",
     period: "July–August 2026",
     location: "Remote — Ottawa, Canada",
     highlights: [
-      "Built a PaddleOCR-VL and LLM pipeline that converts invoices and receipts into bookkeeping transactions, recovers missing fields and line items, and checks arithmetic and totals.",
+      "Converted invoices and receipts into bookkeeping transactions with PaddleOCR-VL and an LLM, recovering missing fields and checking totals.",
       "Used BGE-M3 and Qdrant to retrieve Chart of Accounts candidates, then used an LLM to select the account and flag uncertain classifications.",
-      "Deployed vLLM inference on RunPod GPUs and wired it into a Python backend with a task queue and parallel workers. Processed 1,880 document-processing items during the internship.",
+      "Deployed vLLM on RunPod GPUs and connected it to a Python task queue with parallel workers.",
     ],
     technologies: ["Python", "FastAPI", "PaddleOCR-VL", "BGE-M3", "Qdrant", "vLLM", "RunPod"],
   },
   {
     id: "kian",
+    marker: "rook",
     organization: "KIAN Technology",
     role: "DevOps Intern",
     period: "July–August 2025",
@@ -169,6 +168,7 @@ export const experience: Experience[] = [
   },
   {
     id: "actia",
+    marker: "bishop",
     organization: "ACTIA",
     role: "Mobile & Web Development Intern",
     period: "July–August 2024",
@@ -184,6 +184,7 @@ export const experience: Experience[] = [
 export const education: Experience[] = [
   {
     id: "insat",
+    marker: "pawn",
     organization: "National Institute of Applied Sciences and Technology (INSAT)",
     role: "Engineering Degree in Computer Networks and Telecommunications",
     period: "Expected graduation 2027",

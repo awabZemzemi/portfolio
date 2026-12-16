@@ -11,7 +11,8 @@
 }
 .shot-trigger img { display: block; width: 100%; height: auto; }
 .project-preview .shot-trigger {
-  width: min(100%, 17rem);
+  width: fit-content;
+  max-width: 100%;
   margin: auto;
   border-color: var(--tone-line);
   box-shadow: 0 .5rem 1.25rem color-mix(in srgb, var(--ink) 28%, transparent);

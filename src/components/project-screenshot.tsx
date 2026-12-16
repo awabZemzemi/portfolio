@@ -3,10 +3,8 @@
 import Image from "next/image";
 import { Maximize2, X } from "lucide-react";
 import { useRef } from "react";
-import type { ProjectPreview } from "@/config/portfolio";
+import type { Screenshot } from "@/config/portfolio";
 import "./project-screenshot.css";
-
-type Screenshot = Extract<ProjectPreview, { kind: "screenshot" }>;
 
 export function ProjectScreenshot({ shot, compact = false }: { shot: Screenshot; compact?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -21,7 +19,7 @@ export function ProjectScreenshot({ shot, compact = false }: { shot: Screenshot;
         aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}
       >
-        <Image src={src} width={width} height={height} alt={alt} sizes={compact ? "300px" : "(max-width: 760px) 92vw, 720px"} />
+        <Image src={src} width={width} height={height} alt={alt} sizes={compact ? "(max-width: 700px) 86vw, 520px" : "(max-width: 760px) 92vw, 720px"} />
         <span aria-hidden="true"><Maximize2 size={15} /></span>
       </button>
       <dialog className="shot-dialog" ref={dialog} aria-label={title} onClick={event => {

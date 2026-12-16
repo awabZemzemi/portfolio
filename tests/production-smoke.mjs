@@ -44,6 +44,10 @@ try {
     assert.doesNotMatch(html, /\{\{TODO:/, path);
     assert.ok(!html.includes("architecture-controls"), `${path} should omit video controls`);
     if (path === "/") {
+      for (const marker of ["Technical expertise", 'href="#expertise"', "Kubernetes investigation", "CrashLoopBackOff",
+        "Explore the graph", "Transaction scoring", "Simulation", "1,880 items processed", "VamiSec", "Bit&amp;Books Inc."]) {
+        assert.ok(html.includes(marker), `Missing homepage content: ${marker}`);
+      }
       assert.match(html, /<section id="home"[^>]*>[\s\S]*?<section[^>]*aria-labelledby="hero-chess-title"[^>]*>[\s\S]*?aria-label="Chessboard"/);
       assert.doesNotMatch(html, /<footer\b[\s\S]*?Up for a challenge\?/);
       assert.deepEqual([...html.matchAll(/<a\b[^>]*class="project-link"[^>]*href="\/projects\/([^"]+)"/g)].map(match => match[1]), [

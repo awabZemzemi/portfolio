@@ -200,6 +200,23 @@ export default function ChessGame({ cv, email }: { cv?: string; email?: string }
     return () => query.removeEventListener("change", sync);
   }, []);
 
+  // Animate only a fresh board, once per tab, including the first mobile opening.
+  useEffect(() => {
+    if (!restored || !grid.current || (compact && !sheetOpen) || history.length) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try {
+      if (sessionStorage.getItem("chess-intro")) return;
+      sessionStorage.setItem("chess-intro", "played");
+    } catch { return; }
+    const animations = Array.from(grid.current.querySelectorAll<SVGElement>("[data-piece]"), (piece, i) =>
+      piece.animate([
+        { transform: `translateY(${piece.dataset.side === "w" ? 28 : -28}%)`, opacity: .35 },
+        { transform: "translateY(0)", opacity: 1 },
+      ], { duration: 380, delay: (i % 8) * 36 + (piece.dataset.piece === "p" ? 95 : 0), easing: "cubic-bezier(.2,.7,.3,1)", fill: "backwards" })
+    );
+    return () => animations.forEach(animation => animation.cancel());
+  }, [restored, compact, sheetOpen, history]);
+
   const modal = compact && sheetOpen;
   useEffect(() => {
     if (!modal) return;
@@ -412,12 +429,12 @@ export default function ChessGame({ cv, email }: { cv?: string; email?: string }
             void requestBotMove(history, level);
           }}>Retry bot move</button>}
         </div>
-        <ol ref={moveList} className={styles.moves} aria-label="Moves" tabIndex={0}>
+        <ol ref={moveList} className={styles.moves} aria-label="Moves" tabIndex={notation.length ? 0 : -1}>
           {notation.length ? notation.map(([white, black], index) => (
             <li key={index} data-latest={index === notation.length - 1 || undefined}>
               <span className={styles.moveNumber}>{index + 1}.</span><span>{white}</span><span>{black}</span>
             </li>
-          )) : <li className={styles.movesEmpty} aria-hidden="true"><span className={styles.moveNumber}>1.</span><span>…</span><span /></li>}
+          )) : <li className={styles.movesEmpty} aria-hidden="true"><span>Move history</span><span>·</span><span>Waiting for White</span></li>}
         </ol>
       </div>
     </section>
