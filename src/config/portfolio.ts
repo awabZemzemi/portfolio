@@ -55,9 +55,10 @@ export const profile = {
   availability: "Open to PFE internships · Feb 2027",
   introduction: "I’m a final-year engineering student at INSAT. I build AI agents, retrieval systems, and the Python services and infrastructure that run them.",
   about: [
-    "I study Computer Networks and Telecommunications at INSAT and build AI agents and LLM applications. My work connects retrieval and model inference with the backend services that make them usable.",
-    "I’ve worked on document processing, GPU-hosted inference, and Kubernetes infrastructure. I’m interested in making those systems reliable and maintainable, from validating model output to tracing failures after deployment.",
+    "At INSAT, I study networks and telecommunications. My favorite part of building AI systems is tracing a wrong answer back to the decision that caused it.",
+    "When my 5G assistant misses a detail, I check which clauses the search engine found and which ones reached the model. At Bit&Books, I built similar checks into a pipeline that turns invoices into bookkeeping entries.",
   ],
+  exploring: ["GraphRAG for risk and compliance", "Keeping Neo4j in sync with PostgreSQL", "Evaluating retrieval across 5G specifications"],
 };
 
 export const links: PersonalLinks = {

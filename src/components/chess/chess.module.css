@@ -539,3 +539,22 @@
 @keyframes backdrop-in {
   from { opacity: 0; }
 }
+
+.levels { margin-right: auto; }
+.trophy { color: var(--gold-fill-bright); flex: none; }
+.result[data-kind="win"] {
+  background: radial-gradient(circle at 50% 15%, var(--card-green), color-mix(in srgb, var(--ink) 92%, transparent) 70%);
+}
+.resultDetail { max-width: 32ch; }
+@media (prefers-reduced-motion: no-preference) {
+  .trophy { animation: celebrate .85s cubic-bezier(.2,.75,.3,1.25) both; }
+  @keyframes celebrate {
+    0% { transform: scale(.4) rotate(-16deg); opacity: 0; }
+    65% { transform: scale(1.16) rotate(6deg); filter: drop-shadow(0 0 12px var(--gold-fill)); }
+    100% { transform: none; opacity: 1; }
+  }
+}
+@container (max-width: 320px) {
+  .result { gap: .3rem; padding: .6rem; }
+  .resultActions { margin-top: 0; flex-direction: row; gap: .8rem; }
+}

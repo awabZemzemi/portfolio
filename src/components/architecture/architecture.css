@@ -105,3 +105,51 @@
 .architecture-viewport[data-inspect="kubernetes"] [data-policy-node="kubernetes"] .architecture-node-detail {
   fill: var(--gold);
 }
+
+.architecture-node { cursor: pointer; }
+.architecture-node:is(:hover, :focus-visible, [aria-pressed="true"]) .architecture-node-shape {
+  stroke: var(--gold-fill-bright);
+  stroke-width: 3px;
+  fill: var(--diagram-node-active);
+}
+.architecture-node:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+.architecture-edge[data-traced] > path { stroke-width: 3px; opacity: 1; }
+.architecture-edge-label, .architecture-zone-label { pointer-events: none; }
+.flow-panel {
+  margin-top: 1rem;
+  border: 1px solid var(--diagram-zone-border);
+  border-left: 3px solid var(--gold);
+  padding: .75rem 1rem;
+  background: var(--diagram-node);
+}
+.flow-panel[data-open="true"] { position: sticky; bottom: .6rem; z-index: 1; }
+.flow-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+.flow-toolbar span { margin-right: auto; color: var(--gold-fill-bright); }
+.flow-toolbar button {
+  min-width: 38px;
+  min-height: 38px;
+  padding-inline: .55rem;
+  border: 1px solid var(--pine);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  font-size: .85rem;
+  cursor: pointer;
+}
+.flow-toolbar button:hover { border-color: var(--gold); color: var(--gold-fill-bright); }
+.flow-description { color: var(--text-secondary); font-size: .925rem; line-height: 1.5; margin-top: .45rem; }
+.flow-description strong { color: var(--cream); font-weight: 600; }
+.flow-description p { margin-top: .2rem; max-width: 88ch; }
+@media (max-width: 600px) {
+  .flow-panel { padding: .55rem; }
+  .flow-toolbar span { flex-basis: 100%; }
+  .flow-toolbar { gap: .25rem; }
+  .flow-description { font-size: .85rem; }
+}
+@media (max-height: 600px) {
+  .flow-panel[data-open="true"] { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-toolbar .flow-replay { display: none; }
+}

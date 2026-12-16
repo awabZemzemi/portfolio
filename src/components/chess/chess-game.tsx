@@ -1,7 +1,7 @@
 "use client";
 
 import { Chess, type PieceSymbol, type Square } from "chess.js";
-import { ArrowUpDown, ChessKnight, Download, Mail, X } from "lucide-react";
+import { ArrowUpDown, ChessKnight, Download, Mail, Trophy, Volume2, VolumeX, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LEVELS, type Level } from "@/lib/chess-bot";
 import { isChessMove, MAX_GAME_PLIES, PROMOTIONS, type ChessMove } from "@/lib/chess-game";
@@ -69,7 +69,7 @@ function save(state: Saved) {
 function gameOutcome(game: Chess, moveCount: number): Outcome | undefined {
   if (game.isCheckmate()) {
     return game.turn() === "b"
-      ? { kind: "win", title: "Checkmate. You’ve earned an interview." }
+      ? { kind: "win", title: "Checkmate. You got me!" }
       : { kind: "loss", title: "Checkmate. Guess you’re hiring me." };
   }
   const detail = game.isStalemate() ? "Draw by stalemate."
@@ -124,7 +124,27 @@ export default function ChessGame({ cv, email }: { cv?: string; email?: string }
   const sheet = useRef<HTMLDivElement>(null);
   const launcher = useRef<HTMLButtonElement>(null);
   const closer = useRef<HTMLButtonElement>(null);
+  const [sound, setSound] = useState(false);
+  const audio = useRef<AudioContext | null>(null);
   const moveList = useRef<HTMLOListElement>(null);
+
+  // Create audio only in response to the visitor turning it on.
+  function toggleSound() {
+    if (sound) {
+      setSound(false);
+      void audio.current?.suspend();
+      return;
+    }
+    if (!window.AudioContext) return;
+    const context = audio.current ?? new AudioContext();
+    audio.current = context;
+    void context.resume().then(() => setSound(true)).catch(() => setSound(false));
+  }
+
+  useEffect(() => () => {
+    void audio.current?.close();
+    audio.current = null;
+  }, []);
 
   async function requestBotMove(nextHistory: ChessMove[], botLevel: Level) {
     if (request.current) return;
@@ -239,6 +259,28 @@ export default function ChessGame({ cv, email }: { cv?: string; email?: string }
   const lastMove = history.at(-1);
   const finished = Boolean(outcome);
 
+  const playedPly = useRef(0);
+  useEffect(() => {
+    const moved = history.length > playedPly.current;
+    playedPly.current = history.length;
+    const context = audio.current;
+    if (!sound || !context || !moved || (compact && !sheetOpen)) return;
+    const notes = outcome?.kind === "win" ? [523, 659, 784, 1047] : [game.turn() === "b" ? 392 : 294];
+    notes.forEach((frequency, i) => {
+      const start = context.currentTime + i * .105;
+      const tone = context.createOscillator();
+      const gain = context.createGain();
+      tone.frequency.value = frequency;
+      tone.type = "triangle";
+      gain.gain.setValueAtTime(.001, start);
+      gain.gain.exponentialRampToValueAtTime(.11, start + .005);
+      gain.gain.exponentialRampToValueAtTime(.001, start + .13);
+      tone.connect(gain).connect(context.destination);
+      tone.start(start);
+      tone.stop(start + .14);
+    });
+  }, [history.length, game, outcome?.kind, sound, compact, sheetOpen]);
+
   // Only an unfinished game is kept; the level and orientation are always remembered.
   useEffect(() => {
     if (restored) save({ history: finished ? [] : history, level, flipped });
@@ -294,7 +336,7 @@ export default function ChessGame({ cv, email }: { cv?: string; email?: string }
     setHistory(nextHistory);
     setSelected(null);
     setPromotion(null);
-    void requestBotMove(nextHistory, level);
+    if (!replay(nextHistory).isGameOver() && nextHistory.length < MAX_GAME_PLIES) void requestBotMove(nextHistory, level);
   }
 
   function pickSquare(square: Square) {
@@ -380,6 +422,10 @@ export default function ChessGame({ cv, email }: { cv?: string; email?: string }
               <button key={option} type="button" role="radio" aria-checked={level === option} onClick={() => setLevel(option)}>{LEVEL_LABELS[option]}</button>
             ))}
           </div>
+          <button className={styles.flip} type="button" aria-label="Move sounds" aria-pressed={sound}
+            title={sound ? "Mute moves" : "Enable move sounds"} onClick={toggleSound}>
+            {sound ? <Volume2 size={17} /> : <VolumeX size={17} />}
+          </button>
           <button className={styles.flip} type="button" aria-label="Flip board" aria-pressed={flipped} title="Flip board" onClick={() => setFlipped(!flipped)}>
             <ArrowUpDown size={17} aria-hidden="true" />
           </button>
@@ -399,7 +445,11 @@ export default function ChessGame({ cv, email }: { cv?: string; email?: string }
           />
           {outcome && (
             <div className={styles.result} data-kind={outcome.kind}>
+              {outcome.kind === "win" && <Trophy className={styles.trophy} size={34} aria-hidden="true" />}
               <p className={styles.resultTitle}>{outcome.title}</p>
+              {outcome.kind === "win" && <p className={styles.resultDetail}>
+                You beat my bot in {notation.length} {notation.length === 1 ? "move" : "moves"}. How about that interview? — Awab
+              </p>}
               {outcome.detail && <p className={styles.resultDetail}>{outcome.detail}</p>}
               <div className={styles.resultActions}>
                 {action && <a className="button primary" href={action.href} download={action.download || undefined}><action.icon size={17} aria-hidden="true" />{action.label}</a>}

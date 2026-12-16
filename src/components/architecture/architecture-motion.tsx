@@ -1,16 +1,83 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
-import type { Diagram } from "./model";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
+import type { Diagram, Node } from "./model";
 import { buildCues, createTimeline } from "./playback";
 import { createSignalRenderer } from "./signal-renderer";
 
-export function ArchitectureMotion({ steps, children }: { steps: Diagram["steps"]; children: ReactNode }) {
+const Inspection = createContext<{ selected: string[]; inspect: (id: string) => void } | null>(null);
+
+export function NodeButton({ node, x, y, children }: { node: Node; x: number; y: number; children: ReactNode }) {
+  const context = useContext(Inspection);
+  const inspect = () => context?.inspect(node.id);
+  return (
+    <g transform={`translate(${x} ${y})`} className={`architecture-node node-${node.kind}`}
+      data-diagram-node={node.id} data-policy-node={node.boundary}
+      role="button" tabIndex={0} aria-label={[node.title, ...node.details].join(" · ")}
+      aria-pressed={context?.selected.includes(node.id)}
+      onClick={inspect} onKeyDown={event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          inspect();
+        }
+      }}>
+      {children}
+    </g>
+  );
+}
+
+type Selection = { index: number; node?: string };
+
+export function ArchitectureMotion({ steps, nodes, children }: Pick<Diagram, "steps" | "nodes"> & { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const start = useRef<HTMLButtonElement>(null);
+  const [selection, setSelection] = useState<Selection | null>(null);
+  const [run, setRun] = useState(0);
+  const step = selection && steps[selection.index];
+  const selected = selection?.node ? [selection.node] : step?.nodes ?? [];
+  const picked = nodes.find(node => node.id === selection?.node);
+
+  function inspect(id: string) {
+    const index = steps.findIndex(item => item.nodes.includes(id));
+    if (index >= 0) setSelection({ index, node: id });
+  }
+
+  function advance(delta: number) {
+    const index = ((selection?.index ?? -1) + delta + steps.length) % steps.length;
+    setSelection({ index });
+  }
+
+  // Keep the selected stage between the sticky site header and the walkthrough.
+  useEffect(() => {
+    if (!selection || !ref.current || !panel.current) return;
+    const targets = Array.from(ref.current.querySelectorAll<SVGGElement>('[aria-pressed="true"]'))
+      .map(node => node.getBoundingClientRect()).filter(rect => rect.width);
+    if (!targets.length) return;
+    const top = Math.min(...targets.map(rect => rect.top));
+    const bottom = Math.max(...targets.map(rect => rect.bottom));
+    const limit = window.innerHeight - panel.current.offsetHeight - 24;
+    const header = 94;
+    if (limit > header && (top < header || bottom > limit)) {
+      const center = bottom - top < limit - header ? (top + bottom) / 2 : top + targets[0].height / 2;
+      window.scrollBy({ top: center - (limit + header) / 2, behavior: "instant" });
+    }
+  }, [selection]);
 
   useEffect(() => {
     const viewport = ref.current;
-    if (!viewport) return;
+    if (!viewport || !step) return;
+    const edges = viewport.querySelectorAll<SVGGElement>("[data-diagram-edge]");
+    for (const edge of edges) {
+      if (step.edges?.includes(edge.dataset.diagramEdge!)) edge.dataset.traced = "true";
+    }
+    return () => { for (const edge of edges) delete edge.dataset.traced; };
+  }, [step]);
+
+  useEffect(() => {
+    const viewport = ref.current;
+    if (!viewport || selection) return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (preference.matches || !("IntersectionObserver" in window)) return;
 
@@ -86,7 +153,36 @@ export function ArchitectureMotion({ steps, children }: { steps: Diagram["steps"
     window.addEventListener("scroll", timeline.recheck, { passive: true });
     preference.addEventListener("change", reduceMotion);
     return cleanup;
-  }, [steps]);
+  }, [steps, selection, run]);
 
-  return <div className="architecture-viewport" ref={ref}>{children}</div>;
+  return (
+    <div className="flow-explorer">
+      <div className="architecture-viewport" ref={ref}>
+        <Inspection.Provider value={{ selected, inspect }}>{children}</Inspection.Provider>
+      </div>
+      <div className="flow-panel" ref={panel} data-open={Boolean(selection)}>
+        <div className="flow-toolbar">
+          <span className="mono-label">{selection ? `Step ${selection.index + 1} / ${steps.length}` : "Explore the flow"}</span>
+          <button className="flow-replay" type="button" aria-label="Replay flow" title="Replay flow"
+            onClick={() => {
+              setSelection(null);
+              setRun(run + 1);
+              ref.current?.scrollIntoView({ block: "start" });
+            }}><RotateCcw size={16} /></button>
+          {selection && <button type="button" aria-label="Previous step" onClick={() => advance(-1)}><ArrowLeft size={17} /></button>}
+          <button type="button" ref={start} aria-label={selection ? "Next step" : "Start walkthrough"} onClick={() => advance(1)}>
+            {!selection && "Start"}<ArrowRight size={17} />
+          </button>
+          {selection && <button type="button" onClick={() => { setSelection(null); start.current?.focus({ preventScroll: true }); }}>Done</button>}
+        </div>
+        <div className="flow-description" aria-live="polite" aria-atomic="true">
+          {step ? <>
+            <strong>{picked ? [picked.title, ...picked.details].join(" · ") : step.label}</strong>
+            {picked && <p>{step.label}</p>}
+            <p>{step.example}</p>
+          </> : <p>Select a component or step through an example.</p>}
+        </div>
+      </div>
+    </div>
+  );
 }

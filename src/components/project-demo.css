@@ -1,0 +1,40 @@
+.demo-trigger {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 40px;
+  margin-left: auto;
+  padding: .3rem .65rem;
+  border: 1px solid var(--tone-line);
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: .875rem;
+}
+.demo-trigger span { font: .76rem var(--font-mono), monospace; color: var(--tone-label); }
+.demo-trigger:hover { background: color-mix(in srgb, var(--tone-ink) 10%, transparent); }
+.demo-trigger:focus-visible { outline-color: var(--tone-ink); }
+@media (max-width: 425px), (min-width: 700px) and (max-width: 880px) {
+  .demo-trigger span { display: none; }
+  .project-card .project-footer { column-gap: .28rem; }
+  .demo-trigger { padding-inline: .38rem; gap: .25rem; }
+  .project-footer .project-link { gap: .28rem; font-size: .875rem; }
+}
+body:has(.demo-dialog[open]) { overflow: hidden; }
+.demo-dialog {
+  margin: auto;
+  width: min(96vw, 68rem);
+  max-height: 94dvh;
+  border: 1px solid var(--pine);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+}
+.demo-dialog::backdrop { background: color-mix(in srgb, var(--ink) 86%, transparent); }
+.demo-heading { display: flex; justify-content: space-between; align-items: center; padding: .5rem .6rem .5rem 1rem; }
+.demo-heading button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; cursor: pointer; }
+.demo-dialog video { width: 100%; height: auto; max-height: 67dvh; background: var(--ink); }
+.demo-caption { padding: .9rem 1rem; font-size: .92rem; color: var(--text-secondary); }
+.demo-caption summary { cursor: pointer; color: var(--gold-fill-bright); margin-top: .35rem; }
+.demo-caption p { max-width: 82ch; }

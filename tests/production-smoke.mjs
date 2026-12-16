@@ -42,9 +42,11 @@ try {
     assert.equal(response.status, 200, path);
     const html = await response.text();
     assert.doesNotMatch(html, /\{\{TODO:/, path);
-    assert.ok(!html.includes("architecture-controls"), `${path} should omit video controls`);
+    assert.ok(html.includes("Watch demo"), path);
+    assert.doesNotMatch(html, /<video[^>]+src=/);
+    if (path !== "/") assert.ok(html.includes("Start walkthrough"), path);
     if (path === "/") {
-      for (const marker of ["Technical expertise", 'href="#expertise"', "Kubernetes investigation", "CrashLoopBackOff",
+      for (const marker of ["Engineering impact", "18.05", "Currently exploring", "Your move", "Move sounds", "Copy email address", "Technical expertise", 'href="#expertise"', "Kubernetes investigation", "CrashLoopBackOff",
         "Explore the graph", "Transaction scoring", "Simulation", "1,880 items processed", "VamiSec", "Bit&amp;Books Inc."]) {
         assert.ok(html.includes(marker), `Missing homepage content: ${marker}`);
       }
@@ -57,6 +59,13 @@ try {
     for (const marker of ["<title>", 'name="description"', 'property="og:title"', ...markers]) {
       assert.ok(html.includes(marker), `${path} should contain ${marker}`);
     }
+  }
+
+  for (const [path] of pages.slice(1)) {
+    const clip = await fetch(base + path.replace("/projects/", "/demos/") + ".mp4");
+    assert.equal(clip.status, 200);
+    assert.match(clip.headers.get("content-type") ?? "", /video\/mp4/);
+    assert.equal(Buffer.from(await clip.arrayBuffer()).subarray(4, 8).toString(), "ftyp");
   }
 
   const pdf = await fetch(base + "/cv.pdf");

@@ -65,5 +65,5 @@ export type Diagram = {
   edges: Edge[];
   zones?: { label: string; nodes: string[] }[];
   layouts: Record<"wide" | "medium" | "narrow", Layout>;
-  steps: { label: string; nodes: string[]; edges?: string[]; duration: number; signal?: Signal; together?: boolean; inspect?: Boundary }[];
+  steps: { label: string; example: string; nodes: string[]; edges?: string[]; duration: number; signal?: Signal; together?: boolean; inspect?: Boundary }[];
 };

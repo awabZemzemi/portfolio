@@ -33,7 +33,7 @@ export default function SpecAssistantStudy() {
       <Navigation hasProjects hasExperience={Boolean(experience.length || education.length)} projectPage />
       <main id="main" className="shell study spec-study" tabIndex={-1}>
         <StudyToc />
-        <StudyOverview
+        <StudyOverview projectId={project.id}
           summary={project.summary}
           title={project.title}
           subtitle={project.subtitle}

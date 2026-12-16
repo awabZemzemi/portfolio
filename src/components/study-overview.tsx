@@ -1,3 +1,4 @@
+import { ProjectDemo } from "./project-demo";
 import { StudyReveal } from "./study-reveal";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -29,7 +30,8 @@ function StatTiles({ items }: { items: readonly StudyStat[] }) {
   );
 }
 
-export function StudyOverview({ title, subtitle, category, objective, objectiveLabel, status, technologies, technologiesLabel = "Key technologies", contribution, repository, repositories, preview, stats, summary, children }: {
+export function StudyOverview({ projectId, title, subtitle, category, objective, objectiveLabel, status, technologies, technologiesLabel = "Key technologies", contribution, repository, repositories, preview, stats, summary, children }: {
+  projectId: string;
   title: string;
   subtitle?: string;
   category: string;
@@ -57,6 +59,7 @@ export function StudyOverview({ title, subtitle, category, objective, objectiveL
       <div className="study-title-row">
         <h1>{title}</h1>
         <div className="study-repository-links">
+          <ProjectDemo id={projectId} />
           {sources.map(({ label, href }) => <a key={href} className="button secondary" href={href}><GitHubIcon size={17} />{label}</a>)}
         </div>
       </div>

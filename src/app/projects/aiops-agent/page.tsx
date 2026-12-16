@@ -27,7 +27,7 @@ export default function AiopsStudy() {
       <Navigation hasProjects hasExperience={Boolean(experience.length || education.length)} projectPage />
       <main id="main" className="shell study aiops-study" tabIndex={-1}>
         <StudyToc />
-        <StudyOverview
+        <StudyOverview projectId={aiops.id}
           summary={aiops.summary}
           title={aiops.title}
           category={aiops.category}

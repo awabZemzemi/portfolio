@@ -90,3 +90,14 @@ Add verified roles to `experience` and academic entries to `education`, in displ
 3. Arrange the records in the desired reading order and run the checks above.
 
 The checkerboard uses two columns from 700px and one below that. Each card places a preview above the project description. A gallery can contain screenshots and an interactive note graph. The AIOps preview replays a saved Kind capture. The SentinelML chart uses illustrative transactions. Both animations play once on entry, support replay and show static content when reduced motion is enabled.
+
+## Project walkthroughs
+
+The four silent clips in `public/demos` load on demand. Each has a text walkthrough in `src/components/project-demo.tsx`.
+
+- AIOps replays the Kind collector evidence in `docs/aiops-demo/evidence.json`. The diagnosis comes from inspecting the test manifest.
+- 5G Spec Assistant shows its frontend with the saved A01 response, final hits and source passage from `voyage-hybrid-50-10`.
+- Second Brain uses the local frontend with seed notes and sample API responses, followed by the separate Neo4j capture of those notes.
+- SentinelML shows the local worker functions with an isolated two-feature Isolation Forest fitted on 512 synthetic examples. The demo threshold is 0.10. This run bypasses MLflow and Kafka.
+
+For each architecture diagram, keep a concrete example on every step and include each selectable component in at least one step. Check the previous, next and replay controls on narrow and wide layouts.

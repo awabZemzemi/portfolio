@@ -9,7 +9,6 @@ export function ArchitecturePlayer({ diagram }: { diagram: Diagram }) {
   const numbered = diagram.edges.filter(edge => edge.step).sort((a, b) => a.step! - b.step!);
   return (
     <figure className="architecture-player" data-surface="dark" aria-labelledby={`${diagram.id}-title`}>
-      {/* The caption is the single text description: the drawings below are hidden from assistive technology. */}
       <figcaption>
         <p className="architecture-caption mono-label">Conceptual flow</p>
         <Heading id={`${diagram.id}-title`}>{diagram.title}</Heading>
@@ -41,7 +40,7 @@ export function ArchitecturePlayer({ diagram }: { diagram: Diagram }) {
           <ol>{diagram.steps.map(step => <li key={step.label}>{step.label}</li>)}</ol>
         </div>
       </figcaption>
-      <ArchitectureMotion steps={diagram.steps}><ArchitectureMap diagram={diagram} /></ArchitectureMotion>
+      <ArchitectureMotion steps={diagram.steps} nodes={diagram.nodes}><ArchitectureMap diagram={diagram} /></ArchitectureMotion>
     </figure>
   );
 }

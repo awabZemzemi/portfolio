@@ -22,7 +22,11 @@ for (const diagram of [aiopsDiagram, ingestionDiagram, retrievalDiagram, sentine
     for (const edge of diagram.edges) {
       assert.ok(ids.includes(edge.from) && ids.includes(edge.to));
     }
+    for (const id of ids) {
+      assert.ok(diagram.steps.some(step => step.nodes.includes(id)), `Missing walkthrough for ${id}`);
+    }
     for (const step of diagram.steps) {
+      assert.ok(step.example.trim());
       assert.ok(step.nodes.every(id => ids.includes(id)) && (step.edges ?? []).every(id => edges.includes(id)));
     }
   });

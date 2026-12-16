@@ -1,3 +1,4 @@
+import { NodeButton } from "./architecture-motion";
 import { RouteSignal, StoreNotation } from "./diagram-marks";
 import { flows, lines, type Box, type Diagram, type Edge, type Layout, type Node } from "./model";
 
@@ -59,7 +60,7 @@ function ArchitectureNode({ node, box }: { node: Node; box: Box }) {
   const [x, y, width, height] = box;
   const textX = node.kind === "client" ? 12 : 14;
   return (
-    <g transform={`translate(${x} ${y})`} className={`architecture-node node-${node.kind}`} data-diagram-node={node.id} data-policy-node={node.boundary}>
+    <NodeButton node={node} x={x} y={y}>
       {node.kind === "store" ? (
         <>
           <path className="architecture-node-shape" d={`M0 8 Q0 0 ${width / 2} 0 T${width} 8 V${height - 8} Q${width} ${height} ${width / 2} ${height} T0 ${height - 8} Z`} />
@@ -83,7 +84,7 @@ function ArchitectureNode({ node, box }: { node: Node; box: Box }) {
           {line}
         </text>
       ))}
-    </g>
+    </NodeButton>
   );
 }
 
@@ -102,7 +103,7 @@ export function ArchitectureMap({ diagram }: { diagram: Diagram }) {
         };
       });
       return (
-        <svg className={`architecture-canvas architecture-${variant}`} data-layout={variant} viewBox={`0 0 ${layout.size.join(" ")}`} aria-hidden="true" key={variant}>
+        <svg className={`architecture-canvas architecture-${variant}`} data-layout={variant} viewBox={`0 0 ${layout.size.join(" ")}`} role="group" aria-label={diagram.title} key={variant}>
           <defs>
             {Array.from(new Set(diagram.edges.map(edge => edge.flow))).map(flow => (
               <marker key={flow} id={`${prefix}-${flow}`} viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">

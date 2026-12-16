@@ -27,7 +27,7 @@ export default function SecondBrainStudy() {
     <Navigation hasProjects hasExperience={Boolean(experience.length || education.length)} projectPage />
     <main id="main" className="shell study knowledge-study" tabIndex={-1}>
       <StudyToc />
-      <StudyOverview
+      <StudyOverview projectId={project.id}
         summary={project.summary}
         title="Second Brain"
         category={project.category}
@@ -76,7 +76,7 @@ export default function SecondBrainStudy() {
         <p className="section-copy knowledge-mcp-note">In VersionE, LangGraph calls the Python vector and graph search functions directly. A separate <code>awab</code> branch contains MCP server prototypes and a client notebook; they are outside this runtime path.</p>
       </section>
       <StudyDecisions items={project.decisions} />
-      <section className="section-row">
+      <section id="evaluation" className="section-row">
         <div><p className="section-kicker mono-label">Evaluation</p><h2>Reviewing answers with LangSmith</h2></div>
         <div className="eval-body"><p className="section-copy">The VersionE dataset seed defines 31 question–answer cases drawn from the notes: factual lookups, questions that combine notes, reasoning tasks, and questions the notes cannot answer.</p>
           <ol className="evaluation-flow">

@@ -1,10 +1,14 @@
+import Image from "next/image";
+import portrait from "@/assets/awab-insat.png";
+import { CopyEmail } from "./copy-email";
 import Link from "next/link";
-import { ArrowRight, Download, ExternalLink, Mail } from "lucide-react";
+import { ArrowRight, ChessKing, Download, ExternalLink, Mail } from "lucide-react";
 import { type Experience, type Project, links, profile } from "@/config/portfolio";
 import { GitHubIcon, LinkedInIcon } from "./icons";
 import { PieceIcon, pieceNames } from "./piece-icon";
 import { ProjectDiagram } from "./project-diagram";
 import "./project-board.css";
+import { ProjectDemo } from "./project-demo";
 
 function SectionHeading({ id, children }: { id: string; children: string }) {
   return (
@@ -18,8 +22,17 @@ function SectionHeading({ id, children }: { id: string; children: string }) {
 export function About() {
   return (
     <section id="about" data-nav-section aria-labelledby="about-title" className="section-row">
-      <div><p className="section-kicker mono-label">Style of play</p><SectionHeading id="about-title">Engineering interests</SectionHeading></div>
-      <div className="section-copy space-y-4">{profile.about.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+      <figure className="portrait">
+        <Image src={portrait} alt="Awab Zemzemi in an INSAT hoodie" sizes="(max-width: 767px) 72vw, 340px" placeholder="blur" />
+        <figcaption className="mono-label">Awab Zemzemi <span>INSAT · Tunis</span></figcaption>
+      </figure>
+      <div className="bio">
+        <p className="section-kicker mono-label">Style of play</p>
+        <SectionHeading id="about-title">About me</SectionHeading>
+        {profile.about.map(paragraph => <p className="section-copy" key={paragraph}>{paragraph}</p>)}
+        <h3 className="mono-label">Currently exploring</h3>
+        <ul>{profile.exploring.map(topic => <li key={topic}>{topic}</li>)}</ul>
+      </div>
     </section>
   );
 }
@@ -55,6 +68,7 @@ export function ProjectBoard({ items }: { items: readonly Project[] }) {
               <ProjectLink className="project-link" href={item.url} aria-labelledby={`${actionId} ${titleId}`}>
                 <span id={actionId}>{internal ? "Read case study" : "View project"}</span><Icon size={18} aria-hidden="true" />
               </ProjectLink>
+              <ProjectDemo id={item.id} compact />
               {item.repository && (
                 <a className="project-source" href={item.repository} aria-label="View source on GitHub" aria-describedby={titleId}>
                   <GitHubIcon size={20} />
@@ -75,7 +89,7 @@ function TimelineGroup({ title, items }: { title: string; items: Experience[] })
       <h3 className="timeline-group-title mono-label">{title}</h3>
       <ol className="timeline" role="list">
         {items.map(item => (
-          <li key={item.id} data-current={item.current || undefined}>
+          <li key={item.id} id={item.id} data-current={item.current || undefined}>
             <div className="timeline-meta">
               <span>{item.period}</span>
               {item.location && <span>{item.location}</span>}
@@ -108,17 +122,20 @@ export function ExperienceTimeline({ jobs, studies }: { jobs: Experience[]; stud
 }
 
 export function Contact({ cv }: { cv?: string }) {
-  const contacts = [
-    { label: "Email", href: links.email && `mailto:${links.email}`, icon: Mail },
-    { label: "GitHub", href: links.github, icon: GitHubIcon },
-    { label: "LinkedIn", href: links.linkedin, icon: LinkedInIcon },
-    { label: "Download CV", href: cv, icon: Download, download: true },
-  ].filter(item => item.href);
   return (
-    <section id="contact" data-nav-section aria-labelledby="contact-title" className="section-row">
-      <div><p className="section-kicker mono-label">Endgame</p><SectionHeading id="contact-title">Let’s talk systems.</SectionHeading></div>
-      <div className="space-y-5"><p className="section-copy">Working on an agent that needs a reliable backend? I’d love to hear about the engineering decisions behind it.</p>
-      {contacts.length > 0 && <ul className="flex flex-wrap gap-3">{contacts.map(({ label, href, icon: Icon, download }) => <li key={label}><a className="button secondary" href={href} download={download}><Icon size={16} aria-hidden={true} />{label}</a></li>)}</ul>}</div>
+    <section id="contact" data-nav-section aria-labelledby="contact-title" className="contact-panel" data-surface="dark">
+      <ChessKing className="endgame-king" strokeWidth={.8} aria-hidden="true" />
+      <p className="section-kicker mono-label">Endgame · Contact</p>
+      <h2 id="contact-title">Your move<span>.</span></h2>
+      <p className="invitation">Looking for an AI engineering intern?</p>
+      <p className="section-copy">I’m available for a final-year internship (PFE) starting in February 2027.</p>
+      <div className="contact-actions">
+        {links.email && <a className="button primary" href={`mailto:${links.email}`}><Mail size={17} />Get in touch</a>}
+        {cv && <a className="button secondary" href={cv} download><Download size={16} />Download CV</a>}
+        {links.linkedin && <a className="editorial-link" href={links.linkedin}><LinkedInIcon size={16} />LinkedIn</a>}
+        {links.github && <a className="editorial-link" href={links.github}><GitHubIcon size={16} />GitHub</a>}
+      </div>
+      {links.email && <CopyEmail email={links.email} />}
     </section>
   );
 }

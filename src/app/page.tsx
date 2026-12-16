@@ -2,6 +2,7 @@ import { ArrowRight, Download, Mail } from "lucide-react";
 import ChessGame from "@/components/chess/chess-game";
 import { About, Contact, ExperienceTimeline, ProjectBoard } from "@/components/content-sections";
 import { Expertise } from "@/components/expertise";
+import { Impact } from "@/components/impact";
 import { Navigation } from "@/components/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { education, experience, links, profile, projects } from "@/config/portfolio";
@@ -32,6 +33,7 @@ export default function Home() {
           </div>
           <ChessGame cv={cv} email={links.email} />
         </section>
+        <Impact />
         <ProjectBoard items={projects} />
         <Expertise />
         <ExperienceTimeline jobs={experience} studies={education} />
