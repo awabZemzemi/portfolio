@@ -1,0 +1,47 @@
+/* Keep screenshot controls above the card's stretched case study link. */
+.shot-trigger {
+  position: relative;
+  z-index: 2;
+  display: block;
+  cursor: zoom-in;
+  border: 1px solid var(--pine);
+  border-radius: .45rem;
+  background: var(--ink);
+  overflow: hidden;
+}
+.shot-trigger img { display: block; width: 100%; height: auto; }
+.project-preview .shot-trigger {
+  width: min(100%, 17rem);
+  margin: auto;
+  border-color: var(--tone-line);
+  box-shadow: 0 .5rem 1.25rem color-mix(in srgb, var(--ink) 28%, transparent);
+}
+.shot-trigger span {
+  position: absolute;
+  top: .4rem;
+  right: .4rem;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  color: var(--cream);
+  background: var(--ink);
+  border: 1px solid var(--card-green-border);
+  border-radius: .3rem;
+}
+.shot-trigger:is(:hover, :focus-visible) span { color: var(--ink); background: var(--gold-fill); }
+body:has(.shot-dialog[open]) { overflow: hidden; }
+.shot-dialog {
+  margin: auto;
+  max-width: 96vw;
+  max-height: 95dvh;
+  background: var(--ink);
+  color: var(--cream);
+  border: 1px solid var(--card-green-border);
+  border-radius: .5rem;
+}
+.shot-dialog::backdrop { background: color-mix(in srgb, var(--ink) 85%, transparent); }
+.shot-dialog img { display: block; max-height: calc(95dvh - 4rem); width: auto; height: auto; }
+.shot-bar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-left: 1rem; border-bottom: 1px solid var(--card-green-border); }
+.shot-bar button { display: grid; flex: none; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.shot-bar button:focus-visible { outline-offset: -4px; }

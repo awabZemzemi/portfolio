@@ -50,6 +50,8 @@ Canonical links, social preview images, robots.txt and the sitemap use `https://
 
 The AIOps case study uses the sanitized [Kind capture](docs/aiops-demo/evidence.json), with provenance documented in the [evidence notes](docs/aiops-demo/README.md). Update the JSON only with reviewed evidence.
 
+The 5G Spec Assistant case study uses a [compact comparison](src/config/3gpp-retrieval.json) of two saved runs from the [3GPP project](https://github.com/awabZemzemi/3gpp_rag_sysytem/tree/c341da6b05a73a2bbffa959273cbcd81470f44bc). The BGE baseline comes from `evaluation/results-kaggle` and the Voyage run from the local `evaluation/runs/voyage-hybrid-soft-routing` directory. Both use frozen v1.0 questions and judgments. For each answerable question, keep sections with a positive relevance grade, deduplicate the first ten hits by specification, version, clause number and title, then record each relevant section’s one-based rank in the first five distinct sections. A null rank means a miss. The separate human scores come from `voyage-hybrid-50-10`.
+
 SentinelML uses pinned references to the public runtime and MLOps repositories in `src/config/sentinelml.ts`. Its metrics match saved notebook output on the MLOps `awab` branch. The page documents reproducibility concerns in that notebook and the verification limits around FastAPI and Jenkins retraining. Architecture data lives in `src/components/architecture/sentinel-data.ts`.
 
 ## Project structure

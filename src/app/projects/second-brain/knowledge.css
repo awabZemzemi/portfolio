@@ -1,4 +1,7 @@
-.knowledge-graph { width: 100%; max-width: 29rem; justify-self: end; }
+:is(.knowledge-workspace, .knowledge-example) .section-copy { margin-top: .85rem; }
+.knowledge-workspace figure, .knowledge-capture { min-width: 0; }
+.knowledge-workspace figcaption, .knowledge-capture figcaption { margin-top: .65rem; color: var(--text-secondary); font-size: .9rem; }
+.knowledge-graph { width: 100%; max-width: 24rem; margin: 1rem auto 0; }
 .knowledge-study .study-objective-label { margin: 1.25rem 0 .4rem; }
 .knowledge-graph svg { display: block; width: 100%; }
 /* The graph is drawn for a dark ground, so it keeps one when the page turns light. */
@@ -21,5 +24,4 @@
 .knowledge-study code { font-size: .9em; color: var(--text); }
 @media(max-width: 760px) {
   .retrieval-comparison { grid-template-columns: 1fr; }
-  .knowledge-graph { justify-self: center; max-width: 24rem; }
 }

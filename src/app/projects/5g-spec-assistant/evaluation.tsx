@@ -5,8 +5,8 @@ const metrics = [
   ["6,020", "Indexed passages", "Two Release 18 specifications"],
   ["75.83%", "Recall@5", "Judged relevant sections found"],
   ["0.9667", "MRR@5", "Rank of the first relevant section"],
-  ["85%", "Correctness points", "51 of 60, human-reviewed"],
-  ["3/3", "Outside-corpus controls", "Passed human abstention review"],
+  ["85%", "Correctness points", "Earlier run · 51 of 60 points"],
+  ["3/3", "Outside-corpus controls", "Earlier run · human review"],
 ] as const;
 
 export function KeyResults() {

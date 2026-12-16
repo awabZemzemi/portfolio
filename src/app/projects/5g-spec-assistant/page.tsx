@@ -3,6 +3,7 @@ import { ArchitecturePlayer } from "@/components/architecture/architecture-playe
 import { specAnswering, specIndexing } from "@/components/architecture/spec-assistant-data";
 import { Navigation } from "@/components/navigation";
 import { SiteFooter } from "@/components/site-footer";
+import { ProjectScreenshot } from "@/components/project-screenshot";
 import { ProjectDiagram } from "@/components/project-diagram";
 import { StudyOverview, StudyPager, StudySources } from "@/components/study-overview";
 import { StudyToc } from "@/components/study-toc";
@@ -10,12 +11,13 @@ import { StudyReveal } from "@/components/study-reveal";
 import { specAssistant as project } from "@/config/5g-spec-assistant";
 import { education, experience, profile } from "@/config/portfolio";
 import { siteOrigin } from "@/config/site";
+import { RetrievalComparison } from "./retrieval-comparison";
 import { KeyResults, SpecEvaluation } from "./evaluation";
 import "@/components/project-board.css";
 import "../study.css";
 import "./spec-assistant.css";
 
-const title = `${project.title} — ${profile.name}`;
+const title = `${project.title} · 3GPP RAG System — ${profile.name}`;
 export const metadata: Metadata = {
   title,
   description: project.description,
@@ -35,16 +37,17 @@ export default function SpecAssistantStudy() {
           summary={project.summary}
           title={project.title}
           subtitle={project.subtitle}
-          category="AI engineering"
+          category={project.category}
           objective="Ask a 3GPP Release 18 question in English or French. The system searches by meaning and exact terminology, reranks the evidence, and answers in English with citations you can trace to the clause."
           technologies={project.tags}
           technologiesLabel="Project topics"
-          contribution="I built the document ingestion, retrieval and cited generation pipeline, and evaluated where relevant evidence was lost between search and the final answer."
+          contribution="I built a parser that keeps tables and clause IDs together, combined keyword and vector search, and traced which passages reached the model after reranking."
           repository={project.repository}
           preview={<div className="spec-hero-preview" data-surface="dark"><ProjectDiagram projectId={project.id} preview={project.preview} tone="green" /></div>}
         />
 
         <KeyResults />
+        <RetrievalComparison />
 
         <section className="section-row" aria-labelledby="spec-problem-title">
           <h2 id="spec-problem-title">The engineering problem</h2>
@@ -57,8 +60,8 @@ export default function SpecAssistantStudy() {
         <section className="content-section spec-architecture" aria-labelledby="spec-architecture-title">
           <h2 id="spec-architecture-title">System architecture</h2>
           <dl className="study-stack spec-corpus" aria-label="Indexed specifications">
-            <div><dt>TS 23.501 V18.12.0</dt><dd>5G System Architecture</dd></div>
-            <div><dt>TS 24.501 V18.14.0</dt><dd>Non-Access Stratum (NAS) protocol</dd></div>
+            <div><dt>TS 23.501 V18.12.0</dt><dd>5G System Architecture · 2,033 passages</dd></div>
+            <div><dt>TS 24.501 V18.14.0</dt><dd>Non-Access Stratum (NAS) protocol · 3,987 passages</dd></div>
           </dl>
           <ArchitecturePlayer diagram={specIndexing} />
           <ArchitecturePlayer diagram={specAnswering} />
@@ -109,6 +112,10 @@ export default function SpecAssistantStudy() {
           <div className="spec-copy">
             <p className="section-copy">The React and TypeScript chat opens the supporting passage when a reader clicks a citation. Research Mode exposes retrieval strategy, specification scope, reranking settings and the returned evidence.</p>
             <p className="section-copy">FastAPI serves the Qdrant-backed retrieval and answer pipeline, and the Python CLI supports ingestion, indexing, search and answers. The evaluation dashboard reads bundled results and can display them without the backend running.</p>
+            <figure className="spec-dashboard">
+              <ProjectScreenshot shot={project.dashboard} />
+              <figcaption>The dashboard shows the original BGE baseline. The Voyage runs below use the same 33 questions.</figcaption>
+            </figure>
           </div>
         </section>
 

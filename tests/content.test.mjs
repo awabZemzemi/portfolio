@@ -56,3 +56,23 @@ test("only accepts a plain HTTPS origin for public metadata", () => {
   assert.equal(resolveSiteOrigin("https://site.example/?query=example"), undefined);
   assert.equal(resolveSiteOrigin("https://site.example/"), "https://site.example");
 });
+
+test("3GPP ranks reproduce Recall@5 on the frozen answerable questions", () => {
+  const cases = JSON.parse(readFileSync(new URL("../src/config/3gpp-retrieval.json", import.meta.url), "utf8"));
+  assert.equal(cases.length, 30);
+  assert.equal(new Set(cases.map(item => item.id)).size, 30);
+  assert.ok(cases.some(item => item.id === "C03"));
+  for (const run of ["bge", "voyage"]) {
+    for (const { sections } of cases) {
+      assert.ok(sections.length);
+      assert.equal(new Set(sections.map(s => s.clause)).size, sections.length);
+      const ranks = sections.map(s => s[run]).filter(rank => rank !== null);
+      assert.equal(new Set(ranks).size, ranks.length);
+      assert.ok(ranks.every(rank => Number.isInteger(rank) && rank >= 1 && rank <= 5));
+    }
+    const recall = rows => (100 * rows.reduce((sum, { sections }) =>
+      sum + sections.filter(s => s[run] !== null).length / sections.length, 0) / rows.length).toFixed(2);
+    assert.equal(recall(cases), run === "bge" ? "57.78" : "75.83");
+    assert.equal(recall(cases.filter(item => item.id.startsWith("C"))), run === "bge" ? "38.33" : "72.50");
+  }
+});

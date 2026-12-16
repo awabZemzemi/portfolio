@@ -22,7 +22,8 @@ export interface Project {
 type FlowNode = { title: string; detail: string };
 export type ProjectPreview =
   | { kind: "flow"; title: string; nodes: [FlowNode, FlowNode, FlowNode, FlowNode] }
-  | { kind: "knowledge-graph"; title: string };
+  | { kind: "knowledge-graph"; title: string }
+  | { kind: "screenshot"; title: string; src: string; width: number; height: number; alt: string };
 
 export interface Experience {
   id: string;
@@ -86,13 +87,13 @@ export const projects: Project[] = [
     id: specAssistant.id,
     url: specAssistant.url,
     repository: specAssistant.repository,
-    title: specAssistant.title,
-    category: "AI engineering · Information retrieval",
+    title: "3GPP RAG System",
+    category: "Information retrieval · 5G",
     description: specAssistant.description,
     technologies: ["Voyage AI", "Qdrant", "BM25", "Gemini"],
     piece: "queen",
     pieceNote: "covers the whole board",
-    preview: specAssistant.preview,
+    preview: specAssistant.workspace,
   },
   {
     id: secondBrain.id,
@@ -104,7 +105,7 @@ export const projects: Project[] = [
     technologies: ["LangGraph", "Neo4j", "ChromaDB", "LangSmith"],
     piece: "knight",
     pieceNote: "connects ideas in non-linear jumps",
-    preview: { kind: "knowledge-graph", title: "Knowledge graph schema" },
+    preview: secondBrain.welcome,
   },
   {
     id: sentinelml.id,

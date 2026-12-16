@@ -1,3 +1,5 @@
+import type { ProjectPreview } from "./portfolio";
+
 const repository = "https://github.com/PPPRT4/pfa";
 const mcpRevision = "9d02ccab0732580d942ab9e35dd39b3d09b0e6d2";
 
@@ -9,15 +11,42 @@ export const secondBrain = {
   technologies: ["LangGraph", "ChromaDB", "Neo4j", "FastAPI", "LangSmith"],
   url: "/projects/second-brain",
   repository: `${repository}/tree/VersionE`,
+  welcome: {
+    kind: "screenshot",
+    title: "AI notes assistant",
+    src: "/second-brain-welcome.png",
+    width: 920,
+    height: 892,
+    alt: "Second Brain welcome panel listing note classification, keyword extraction, search and sync.",
+  } satisfies ProjectPreview,
+  workspace: {
+    kind: "screenshot",
+    title: "Second Brain · Note editor",
+    src: "/second-brain-workspace.png",
+    width: 2480,
+    height: 1580,
+    alt: "Second Brain editor with a draft research question and six sample notes grouped by type in the sidebar.",
+  } satisfies ProjectPreview,
+  graph: {
+    kind: "screenshot",
+    title: "Neo4j · Sample knowledge graph",
+    src: "/second-brain-graph.png",
+    width: 1792,
+    height: 1330,
+    alt: "Neo4j graph of four notes and seven tags. Notes tech-002 and tech-004 share the RAG tag. From tech-008, references lead through tech-005 to tech-004.",
+  } satisfies ProjectPreview,
   contribution: "I built the note-ingestion workflow across three stores, combined semantic and graph retrieval in LangGraph, and evaluated generated answers with LangSmith.",
   summary: {
     problem: "A project decision might live in one note and its rationale in another. Keyword search can miss the rationale if the two notes use different terms.",
     result: "A 31-case LangSmith dataset pairs questions with reference answers.",
   },
   sources: [
+    ["Notes workspace and chat", "sb-v3/src/pages/Notes.js"],
     ["Note ingestion and chat routes", "backend/routes/notes_routes.py"],
     ["LangGraph planner and retrieval", "Langgraph_agent/langgraph_agent.py"],
     ["Neo4j indexing and traversal", "ai/neo4j.py"],
+    ["Sample notes, tags and references", "seed/notes_data.py"],
+    ["Neo4j seed relationships", "seed/seed_neo4j.py"],
     ["31-case evaluation dataset", "seed/seed_langsmith.py"],
     ["LangSmith evaluation runner", "Langgraph_agent/run_eval.py"],
   ].map(([label, path]) => ({ label, path, href: `${repository}/blob/VersionE/${path}` })),

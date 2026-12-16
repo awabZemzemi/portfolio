@@ -30,10 +30,10 @@ try {
   });
 
   const pages = [
-    ["/", ["Awab Zemzemi", "/projects/aiops-agent", "/projects/second-brain", "/projects/sentinelml", 'href="/cv.pdf"', "mailto:awab.zemzemi@insat.ucar.tn", "Up for a challenge?"]],
+    ["/", ["Awab Zemzemi", "3GPP RAG System", "3gpp-assistant.png", "second-brain-welcome.png", "/projects/5g-spec-assistant", "/projects/aiops-agent", "/projects/second-brain", "/projects/sentinelml", 'href="/cv.pdf"', "mailto:awab.zemzemi@insat.ucar.tn", "Up for a challenge?"]],
     ["/projects/aiops-agent", ["Autonomous AIOps Agent", "Human interpretation", "CrashLoopBackOff", "Conceptual execution sequence", "data-edge-path"]],
-    ["/projects/5g-spec-assistant", ["5G Spec Assistant", "75.83%", "51/60 (85%)", "Earlier saved run", "Soft query routing", "id=\"spec-example-source\"", "https://github.com/awabZemzemi/3gpp_rag_sysytem"]],
-    ["/projects/second-brain", ["Second Brain", "Follow the note ID", "31 question", "GraphRAG question answering", "Conceptual execution sequence"]],
+    ["/projects/5g-spec-assistant", ["5G Spec Assistant", "3GPP RAG System", "3gpp-evaluation.png", "57.78%", "75.83%", "TS 23.501 §5.15.5.2.1", "TS 24.501 §8.2.7.1", "51/60 (85%)", "Earlier saved run", "Soft query routing", "id=\"spec-example-source\"", "https://github.com/awabZemzemi/3gpp_rag_sysytem"]],
+    ["/projects/second-brain", ["Second Brain", "second-brain-workspace.png", "second-brain-graph.png", "Neo4j Browser", "six sample notes", "Follow the note ID", "31 question", "GraphRAG question answering", "Conceptual execution sequence"]],
     ["/projects/sentinelml", ["SentinelML", "0.875", "0.678", "72%", "1,496,754", "Offline Training", "Online Transaction Inference", "One project, two connected pipelines", "Saved notebook output", "https://github.com/SentineMl/MLOps", "https://github.com/SentineMl/SentinelML"]],
   ];
 
@@ -60,7 +60,7 @@ try {
   assert.match(pdf.headers.get("content-type") ?? "", /application\/pdf/);
   assert.equal(Buffer.from(await pdf.arrayBuffer()).subarray(0, 5).toString(), "%PDF-");
 
-  for (const path of ["/icon.svg", "/robots.txt", "/sitemap.xml"]) {
+  for (const path of ["/icon.svg", "/robots.txt", "/sitemap.xml", "/3gpp-assistant.png", "/3gpp-evaluation.png", "/second-brain-welcome.png", "/second-brain-workspace.png", "/second-brain-graph.png"]) {
     assert.equal((await fetch(base + path)).status, 200, path);
   }
 

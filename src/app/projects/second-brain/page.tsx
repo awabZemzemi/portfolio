@@ -5,6 +5,7 @@ import { StudyToc } from "@/components/study-toc";
 import { KnowledgeGraph } from "@/components/knowledge-graph";
 import { KnowledgeWorkflows, RetrievalComparison } from "@/components/knowledge-workflows";
 import { Navigation } from "@/components/navigation";
+import { ProjectScreenshot } from "@/components/project-screenshot";
 import { SiteFooter } from "@/components/site-footer";
 import { siteOrigin } from "@/config/site";
 import { education, experience, profile } from "@/config/portfolio";
@@ -41,15 +42,32 @@ export default function SecondBrainStudy() {
           { value: "31 cases", label: "Evaluation scope", detail: "LangSmith LLM judge" },
         ]}
       />
-      <section className="section-row">
-        <h2>The engineering problem</h2>
-        <p className="section-copy">A project decision might live in one note and its rationale in another. Keyword search can miss the rationale if the two notes use different terms. Vector similarity can recover related wording, but tells you little about whether one entity depends on another. Second Brain indexes both the text and its relationships so an answer can draw on several connected notes.</p>
+      <section className="section-row knowledge-workspace" aria-labelledby="knowledge-workspace-title">
+        <div>
+          <p className="section-kicker mono-label">Notes workspace</p>
+          <h2 id="knowledge-workspace-title">Finding the reason behind a decision</h2>
+          <p className="section-copy">One note records a decision to use Neo4j. Another explains why the team needed to trace dependencies across projects. How can someone asking about the decision find both notes?</p>
+          <p className="section-copy">Second Brain searches for similar wording and follows links between entities. The assistant can use both sets of results to answer a question.</p>
+        </div>
+        <figure>
+          <ProjectScreenshot shot={project.workspace} />
+          <figcaption>The React editor shows a draft research question alongside six sample notes grouped by type.</figcaption>
+        </figure>
       </section>
       <KnowledgeWorkflows />
       <KnowledgeEvidence />
-      <section className="section-row">
-        <div><h2>How the graph connects notes</h2><p className="section-copy">This schema example uses synthetic labels to show two notes mentioning a shared entity and a typed relationship between entities.</p></div>
-        <KnowledgeGraph />
+      <section className="section-row knowledge-example" aria-labelledby="knowledge-graph-title">
+        <div>
+          <p className="section-kicker mono-label">Neo4j Browser</p>
+          <h2 id="knowledge-graph-title">How the graph connects notes</h2>
+          <p className="section-copy">The vector database note (<code>tech-002</code>) and the debugging note (<code>tech-004</code>) share the <strong>RAG</strong> tag. Follow the references from the evaluation note (<code>tech-008</code>) through the LangGraph note (<code>tech-005</code>) to reach that same debugging note.</p>
+          <p className="section-copy">The sample dataset links notes through tags and references. The app also extracts entities from new notes and records relationships between them.</p>
+          <KnowledgeGraph />
+        </div>
+        <figure className="knowledge-capture">
+          <ProjectScreenshot shot={project.graph} />
+          <figcaption>Four sample notes in purple, seven tags in yellow. The arrows show eight tag assignments and five references between notes.</figcaption>
+        </figure>
       </section>
       <section className="content-section">
         <p className="section-kicker mono-label">Agentic retrieval</p>

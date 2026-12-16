@@ -106,3 +106,35 @@
   .spec-metrics > div:last-child { grid-column: 1 / -1; }
   .spec-table :is(th, td) { padding-inline: .35rem; }
 }
+
+.spec-comparison .section-copy { margin-top: .85rem; }
+.spec-inspector {
+  min-width: 0;
+  padding: clamp(.85rem, 2vw, 1.4rem);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--gold);
+  background: var(--surface);
+}
+.spec-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; color: var(--sage); }
+.spec-controls label { margin-right: auto; }
+.spec-controls button { width: 44px; padding: 0; cursor: pointer; }
+.spec-controls :is(select, button:hover) { color: var(--text); background: var(--bg); }
+.spec-controls select {
+  height: 44px;
+  width: 5rem;
+  border: 1px solid var(--pine);
+  padding-inline: .55rem;
+  font: 1rem var(--font-mono), monospace;
+  cursor: pointer;
+}
+.spec-question { margin-block: 1rem; font-size: 1.06rem; line-height: 1.5; }
+.spec-inspector .spec-table :is(th, td):not(:first-child) { text-align: right; font-family: var(--font-mono), monospace; }
+.spec-inspector tbody th { overflow-wrap: anywhere; }
+.spec-rank-note { margin-top: .7rem; color: var(--text-secondary); font-size: .86rem; }
+.spec-outcomes { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid var(--border); color: var(--sage); }
+@media (max-width: 520px) {
+  .spec-controls label { width: 100%; }
+  .spec-controls select { flex: 1; }
+}
+.spec-dashboard { margin-top: 1.3rem; }
+.spec-dashboard figcaption { color: var(--text-secondary); margin-top: .65rem; font-size: .9rem; }
